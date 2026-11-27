@@ -140,6 +140,22 @@ document.querySelectorAll('[data-slug-from]').forEach(slug => {
   slug.addEventListener('input', () => touched = true);
   src.addEventListener('input', () => { if (!touched) slug.value = src.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
 });
+// Editor de texto con formato (negrita, cursiva, títulos, listas, enlaces)
+if (document.querySelector('[data-editor]')) {
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/admin/vendor/quill.snow.css'; document.head.append(css);
+  const js = document.createElement('script'); js.src = '/admin/vendor/quill.js';
+  js.onload = () => document.querySelectorAll('[data-editor]').forEach(el => {
+    const field = el.parentNode.querySelector('textarea[name="' + el.dataset.editor + '"]');
+    const q = new Quill(el, {
+      theme: 'snow',
+      placeholder: 'Escribe o pega aquí el texto…',
+      modules: { toolbar: [[{ header: [2, 3, false] }], ['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['blockquote', 'link'], ['clean']] },
+      formats: ['header', 'bold', 'italic', 'underline', 'strike', 'list', 'blockquote', 'link'],
+    });
+    el.closest('form').addEventListener('submit', () => { field.value = q.getLength() > 1 ? q.getSemanticHTML() : ''; });
+  });
+  document.head.append(js);
+}
 document.querySelectorAll('input[type=file][data-preview]').forEach(inp => inp.addEventListener('change', () => {
   const box = document.querySelector(inp.dataset.preview); if (!box) return; box.innerHTML = '';
   [...inp.files].forEach(f => { const i = new Image(); i.src = URL.createObjectURL(f); box.append(i); });

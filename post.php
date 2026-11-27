@@ -37,7 +37,7 @@ require __DIR__ . '/inc/header.php';
   <div class="bg-white">
     <?php if ($b['cover']): ?><figure class="article-cover"><img src="<?= e(img_url($b['cover'])) ?>" alt="" width="1100" height="620"></figure><?php endif; ?>
     <article class="section article-body">
-      <div class="prose"><?php if ($b['excerpt']): ?><p><strong><?= e($b['excerpt']) ?></strong></p><?php endif; ?><?= md($b['body']) ?></div>
+      <div class="prose"><?php if ($b['excerpt']): ?><p><strong><?= e($b['excerpt']) ?></strong></p><?php endif; ?><?= render_body($b['body']) ?></div>
     </article>
   </div>
   <?php if ($more): ?>

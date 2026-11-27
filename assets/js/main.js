@@ -190,22 +190,6 @@
     onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out' }),
   });
 
-  /* ---------- Servicios: imagen que sigue al ratón ---------- */
-  const hover = document.querySelector('[data-service-hover]');
-  const list = document.querySelector('[data-service-list]');
-  if (hover && list && finePointer) {
-    const img = hover.querySelector('img');
-    const xTo = gsap.quickTo(hover, 'x', { duration: 0.6, ease: 'power3' });
-    const yTo = gsap.quickTo(hover, 'y', { duration: 0.6, ease: 'power3' });
-    window.addEventListener('mousemove', e => { xTo(e.clientX); yTo(e.clientY); });
-    list.querySelectorAll('.service-row').forEach(row => {
-      row.addEventListener('mouseenter', () => {
-        img.src = row.dataset.img;
-        gsap.to(hover, { opacity: 1, scale: 1, rotate: gsap.utils.random(-6, 6), duration: 0.5, ease: 'expo.out' });
-      });
-    });
-    list.addEventListener('mouseleave', () => gsap.to(hover, { opacity: 0, scale: 0.6, duration: 0.4 }));
-  }
   /* Filas de servicio que entran desde la izquierda */
   gsap.utils.toArray('.service-row').forEach(row => {
     gsap.from(row, { x: -60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: row, start: 'top 92%' } });
@@ -223,10 +207,47 @@
     if (img) gsap.fromTo(img, { scale: 1.25 }, { scale: 1.02, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
 
-  /* ---------- Pilares: la línea superior se dibuja ---------- */
-  gsap.utils.toArray('.pillars article, .ai-cols > *, .benefits article').forEach((el, i) => {
-    gsap.from(el, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', delay: (i % 4) * 0.08, scrollTrigger: { trigger: el, start: 'top 90%' } });
+  /* ---------- Frases grandes: la línea se dibuja y el texto sube ---------- */
+  gsap.utils.toArray('.statement').forEach(el => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%' } });
+    tl.fromTo(el, { '--line': 0 }, { '--line': 1, duration: 1.2, ease: 'expo.inOut' })
+      .from(el.querySelector('.st-title'), { yPercent: 60, opacity: 0, duration: 1, ease: 'expo.out' }, 0.25)
+      .from([el.querySelector('.st-n'), el.querySelector('p')], { y: 20, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08 }, 0.45);
   });
+  gsap.utils.toArray('.soft-points li, .ai-list li').forEach((el, i) => {
+    gsap.from(el, { x: 40, opacity: 0, duration: 1, ease: 'expo.out', delay: (i % 4) * 0.08, scrollTrigger: { trigger: el, start: 'top 92%' } });
+  });
+
+  /* ---------- Maqueta de la aplicación ---------- */
+  const mock = document.querySelector('[data-mock]');
+  if (mock) {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: mock, start: 'top 80%' } });
+    tl.from(mock.querySelector('.mock-win'), { y: 80, opacity: 0, rotateX: 12, transformPerspective: 1200, duration: 1.3, ease: 'expo.out' })
+      .from(mock.querySelectorAll('.mock-kpis div'), { y: 20, opacity: 0, stagger: 0.08, duration: 0.7, ease: 'expo.out' }, 0.4)
+      .from(mock.querySelectorAll('.mock-chart span'), { scaleY: 0, stagger: 0.05, duration: 0.9, ease: 'expo.out' }, 0.5)
+      .from(mock.querySelectorAll('.mock-list li'), { x: -30, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'expo.out' }, 0.8)
+      .from(mock.querySelectorAll('.mock-float'), { scale: 0.6, opacity: 0, stagger: 0.25, duration: 0.9, ease: 'back.out(1.8)' }, 1.1);
+    gsap.to(mock.querySelector('.f1'), { y: -40, ease: 'none', scrollTrigger: { trigger: mock, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.to(mock.querySelector('.f2'), { y: 30, ease: 'none', scrollTrigger: { trigger: mock, start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+
+  /* ---------- Chat: la conversación se escribe sola ---------- */
+  const chat = document.querySelector('[data-chat]');
+  if (chat) {
+    const msgs = chat.querySelectorAll('.msg');
+    const typing = chat.querySelector('.typing');
+    gsap.set(msgs, { display: 'none' });
+    const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 4 });
+    msgs.forEach((m, i) => {
+      const bot = m.classList.contains('bot');
+      if (bot) tl.set(typing, { display: 'flex' }).to(typing, { opacity: 1, duration: 0.2 }).to({}, { duration: 1.1 }).set(typing, { display: 'none', opacity: 0 });
+      tl.set(m, { display: 'block' }).from(m, { y: 16, opacity: 0, scale: 0.92, transformOrigin: bot ? '0% 100%' : '100% 100%', duration: 0.5, ease: 'back.out(1.6)' })
+        .to({}, { duration: bot ? 1.2 : 0.7 });
+    });
+    tl.to(msgs, { opacity: 0, duration: 0.4, delay: 2 }).set(msgs, { display: 'none', opacity: 1 });
+    ST.create({ trigger: chat, start: 'top 75%', once: true, onEnter: () => tl.play() });
+    gsap.from(chat, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: chat, start: 'top 85%' } });
+  }
 
   /* ---------- Logos: aparecen en cascada ---------- */
   const logos = gsap.utils.toArray('.logo-grid li');
@@ -234,7 +255,7 @@
 
   /* ---------- Tarjetas con inclinación 3D al pasar el ratón ---------- */
   if (finePointer) {
-    document.querySelectorAll('.ai-card, .benefits article, .kit-card').forEach(card => {
+    document.querySelectorAll('.mock-win, .chat, .kit-card').forEach(card => {
       card.style.transformStyle = 'preserve-3d';
       card.addEventListener('mousemove', e => {
         const r = card.getBoundingClientRect();

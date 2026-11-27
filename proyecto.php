@@ -46,7 +46,7 @@ require __DIR__ . '/inc/header.php';
       <?php if ($p['cover']): ?><figure class="project-cover" data-fade><img src="<?= e(img_url($p['cover'])) ?>" alt="<?= e($p['title']) ?>"></figure><?php endif; ?>
       <div class="project-layout">
         <div>
-          <div class="prose" data-fade><?= md($p['body'] ?: $p['summary']) ?></div>
+          <div class="prose" data-fade><?= render_body($p['body'] ?: $p['summary']) ?></div>
           <?php if ($p['images']): ?>
           <div class="project-gallery">
             <?php foreach ($p['images'] as $img): ?><figure data-card><img src="<?= e(img_url($img)) ?>" alt="<?= e($p['title']) ?>" loading="lazy"></figure><?php endforeach; ?>

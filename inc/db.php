@@ -175,3 +175,73 @@ function fecha(string $date): string {
     $t = strtotime($date);
     return date('j', $t) . ' de ' . $meses[(int)date('n', $t) - 1] . ' de ' . date('Y', $t);
 }
+
+/**
+ * Limpia el HTML que llega del editor del panel: solo deja formato de texto
+ * (negrita, cursiva, títulos, listas, enlaces, citas). Quita estilos, scripts y atributos.
+ */
+function sanitize_html(string $html): string {
+    $html = str_replace(["\u{00A0}", '&nbsp;'], ' ', $html);
+    if (trim(strip_tags($html)) === '') return '';
+    $allowed = ['p', 'br', 'strong', 'em', 'u', 's', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'a', 'blockquote'];
+    $rename  = ['b' => 'strong', 'i' => 'em', 'h1' => 'h2', 'h5' => 'h4', 'h6' => 'h4', 'strike' => 's', 'del' => 's', 'div' => 'p'];
+    $drop    = ['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'select', 'textarea', 'svg', 'math', 'img', 'video', 'audio'];
+
+    $doc = new DOMDocument();
+    libxml_use_internal_errors(true);
+    $doc->loadHTML('<?xml encoding="utf-8"?><div id="__r">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+    $root = $doc->getElementById('__r');
+    if (!$root) return htmlspecialchars(strip_tags($html));
+
+    $clean = function (DOMNode $node) use (&$clean, $doc, $allowed, $rename, $drop) {
+        foreach (iterator_to_array($node->childNodes) as $child) {
+            if ($child instanceof DOMComment) { $node->removeChild($child); continue; }
+            if (!$child instanceof DOMElement) continue;
+            $tag = strtolower($child->tagName);
+            if (in_array($tag, $drop, true)) { $node->removeChild($child); continue; }
+            $clean($child);
+            // Negrita / cursiva escritas como estilo (al pegar desde Word o Google Docs)
+            $style = strtolower($child->getAttribute('style'));
+            if ($tag === 'span' && $style) {
+                $wrap = null;
+                if (preg_match('/font-weight:\s*(bold|[6-9]00)/', $style)) $wrap = 'strong';
+                elseif (str_contains($style, 'font-style: italic') || str_contains($style, 'font-style:italic')) $wrap = 'em';
+                if ($wrap) { $tag = $wrap; }
+            }
+            if (isset($rename[$tag])) $tag = $rename[$tag];
+            if (!in_array($tag, $allowed, true)) {
+                // Etiqueta no permitida: se conserva solo su contenido
+                while ($child->firstChild) $node->insertBefore($child->firstChild, $child);
+                $node->removeChild($child);
+                continue;
+            }
+            $new = $doc->createElement($tag);
+            if ($tag === 'a') {
+                $href = trim($child->getAttribute('href'));
+                if (preg_match('~^(https?://|/|#|mailto:|tel:)~i', $href)) {
+                    $new->setAttribute('href', $href);
+                    if (preg_match('~^https?://~i', $href) && !str_contains($href, $_SERVER['HTTP_HOST'] ?? '___')) {
+                        $new->setAttribute('target', '_blank');
+                        $new->setAttribute('rel', 'noopener');
+                    }
+                }
+            }
+            while ($child->firstChild) $new->appendChild($child->firstChild);
+            $node->replaceChild($new, $child);
+        }
+    };
+    $clean($root);
+
+    $out = '';
+    foreach ($root->childNodes as $c) $out .= $doc->saveHTML($c);
+    // Quitar párrafos vacíos al principio y al final
+    $out = preg_replace('~^(\s*<p>(\s|<br>)*</p>)+|(<p>(\s|<br>)*</p>\s*)+$~', '', trim($out));
+    return $out;
+}
+
+/** Texto de un artículo o trabajo: HTML del editor o, si es antiguo, formato markdown */
+function render_body(string $body): string {
+    $t = ltrim($body);
+    return $t !== '' && $t[0] === '<' ? sanitize_html($body) : md($body);
+}

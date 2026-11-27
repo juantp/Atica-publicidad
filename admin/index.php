@@ -142,7 +142,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $id = (int)post('id'); $title = post('title');
                 if ($title === '') throw new RuntimeException('Escribe el título del trabajo.');
                 $slug = unique_slug('projects', slugify(post('slug') ?: $title), $id);
-                $vals = [$title, $slug, post('client'), post('summary'), post('body'), post('url'), isset($_POST['featured']) ? 1 : 0, isset($_POST['published']) ? 1 : 0, (int)post('sort', '100'), post('meta_title'), post('meta_description')];
+                $body = post('body'); if ($body !== '' && $body[0] === '<') $body = sanitize_html($body);
+                $vals = [$title, $slug, post('client'), post('summary'), $body, post('url'), isset($_POST['featured']) ? 1 : 0, isset($_POST['published']) ? 1 : 0, (int)post('sort', '100'), post('meta_title'), post('meta_description')];
                 if ($id) {
                     $pdo->prepare("UPDATE projects SET title=?, slug=?, client=?, summary=?, body=?, url=?, featured=?, published=?, sort=?, meta_title=?, meta_description=?, updated_at=datetime('now','localtime') WHERE id=?")->execute([...$vals, $id]);
                 } else {
@@ -182,7 +183,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($title === '') throw new RuntimeException('Escribe el título del artículo.');
                 $slug = unique_slug('posts', slugify(post('slug') ?: $title), $id);
                 $date = post('published_at') ? date('Y-m-d H:i:s', strtotime(post('published_at'))) : date('Y-m-d H:i:s');
-                $vals = [$title, $slug, post('excerpt'), post('body'), isset($_POST['published']) ? 1 : 0, $date, post('meta_title'), post('meta_description')];
+                $body = post('body'); if ($body !== '' && $body[0] === '<') $body = sanitize_html($body);
+                $vals = [$title, $slug, post('excerpt'), $body, isset($_POST['published']) ? 1 : 0, $date, post('meta_title'), post('meta_description')];
                 if ($id) $pdo->prepare("UPDATE posts SET title=?, slug=?, excerpt=?, body=?, published=?, published_at=?, meta_title=?, meta_description=?, updated_at=datetime('now','localtime') WHERE id=?")->execute([...$vals, $id]);
                 else { $pdo->prepare('INSERT INTO posts (title, slug, excerpt, body, published, published_at, meta_title, meta_description) VALUES (?,?,?,?,?,?,?,?)')->execute($vals); $id = (int)$pdo->lastInsertId(); }
                 if ($cover = upload_image($_FILES['cover'] ?? [], 'blog')) {
@@ -373,7 +375,8 @@ case 'project':
             <label>Dirección en la web <small>/proyectos/…</small><input name="slug" data-slug-from="#t" value="<?= e($r['slug']) ?>"></label>
           </div>
           <label>Resumen <small>(1 frase, aparece en las tarjetas)</small><textarea name="summary" rows="2"><?= e($r['summary']) ?></textarea></label>
-          <label>Descripción completa <small>Formato: <code>## Título</code>, <code>**negrita**</code>, <code>- lista</code>, <code>[texto](https://enlace)</code></small><textarea name="body" rows="10"><?= e($r['body']) ?></textarea></label>
+          <div class="field-editor"><span class="lbl">Descripción completa <small>Puedes pegar desde Word o Google Docs: se mantienen negritas, cursivas, títulos, listas y enlaces.</small></span>
+            <div class="editor" data-editor="body" style="min-height:260px"><?= render_body($r['body']) ?></div><textarea name="body" hidden><?= e($r['body']) ?></textarea></div>
           <label>Enlace al proyecto <small>(opcional, p. ej. la web del cliente)</small><input name="url" type="url" value="<?= e($r['url']) ?>" placeholder="https://"></label>
 
           <h3>Galería</h3>
@@ -540,7 +543,8 @@ case 'post':
           <label>Título<input id="t" name="title" required value="<?= e($r['title']) ?>"></label>
           <label>Dirección en la web <small>/blog/…</small><input name="slug" data-slug-from="#t" value="<?= e($r['slug']) ?>"></label>
           <label>Entradilla <small>(resumen de 1-2 frases)</small><textarea name="excerpt" rows="2"><?= e($r['excerpt']) ?></textarea></label>
-          <label>Texto del artículo <small>Formato: <code>## Título</code>, <code>### Subtítulo</code>, <code>**negrita**</code>, <code>- lista</code>, <code>[texto](https://enlace)</code>. Deja una línea en blanco entre párrafos.</small><textarea name="body" rows="22" class="mono"><?= e($r['body']) ?></textarea></label>
+          <div class="field-editor"><span class="lbl">Texto del artículo <small>Puedes pegar desde Word o Google Docs: se mantienen negritas, cursivas, títulos, listas y enlaces.</small></span>
+            <div class="editor" data-editor="body" style="min-height:480px"><?= render_body($r['body']) ?></div><textarea name="body" hidden><?= e($r['body']) ?></textarea></div>
         </section>
         <aside>
           <section class="card">

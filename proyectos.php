@@ -22,7 +22,7 @@ require __DIR__ . '/inc/header.php';
   <section class="page-hero">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Migas de pan" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Proyectos</span></nav>
-      <h1 class="h1" data-fade><span class="accent">Ideas claras.</span> Resultados reales.</h1>
+      <h1 class="h1" data-fade>Nuestros <span class="accent">proyectos</span></h1>
       <p class="lead" data-fade>Una selección de webs, tiendas online, aplicaciones, marcas y campañas que hemos creado para nuestros clientes.</p>
     </div>
   </section>

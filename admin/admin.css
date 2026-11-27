@@ -114,3 +114,22 @@ body.out .main { padding: 16px; width: 100%; }
   .grid-2, .grid-main { grid-template-columns: 1fr; }
   .table thead { display: none; }
 }
+
+/* Editor de texto */
+.field-editor { margin-bottom: 16px; }
+.field-editor .lbl { display: block; font-weight: 600; font-size: .88rem; margin-bottom: 6px; }
+.field-editor .ql-toolbar.ql-snow { border: 1px solid var(--line); border-radius: 10px 10px 0 0; background: #faf9f7; font-family: inherit; }
+.field-editor .ql-container.ql-snow { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; font: 400 1rem/1.7 "Satoshi", system-ui, sans-serif; }
+.field-editor .ql-editor { min-height: inherit; padding: 16px 18px; }
+.field-editor .ql-editor h2 { font-size: 1.5rem; margin: 1em 0 .4em; } .field-editor .ql-editor h3 { font-size: 1.2rem; margin: 1em 0 .4em; }
+.field-editor .ql-editor p { margin: 0 0 .8em; }
+.field-editor .editor { min-height: 260px; }
+.ql-snow .ql-tooltip { z-index: 5; }
+.ql-snow .ql-picker.ql-header .ql-picker-label::before, .ql-snow .ql-picker.ql-header .ql-picker-item::before { content: "Párrafo"; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before, .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before { content: "Título"; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before, .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before { content: "Subtítulo"; }
+.ql-snow .ql-tooltip::before { content: "Ir al enlace:"; }
+.ql-snow .ql-tooltip a.ql-action::after { content: "Editar"; }
+.ql-snow .ql-tooltip a.ql-remove::before { content: "Quitar"; }
+.ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: "Guardar"; }
+.ql-snow .ql-tooltip[data-mode=link]::before { content: "Dirección:"; }
