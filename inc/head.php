@@ -14,7 +14,7 @@ $ogImage   = SITE_URL . ($page['image'] ?? '/assets/img/hero-poster.jpg');
 
 <meta name="geo.region" content="ES-MU">
 <meta name="geo.placename" content="Torre Pacheco, Murcia">
-<meta name="theme-color" content="#0c0c0c">
+<meta name="theme-color" content="#111111">
 
 <meta property="og:type" content="<?= e($page['og_type'] ?? 'website') ?>">
 <meta property="og:locale" content="es_ES">

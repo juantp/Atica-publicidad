@@ -214,7 +214,7 @@
       .from(el.querySelector('.st-title'), { yPercent: 60, opacity: 0, duration: 1, ease: 'expo.out' }, 0.25)
       .from([el.querySelector('.st-n'), el.querySelector('p')], { y: 20, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08 }, 0.45);
   });
-  gsap.utils.toArray('.soft-points li, .ai-list li').forEach((el, i) => {
+  gsap.utils.toArray('.soft-points li, .ai-list li, .pillars article, .ai-cols > *, .benefits article').forEach((el, i) => {
     gsap.from(el, { x: 40, opacity: 0, duration: 1, ease: 'expo.out', delay: (i % 4) * 0.08, scrollTrigger: { trigger: el, start: 'top 92%' } });
   });
 
@@ -255,7 +255,7 @@
 
   /* ---------- Tarjetas con inclinación 3D al pasar el ratón ---------- */
   if (finePointer) {
-    document.querySelectorAll('.mock-win, .chat, .kit-card').forEach(card => {
+    document.querySelectorAll('.mock-win, .chat, .kit-card, .ai-card, .benefits article').forEach(card => {
       card.style.transformStyle = 'preserve-3d';
       card.addEventListener('mousemove', e => {
         const r = card.getBoundingClientRect();
