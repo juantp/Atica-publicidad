@@ -1,7 +1,7 @@
+*.log
 .DS_Store
+.env
 Thumbs.db
 node_modules/
-*.log
-.env
-wp-config.php
 uploads/
+wp-config.php
