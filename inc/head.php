@@ -1,0 +1,68 @@
+<?php
+/** @var array $page title, description, path, schema (array opcional) */
+$canonical = SITE_URL . ($page['path'] ?? '/');
+$ogImage   = SITE_URL . '/assets/img/hero-poster.jpg';
+?><!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= e($page['title']) ?></title>
+<meta name="description" content="<?= e($page['description']) ?>">
+<link rel="canonical" href="<?= e($canonical) ?>">
+<?php if (SITE_NOINDEX): ?><meta name="robots" content="noindex, nofollow"><?php else: ?><meta name="robots" content="index, follow, max-image-preview:large"><?php endif; ?>
+
+<meta name="geo.region" content="ES-MU">
+<meta name="geo.placename" content="Torre Pacheco, Murcia">
+<meta name="theme-color" content="#0c0c0c">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="<?= e(SITE_NAME) ?>">
+<meta property="og:title" content="<?= e($page['title']) ?>">
+<meta property="og:description" content="<?= e($page['description']) ?>">
+<meta property="og:url" content="<?= e($canonical) ?>">
+<meta property="og:image" content="<?= e($ogImage) ?>">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/logo-icon.png">
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<?php if (!empty($page['preload_poster'])): ?><link rel="preload" href="/assets/img/hero-poster.webp" as="image"><?php endif; ?>
+<link rel="stylesheet" href="<?= asset('css/style.css') ?>">
+<script>document.documentElement.classList.add('js')</script>
+
+<?php
+// Datos estructurados: empresa local (se repite en todas las páginas)
+$org = [
+  '@context' => 'https://schema.org',
+  '@type' => ['ProfessionalService', 'AdvertisingAgency'],
+  '@id' => SITE_URL . '/#empresa',
+  'name' => 'Atica Publicidad y Diseño',
+  'alternateName' => 'Atica Publicidad',
+  'url' => SITE_URL . '/',
+  'logo' => SITE_URL . '/assets/img/atica_logo6.png',
+  'image' => $ogImage,
+  'description' => 'Agencia de publicidad, diseño web, aplicaciones a medida e inteligencia artificial para empresas de Murcia, Alicante y toda España.',
+  'telephone' => PHONE_MOBILE_T,
+  'email' => EMAIL,
+  'priceRange' => '€€',
+  'address' => [
+    '@type' => 'PostalAddress',
+    'streetAddress' => ADDRESS_STREET,
+    'addressLocality' => ADDRESS_CITY,
+    'postalCode' => ADDRESS_ZIP,
+    'addressRegion' => ADDRESS_REGION,
+    'addressCountry' => 'ES',
+  ],
+  'areaServed' => array_merge(
+    [['@type' => 'AdministrativeArea', 'name' => 'Región de Murcia'], ['@type' => 'AdministrativeArea', 'name' => 'Provincia de Alicante'], ['@type' => 'Country', 'name' => 'España']]
+  ),
+  'knowsAbout' => array_map(fn($s) => $s['name'], $GLOBALS['SERVICES']),
+];
+$schemas = array_merge([$org], $page['schema'] ?? []);
+foreach ($schemas as $s): ?>
+<script type="application/ld+json"><?= json_encode($s, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+<?php endforeach; ?>
+</head>

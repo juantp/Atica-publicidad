@@ -1,15 +1,18 @@
-# Atica Publicidad y Diseño — nueva web
+# Atica Publicidad: web nueva
 
-Rediseño de [aticapublicidad.com](https://aticapublicidad.com) con WordPress + Elementor Pro.
+Web en PHP sin WordPress, con animaciones GSAP. Pruebas en **web.aticapublicidad.com**.
 
-## Contenido previsto
+## Subir al hosting
+Sube todo el contenido de esta carpeta a la **raíz del subdominio** (no a una subcarpeta), por ejemplo por FTP.
+Requisitos: PHP 8 y Apache con `mod_rewrite`.
 
-- `plugin/` — plugin propio para subir trabajos/proyectos de forma sencilla.
-- `elementor/` — plantillas exportadas de Elementor (home y resto de páginas).
-- `textos/` — textos optimizados para SEO.
+## Archivos
+- `index.php`: home
+- `inc/config.php`: teléfonos, email, servicios, zonas y clientes (editar aquí)
+- `inc/head.php`: SEO (title, description, schema)
+- `assets/`: CSS, JS, imágenes, vídeo y fuentes
+- `enviar.php`: formulario de contacto (envía a murcia@aticapublicidad.com y guarda copia en `data/contactos.csv`)
 
-## Plan
-
-1. Desarrollo en una subcarpeta del dominio.
-2. Revisión y ajustes.
-3. Traslado a la web principal.
+## Mientras esté en pruebas
+`SITE_NOINDEX = true` en `inc/config.php` y `robots.txt` bloquean Google, para no duplicar contenido con aticapublicidad.com.
+Al publicar en el dominio definitivo: cambiar `SITE_URL`, poner `SITE_NOINDEX = false` y actualizar `robots.txt`.

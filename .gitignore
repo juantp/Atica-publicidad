@@ -1,7 +1,2 @@
-*.log
 .DS_Store
-.env
-Thumbs.db
-node_modules/
-uploads/
-wp-config.php
+data/*.csv
