@@ -3,4 +3,5 @@ Thumbs.db
 node_modules/
 *.log
 .env
-data/*.csv
+data/*
+!data/.htaccess

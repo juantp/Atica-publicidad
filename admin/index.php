@@ -1,0 +1,536 @@
+<?php
+require __DIR__ . '/inc.php';
+
+$p = $_GET['p'] ?? 'dashboard';
+$pdo = db();
+$hasUsers = (int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() > 0;
+
+/* =============================================================
+   ACCESO: instalación, login y salida
+   ============================================================= */
+if (!$hasUsers) {
+    $error = '';
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        check_csrf();
+        $email = strtolower(post('email')); $pass = post('pass');
+        if (!hash_equals(setup_code(), strtoupper(post('code')))) $error = 'El código de instalación no es correcto.';
+        elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) $error = 'Email no válido.';
+        elseif (strlen($pass) < 10) $error = 'La contraseña debe tener al menos 10 caracteres.';
+        else {
+            $pdo->prepare('INSERT INTO users (email, pass_hash) VALUES (?,?)')->execute([$email, password_hash($pass, PASSWORD_DEFAULT)]);
+            @unlink(__DIR__ . '/../data/codigo-instalacion.txt');
+            session_regenerate_id(true);
+            $_SESSION['user'] = ['id' => (int)$pdo->lastInsertId(), 'email' => $email];
+            flash('Cuenta creada. ¡Bienvenido al panel!'); go('p=dashboard');
+        }
+    }
+    setup_code();
+    layout_start('Instalación'); ?>
+    <form class="login card" method="post">
+      <img src="/assets/img/atica_logo6.png" alt="Atica" class="login-logo">
+      <h1>Crear acceso al panel</h1>
+      <p class="muted">Abre en Plesk el archivo <code>data/codigo-instalacion.txt</code> (Administrador de archivos, dentro de la carpeta de la web) y copia aquí el código.</p>
+      <?php if ($error): ?><p class="error"><?= e($error) ?></p><?php endif; ?>
+      <?= csrf_field() ?>
+      <label>Código de instalación<input name="code" required autocomplete="off"></label>
+      <label>Tu email<input name="email" type="email" required value="<?= e(post('email')) ?>"></label>
+      <label>Contraseña (mín. 10 caracteres)<input name="pass" type="password" required minlength="10" autocomplete="new-password"></label>
+      <button class="btn">Crear cuenta</button>
+    </form>
+    <?php layout_end(); exit;
+}
+
+if ($p === 'logout') { $_SESSION = []; session_destroy(); header('Location: /admin/'); exit; }
+
+if (!user()) {
+    $error = '';
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        check_csrf();
+        $_SESSION['tries'] = ($_SESSION['tries'] ?? 0) + 1;
+        if ($_SESSION['tries'] > 5) sleep(min(10, $_SESSION['tries']));
+        $st = $pdo->prepare('SELECT * FROM users WHERE email = ?'); $st->execute([strtolower(post('email'))]);
+        $u = $st->fetch();
+        if ($u && password_verify(post('pass'), $u['pass_hash'])) {
+            session_regenerate_id(true);
+            $_SESSION['user'] = ['id' => (int)$u['id'], 'email' => $u['email']]; $_SESSION['tries'] = 0;
+            go('p=dashboard');
+        }
+        $error = 'Email o contraseña incorrectos.';
+    }
+    layout_start('Acceder'); ?>
+    <form class="login card" method="post">
+      <img src="/assets/img/atica_logo6.png" alt="Atica" class="login-logo">
+      <h1>Panel de gestión</h1>
+      <?php if ($error): ?><p class="error"><?= e($error) ?></p><?php endif; ?>
+      <?= csrf_field() ?>
+      <label>Email<input name="email" type="email" required autofocus autocomplete="username"></label>
+      <label>Contraseña<input name="pass" type="password" required autocomplete="current-password"></label>
+      <button class="btn">Entrar</button>
+    </form>
+    <?php layout_end(); exit;
+}
+
+/* =============================================================
+   ACCIONES (POST)
+   ============================================================= */
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    check_csrf();
+    $a = $_POST['action'] ?? '';
+    try {
+        switch ($a) {
+            /* ---- Contactos ---- */
+            case 'lead_save':
+                $id = (int)post('id');
+                $status = array_key_exists(post('status'), LEAD_STATUSES) ? post('status') : 'nuevo';
+                $pdo->prepare("UPDATE leads SET status = ?, notes = ?, updated_at = datetime('now','localtime') WHERE id = ?")->execute([$status, post('notes'), $id]);
+                flash('Contacto actualizado.'); go("p=lead&id=$id");
+            case 'lead_new':
+                $pdo->prepare("INSERT INTO leads (created_at, name, phone, email, service, message, page, status, notes) VALUES (datetime('now','localtime'),?,?,?,?,?,?,?,?)")
+                    ->execute([post('name'), post('phone'), post('email'), post('service'), post('message'), 'Alta manual', post('status', 'nuevo'), post('notes')]);
+                flash('Contacto añadido.'); go('p=lead&id=' . $pdo->lastInsertId());
+            case 'lead_delete':
+                $pdo->prepare('DELETE FROM leads WHERE id = ?')->execute([(int)post('id')]);
+                flash('Contacto eliminado.'); go('p=leads');
+
+            /* ---- Categorías ---- */
+            case 'cat_save':
+                $id = (int)post('id'); $name = post('name');
+                if ($name === '') throw new RuntimeException('Escribe un nombre.');
+                $slug = unique_slug('categories', slugify(post('slug') ?: $name), $id);
+                if ($id) $pdo->prepare('UPDATE categories SET name = ?, slug = ?, sort = ? WHERE id = ?')->execute([$name, $slug, (int)post('sort'), $id]);
+                else $pdo->prepare('INSERT INTO categories (name, slug, sort) VALUES (?,?,?)')->execute([$name, $slug, (int)post('sort')]);
+                flash('Categoría guardada.'); go('p=categories');
+            case 'cat_delete':
+                $pdo->prepare('DELETE FROM categories WHERE id = ?')->execute([(int)post('id')]);
+                flash('Categoría eliminada (los trabajos no se borran).'); go('p=categories');
+
+            /* ---- Logos de clientes ---- */
+            case 'client_save':
+                $id = (int)post('id');
+                if (post('name') === '') throw new RuntimeException('Escribe el nombre del cliente.');
+                $logo = upload_image($_FILES['logo'] ?? [], 'clientes', 600);
+                if ($id) {
+                    if ($logo) { delete_upload($pdo->query("SELECT logo FROM clients WHERE id = $id")->fetchColumn()); $pdo->prepare('UPDATE clients SET logo = ? WHERE id = ?')->execute([$logo, $id]); }
+                    $pdo->prepare('UPDATE clients SET name = ?, url = ?, visible = ?, sort = ? WHERE id = ?')->execute([post('name'), post('url'), isset($_POST['visible']) ? 1 : 0, (int)post('sort'), $id]);
+                } else {
+                    if (!$logo) throw new RuntimeException('Sube el logo.');
+                    $pdo->prepare('INSERT INTO clients (name, logo, url, visible, sort) VALUES (?,?,?,?,?)')->execute([post('name'), $logo, post('url'), isset($_POST['visible']) ? 1 : 0, (int)post('sort', '100')]);
+                }
+                flash('Logo guardado.'); go('p=clients');
+            case 'client_delete':
+                $id = (int)post('id');
+                delete_upload($pdo->query("SELECT logo FROM clients WHERE id = $id")->fetchColumn());
+                $pdo->prepare('DELETE FROM clients WHERE id = ?')->execute([$id]);
+                flash('Logo eliminado.'); go('p=clients');
+            case 'clients_order':
+                foreach ((array)($_POST['order'] ?? []) as $i => $cid) $pdo->prepare('UPDATE clients SET sort = ? WHERE id = ?')->execute([$i, (int)$cid]);
+                exit('ok');
+
+            /* ---- Trabajos ---- */
+            case 'project_save':
+                $id = (int)post('id'); $title = post('title');
+                if ($title === '') throw new RuntimeException('Escribe el título del trabajo.');
+                $slug = unique_slug('projects', slugify(post('slug') ?: $title), $id);
+                $vals = [$title, $slug, post('client'), post('summary'), post('body'), post('url'), isset($_POST['featured']) ? 1 : 0, isset($_POST['published']) ? 1 : 0, (int)post('sort', '100'), post('meta_title'), post('meta_description')];
+                if ($id) {
+                    $pdo->prepare("UPDATE projects SET title=?, slug=?, client=?, summary=?, body=?, url=?, featured=?, published=?, sort=?, meta_title=?, meta_description=?, updated_at=datetime('now','localtime') WHERE id=?")->execute([...$vals, $id]);
+                } else {
+                    $pdo->prepare('INSERT INTO projects (title, slug, client, summary, body, url, featured, published, sort, meta_title, meta_description) VALUES (?,?,?,?,?,?,?,?,?,?,?)')->execute($vals);
+                    $id = (int)$pdo->lastInsertId();
+                }
+                if ($cover = upload_image($_FILES['cover'] ?? [], 'trabajos')) {
+                    delete_upload($pdo->query("SELECT cover FROM projects WHERE id = $id")->fetchColumn());
+                    $pdo->prepare('UPDATE projects SET cover = ? WHERE id = ?')->execute([$cover, $id]);
+                }
+                $pdo->prepare('DELETE FROM project_categories WHERE project_id = ?')->execute([$id]);
+                foreach ((array)($_POST['cats'] ?? []) as $c) $pdo->prepare('INSERT OR IGNORE INTO project_categories VALUES (?,?)')->execute([$id, (int)$c]);
+                $max = (int)$pdo->query("SELECT COALESCE(MAX(sort),0) FROM project_images WHERE project_id = $id")->fetchColumn();
+                foreach (files_list('gallery') as $k => $f) {
+                    if ($img = upload_image($f, 'trabajos')) $pdo->prepare('INSERT INTO project_images (project_id, file, sort) VALUES (?,?,?)')->execute([$id, $img, $max + $k + 1]);
+                }
+                foreach ((array)($_POST['del_img'] ?? []) as $imgId) {
+                    $st = $pdo->prepare('SELECT file FROM project_images WHERE id = ? AND project_id = ?'); $st->execute([(int)$imgId, $id]);
+                    delete_upload($st->fetchColumn() ?: null);
+                    $pdo->prepare('DELETE FROM project_images WHERE id = ?')->execute([(int)$imgId]);
+                }
+                flash('Trabajo guardado.'); go("p=project&id=$id");
+            case 'project_delete':
+                $id = (int)post('id');
+                delete_upload($pdo->query("SELECT cover FROM projects WHERE id = $id")->fetchColumn());
+                foreach ($pdo->query("SELECT file FROM project_images WHERE project_id = $id")->fetchAll(PDO::FETCH_COLUMN) as $f) delete_upload($f);
+                $pdo->prepare('DELETE FROM projects WHERE id = ?')->execute([$id]);
+                flash('Trabajo eliminado.'); go('p=projects');
+            case 'project_toggle':
+                $id = (int)post('id'); $field = post('field') === 'published' ? 'published' : 'featured';
+                $pdo->exec("UPDATE projects SET $field = 1 - $field WHERE id = $id");
+                go('p=projects' . (post('back') ? '&' . post('back') : ''));
+
+            /* ---- Blog ---- */
+            case 'post_save':
+                $id = (int)post('id'); $title = post('title');
+                if ($title === '') throw new RuntimeException('Escribe el título del artículo.');
+                $slug = unique_slug('posts', slugify(post('slug') ?: $title), $id);
+                $date = post('published_at') ? date('Y-m-d H:i:s', strtotime(post('published_at'))) : date('Y-m-d H:i:s');
+                $vals = [$title, $slug, post('excerpt'), post('body'), isset($_POST['published']) ? 1 : 0, $date, post('meta_title'), post('meta_description')];
+                if ($id) $pdo->prepare("UPDATE posts SET title=?, slug=?, excerpt=?, body=?, published=?, published_at=?, meta_title=?, meta_description=?, updated_at=datetime('now','localtime') WHERE id=?")->execute([...$vals, $id]);
+                else { $pdo->prepare('INSERT INTO posts (title, slug, excerpt, body, published, published_at, meta_title, meta_description) VALUES (?,?,?,?,?,?,?,?)')->execute($vals); $id = (int)$pdo->lastInsertId(); }
+                if ($cover = upload_image($_FILES['cover'] ?? [], 'blog')) {
+                    delete_upload($pdo->query("SELECT cover FROM posts WHERE id = $id")->fetchColumn());
+                    $pdo->prepare('UPDATE posts SET cover = ? WHERE id = ?')->execute([$cover, $id]);
+                }
+                flash('Artículo guardado.'); go("p=post&id=$id");
+            case 'post_delete':
+                $id = (int)post('id');
+                delete_upload($pdo->query("SELECT cover FROM posts WHERE id = $id")->fetchColumn());
+                $pdo->prepare('DELETE FROM posts WHERE id = ?')->execute([$id]);
+                flash('Artículo eliminado.'); go('p=posts');
+
+            /* ---- Cuenta ---- */
+            case 'account':
+                $st = $pdo->prepare('SELECT pass_hash FROM users WHERE id = ?'); $st->execute([user()['id']]);
+                if (!password_verify(post('current'), $st->fetchColumn())) throw new RuntimeException('La contraseña actual no es correcta.');
+                if (strlen(post('new')) < 10) throw new RuntimeException('La nueva contraseña debe tener al menos 10 caracteres.');
+                $pdo->prepare('UPDATE users SET pass_hash = ? WHERE id = ?')->execute([password_hash(post('new'), PASSWORD_DEFAULT), user()['id']]);
+                flash('Contraseña cambiada.'); go('p=account');
+        }
+    } catch (Throwable $ex) {
+        flash('⚠ ' . $ex->getMessage());
+        header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? '/admin/')); exit;
+    }
+}
+
+/* Exportar contactos a CSV (Excel) */
+if ($p === 'leads_csv') {
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="contactos-atica-' . date('Y-m-d') . '.csv"');
+    $out = fopen('php://output', 'w'); fwrite($out, "\xEF\xBB\xBF");
+    fputcsv($out, ['Fecha', 'Nombre', 'Teléfono', 'Email', 'Servicio', 'Mensaje', 'Estado', 'Notas'], ';');
+    foreach ($pdo->query('SELECT * FROM leads ORDER BY created_at DESC') as $l) fputcsv($out, [$l['created_at'], $l['name'], $l['phone'], $l['email'], $l['service'], $l['message'], LEAD_STATUSES[$l['status']] ?? $l['status'], $l['notes']], ';');
+    exit;
+}
+
+/* =============================================================
+   PANTALLAS
+   ============================================================= */
+switch ($p) {
+
+/* ---------------- INICIO ---------------- */
+case 'dashboard':
+    $c = fn($sql) => (int)$pdo->query($sql)->fetchColumn();
+    $stats = [
+        ['Contactos nuevos', $c("SELECT COUNT(*) FROM leads WHERE status='nuevo'"), 'leads&status=nuevo'],
+        ['Contactos este mes', $c("SELECT COUNT(*) FROM leads WHERE created_at >= date('now','start of month')"), 'leads'],
+        ['Trabajos publicados', $c('SELECT COUNT(*) FROM projects WHERE published=1'), 'projects'],
+        ['Destacados en portada', $c('SELECT COUNT(*) FROM projects WHERE featured=1 AND published=1'), 'projects&f=featured'],
+        ['Logos visibles', $c('SELECT COUNT(*) FROM clients WHERE visible=1'), 'clients'],
+        ['Artículos del blog', $c('SELECT COUNT(*) FROM posts WHERE published=1'), 'posts'],
+    ];
+    $last = $pdo->query('SELECT * FROM leads ORDER BY created_at DESC LIMIT 6')->fetchAll();
+    layout_start('Inicio', 'dashboard'); ?>
+    <header class="head"><h1>Hola 👋</h1><p class="muted">Resumen de tu web</p></header>
+    <div class="stats"><?php foreach ($stats as [$l, $n, $q]): ?><a class="stat card" href="/admin/?p=<?= $q ?>"><b><?= $n ?></b><span><?= $l ?></span></a><?php endforeach; ?></div>
+    <section class="card">
+      <div class="card-head"><h2>Últimos contactos</h2><a href="/admin/?p=leads">Ver todos →</a></div>
+      <?php if (!$last): ?><p class="muted">Todavía no ha llegado ningún contacto desde la web.</p><?php else: ?>
+      <table class="table"><tbody><?php foreach ($last as $l): ?>
+        <tr onclick="location='/admin/?p=lead&id=<?= $l['id'] ?>'"><td><span class="pill s-<?= e($l['status']) ?>"><?= e(LEAD_STATUSES[$l['status']] ?? $l['status']) ?></span></td><td><b><?= e($l['name']) ?></b><br><small class="muted"><?= e($l['email']) ?></small></td><td><?= e($l['service']) ?></td><td class="muted nowrap"><?= e(date('d/m/Y H:i', strtotime($l['created_at']))) ?></td></tr>
+      <?php endforeach; ?></tbody></table><?php endif; ?>
+    </section>
+    <div class="quick">
+      <a class="btn" href="/admin/?p=project">+ Nuevo trabajo</a>
+      <a class="btn btn-light" href="/admin/?p=client">+ Nuevo logo</a>
+      <a class="btn btn-light" href="/admin/?p=post">+ Nuevo artículo</a>
+    </div>
+    <?php layout_end(); break;
+
+/* ---------------- CONTACTOS ---------------- */
+case 'leads':
+    $status = $_GET['status'] ?? ''; $q = trim($_GET['q'] ?? '');
+    $where = []; $args = [];
+    if (isset(LEAD_STATUSES[$status])) { $where[] = 'status = ?'; $args[] = $status; }
+    if ($q !== '') { $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR message LIKE ?)'; array_push($args, "%$q%", "%$q%", "%$q%", "%$q%"); }
+    $st = $pdo->prepare('SELECT * FROM leads' . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY created_at DESC'); $st->execute($args);
+    $rows = $st->fetchAll();
+    $counts = $pdo->query('SELECT status, COUNT(*) n FROM leads GROUP BY status')->fetchAll(PDO::FETCH_KEY_PAIR);
+    layout_start('Contactos', 'leads'); ?>
+    <header class="head"><h1>Contactos</h1>
+      <div class="head-actions"><a class="btn btn-light" href="/admin/?p=leads_csv">Exportar a Excel</a><a class="btn" href="/admin/?p=lead">+ Añadir</a></div></header>
+    <div class="filters">
+      <a href="/admin/?p=leads" class="<?= $status === '' ? 'on' : '' ?>">Todos <small><?= array_sum($counts) ?></small></a>
+      <?php foreach (LEAD_STATUSES as $k => $l): ?><a href="/admin/?p=leads&status=<?= $k ?>" class="<?= $status === $k ? 'on' : '' ?>"><?= $l ?> <small><?= $counts[$k] ?? 0 ?></small></a><?php endforeach; ?>
+      <form><input type="hidden" name="p" value="leads"><input name="q" placeholder="Buscar…" value="<?= e($q) ?>"></form>
+    </div>
+    <div class="card"><?php if (!$rows): ?><p class="muted">No hay contactos.</p><?php else: ?>
+      <table class="table"><thead><tr><th>Estado</th><th>Nombre</th><th>Teléfono</th><th>Servicio</th><th>Fecha</th></tr></thead><tbody>
+      <?php foreach ($rows as $l): ?><tr onclick="location='/admin/?p=lead&id=<?= $l['id'] ?>'">
+        <td><span class="pill s-<?= e($l['status']) ?>"><?= e(LEAD_STATUSES[$l['status']] ?? $l['status']) ?></span></td>
+        <td><b><?= e($l['name']) ?></b><br><small class="muted"><?= e($l['email']) ?></small></td>
+        <td class="nowrap"><?= e($l['phone']) ?></td><td><?= e($l['service']) ?></td>
+        <td class="muted nowrap"><?= e(date('d/m/Y H:i', strtotime($l['created_at']))) ?></td></tr><?php endforeach; ?>
+      </tbody></table><?php endif; ?></div>
+    <?php layout_end(); break;
+
+case 'lead':
+    $id = (int)($_GET['id'] ?? 0);
+    $l = $id ? $pdo->query("SELECT * FROM leads WHERE id = $id")->fetch() : null;
+    layout_start($l ? $l['name'] : 'Nuevo contacto', 'leads'); ?>
+    <header class="head"><div><a class="back" href="/admin/?p=leads">← Contactos</a><h1><?= $l ? e($l['name']) : 'Nuevo contacto' ?></h1></div></header>
+    <?php if ($l):
+      $wa = preg_replace('/\D/', '', $l['phone']); if ($wa && strlen($wa) === 9) $wa = '34' . $wa; ?>
+    <div class="grid-2">
+      <section class="card">
+        <dl class="dl">
+          <dt>Fecha</dt><dd><?= e(date('d/m/Y H:i', strtotime($l['created_at']))) ?></dd>
+          <dt>Email</dt><dd><a href="mailto:<?= e($l['email']) ?>"><?= e($l['email']) ?></a></dd>
+          <dt>Teléfono</dt><dd><?= $l['phone'] ? '<a href="tel:' . e($l['phone']) . '">' . e($l['phone']) . '</a>' : '—' ?></dd>
+          <dt>Servicio</dt><dd><?= e($l['service'] ?: '—') ?></dd>
+          <dt>Origen</dt><dd class="muted"><?= e($l['page'] ?: '—') ?></dd>
+        </dl>
+        <h3>Mensaje</h3><p class="msg"><?= nl2br(e($l['message'] ?: '(sin mensaje)')) ?></p>
+        <div class="row-actions">
+          <a class="btn" href="mailto:<?= e($l['email']) ?>?subject=<?= rawurlencode('Tu proyecto con Atica Publicidad') ?>">Responder por email</a>
+          <?php if ($wa): ?><a class="btn btn-wa" href="https://wa.me/<?= $wa ?>" target="_blank">WhatsApp</a><?php endif; ?>
+        </div>
+      </section>
+      <form class="card" method="post"><?= csrf_field() ?><input type="hidden" name="action" value="lead_save"><input type="hidden" name="id" value="<?= $l['id'] ?>">
+        <label>Estado<select name="status"><?php foreach (LEAD_STATUSES as $k => $s): ?><option value="<?= $k ?>" <?= $l['status'] === $k ? 'selected' : '' ?>><?= $s ?></option><?php endforeach; ?></select></label>
+        <label>Notas internas<textarea name="notes" rows="8" placeholder="Llamado el día…, presupuesto de…"><?= e($l['notes']) ?></textarea></label>
+        <button class="btn">Guardar</button>
+      </form>
+    </div>
+    <form method="post" class="danger-zone"><?= csrf_field() ?><input type="hidden" name="action" value="lead_delete"><input type="hidden" name="id" value="<?= $l['id'] ?>"><button class="link-danger" data-confirm="¿Eliminar este contacto?">Eliminar contacto</button></form>
+    <?php else: ?>
+    <form class="card form" method="post"><?= csrf_field() ?><input type="hidden" name="action" value="lead_new">
+      <div class="grid-2"><label>Nombre<input name="name" required></label><label>Email<input name="email" type="email"></label></div>
+      <div class="grid-2"><label>Teléfono<input name="phone"></label><label>Servicio<input name="service"></label></div>
+      <label>Mensaje / necesidad<textarea name="message" rows="4"></textarea></label>
+      <div class="grid-2"><label>Estado<select name="status"><?php foreach (LEAD_STATUSES as $k => $s): ?><option value="<?= $k ?>"><?= $s ?></option><?php endforeach; ?></select></label><label>Notas<input name="notes"></label></div>
+      <button class="btn">Añadir contacto</button>
+    </form>
+    <?php endif; layout_end(); break;
+
+/* ---------------- TRABAJOS ---------------- */
+case 'projects':
+    $f = $_GET['f'] ?? ''; $cat = (int)($_GET['cat'] ?? 0);
+    $sql = 'SELECT p.*, (SELECT COUNT(*) FROM project_images i WHERE i.project_id = p.id) imgs FROM projects p WHERE 1';
+    if ($f === 'featured') $sql .= ' AND featured = 1';
+    if ($cat) $sql .= " AND id IN (SELECT project_id FROM project_categories WHERE category_id = $cat)";
+    $rows = attach_categories($pdo->query($sql . ' ORDER BY featured DESC, sort, id DESC')->fetchAll());
+    $cats = get_categories();
+    $back = http_build_query(array_filter(['f' => $f, 'cat' => $cat ?: null]));
+    layout_start('Trabajos', 'projects'); ?>
+    <header class="head"><h1>Trabajos</h1><div class="head-actions"><a class="btn" href="/admin/?p=project">+ Nuevo trabajo</a></div></header>
+    <p class="muted tip">⭐ Los <b>destacados</b> aparecen en la portada (se recomiendan 8). El número de <b>orden</b> decide la posición: menor = antes.</p>
+    <div class="filters">
+      <a href="/admin/?p=projects" class="<?= !$f && !$cat ? 'on' : '' ?>">Todos</a>
+      <a href="/admin/?p=projects&f=featured" class="<?= $f === 'featured' ? 'on' : '' ?>">⭐ Destacados</a>
+      <?php foreach ($cats as $c): ?><a href="/admin/?p=projects&cat=<?= $c['id'] ?>" class="<?= $cat == $c['id'] ? 'on' : '' ?>"><?= e($c['name']) ?> <small><?= $c['total'] ?></small></a><?php endforeach; ?>
+    </div>
+    <div class="cards">
+    <?php foreach ($rows as $r): ?>
+      <article class="pcard card <?= $r['published'] ? '' : 'off' ?>">
+        <a class="pcard-img" href="/admin/?p=project&id=<?= $r['id'] ?>"><?php if ($r['cover']): ?><img src="<?= e(img_url($r['cover'])) ?>" alt="" loading="lazy"><?php endif; ?></a>
+        <div class="pcard-body">
+          <a href="/admin/?p=project&id=<?= $r['id'] ?>"><b><?= e($r['title']) ?></b></a>
+          <small class="muted"><?= e(implode(' · ', array_column($r['categories'], 'name'))) ?: 'Sin categoría' ?></small>
+          <div class="pcard-actions">
+            <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="project_toggle"><input type="hidden" name="id" value="<?= $r['id'] ?>"><input type="hidden" name="field" value="featured"><input type="hidden" name="back" value="<?= e($back) ?>"><button class="chip <?= $r['featured'] ? 'on' : '' ?>" title="Destacar en portada">⭐ <?= $r['featured'] ? 'Destacado' : 'Destacar' ?></button></form>
+            <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="project_toggle"><input type="hidden" name="id" value="<?= $r['id'] ?>"><input type="hidden" name="field" value="published"><input type="hidden" name="back" value="<?= e($back) ?>"><button class="chip <?= $r['published'] ? 'on' : '' ?>"><?= $r['published'] ? 'Publicado' : 'Oculto' ?></button></form>
+            <span class="muted small">Orden <?= (int)$r['sort'] ?> · <?= (int)$r['imgs'] + ($r['cover'] ? 1 : 0) ?> fotos</span>
+          </div>
+        </div>
+      </article>
+    <?php endforeach; ?>
+    </div>
+    <?php layout_end(); break;
+
+case 'project':
+    $id = (int)($_GET['id'] ?? 0);
+    $r = $id ? $pdo->query("SELECT * FROM projects WHERE id = $id")->fetch() : null;
+    $r = $r ?: ['id' => 0, 'title' => '', 'slug' => '', 'client' => '', 'summary' => '', 'body' => '', 'cover' => '', 'url' => '', 'featured' => 0, 'published' => 1, 'sort' => 100, 'meta_title' => '', 'meta_description' => ''];
+    $mine = $id ? $pdo->query("SELECT category_id FROM project_categories WHERE project_id = $id")->fetchAll(PDO::FETCH_COLUMN) : [];
+    $imgs = $id ? $pdo->query("SELECT * FROM project_images WHERE project_id = $id ORDER BY sort, id")->fetchAll() : [];
+    layout_start($r['title'] ?: 'Nuevo trabajo', 'projects'); ?>
+    <header class="head"><div><a class="back" href="/admin/?p=projects">← Trabajos</a><h1><?= e($r['title'] ?: 'Nuevo trabajo') ?></h1></div>
+      <?php if ($id && $r['published']): ?><div class="head-actions"><a class="btn btn-light" href="/proyectos/<?= e($r['slug']) ?>/" target="_blank">Ver en la web ↗</a></div><?php endif; ?></header>
+    <form class="form" method="post" enctype="multipart/form-data"><?= csrf_field() ?><input type="hidden" name="action" value="project_save"><input type="hidden" name="id" value="<?= $r['id'] ?>">
+      <div class="grid-main">
+        <section class="card">
+          <label>Título<input id="t" name="title" required value="<?= e($r['title']) ?>"></label>
+          <div class="grid-2">
+            <label>Cliente<input name="client" value="<?= e($r['client']) ?>"></label>
+            <label>Dirección en la web <small>/proyectos/…</small><input name="slug" data-slug-from="#t" value="<?= e($r['slug']) ?>"></label>
+          </div>
+          <label>Resumen <small>(1 frase, aparece en las tarjetas)</small><textarea name="summary" rows="2"><?= e($r['summary']) ?></textarea></label>
+          <label>Descripción completa <small>Formato: <code>## Título</code>, <code>**negrita**</code>, <code>- lista</code>, <code>[texto](https://enlace)</code></small><textarea name="body" rows="10"><?= e($r['body']) ?></textarea></label>
+          <label>Enlace al proyecto <small>(opcional, p. ej. la web del cliente)</small><input name="url" type="url" value="<?= e($r['url']) ?>" placeholder="https://"></label>
+
+          <h3>Galería</h3>
+          <?php if ($imgs): ?><div class="gallery"><?php foreach ($imgs as $i): ?>
+            <label class="gimg"><img src="<?= e(img_url($i['file'])) ?>" alt=""><span><input type="checkbox" name="del_img[]" value="<?= $i['id'] ?>"> Eliminar</span></label>
+          <?php endforeach; ?></div><?php endif; ?>
+          <label class="drop">Añadir fotos a la galería <small>(puedes elegir varias)</small><input type="file" name="gallery[]" accept="image/*" multiple data-preview="#gprev"></label>
+          <div class="preview" id="gprev"></div>
+        </section>
+        <aside>
+          <section class="card">
+            <label class="check"><input type="checkbox" name="published" <?= $r['published'] ? 'checked' : '' ?>> Publicado</label>
+            <label class="check"><input type="checkbox" name="featured" <?= $r['featured'] ? 'checked' : '' ?>> ⭐ Destacado en portada</label>
+            <label>Orden <small>(menor = antes)</small><input type="number" name="sort" value="<?= (int)$r['sort'] ?>"></label>
+            <button class="btn full">Guardar trabajo</button>
+          </section>
+          <section class="card">
+            <h3>Imagen principal</h3>
+            <div class="preview cover" id="cprev"><?php if ($r['cover']): ?><img src="<?= e(img_url($r['cover'])) ?>" alt=""><?php endif; ?></div>
+            <label class="drop">Cambiar imagen<input type="file" name="cover" accept="image/*" data-preview="#cprev"></label>
+            <p class="muted small">Recomendado: vertical u horizontal, mínimo 1200 px de ancho.</p>
+          </section>
+          <section class="card">
+            <h3>Categorías</h3>
+            <?php foreach (get_categories() as $c): ?><label class="check"><input type="checkbox" name="cats[]" value="<?= $c['id'] ?>" <?= in_array($c['id'], $mine) ? 'checked' : '' ?>> <?= e($c['name']) ?></label><?php endforeach; ?>
+            <a class="small" href="/admin/?p=categories">Gestionar categorías</a>
+          </section>
+          <section class="card">
+            <h3>SEO <small class="muted">(opcional)</small></h3>
+            <label>Título para Google<input name="meta_title" maxlength="70" value="<?= e($r['meta_title']) ?>"></label>
+            <label>Descripción para Google<textarea name="meta_description" rows="3" maxlength="170"><?= e($r['meta_description']) ?></textarea></label>
+          </section>
+        </aside>
+      </div>
+    </form>
+    <?php if ($id): ?><form method="post" class="danger-zone"><?= csrf_field() ?><input type="hidden" name="action" value="project_delete"><input type="hidden" name="id" value="<?= $id ?>"><button class="link-danger" data-confirm="¿Eliminar este trabajo y sus fotos?">Eliminar trabajo</button></form><?php endif;
+    layout_end(); break;
+
+/* ---------------- CATEGORÍAS ---------------- */
+case 'categories':
+    $cats = get_categories(); $edit = (int)($_GET['id'] ?? 0);
+    layout_start('Categorías', 'categories'); ?>
+    <header class="head"><h1>Categorías de trabajos</h1></header>
+    <div class="grid-2">
+      <section class="card"><table class="table"><thead><tr><th>Nombre</th><th>Trabajos</th><th>Orden</th><th></th></tr></thead><tbody>
+      <?php foreach ($cats as $c): ?><tr>
+        <td><b><?= e($c['name']) ?></b><br><small class="muted"><?= e($c['slug']) ?></small></td><td><?= $c['total'] ?></td><td><?= $c['sort'] ?></td>
+        <td class="nowrap"><a href="/admin/?p=categories&id=<?= $c['id'] ?>">Editar</a>
+          <form method="post" class="inline"><?= csrf_field() ?><input type="hidden" name="action" value="cat_delete"><input type="hidden" name="id" value="<?= $c['id'] ?>"><button class="link-danger" data-confirm="¿Eliminar la categoría «<?= e($c['name']) ?>»?">Eliminar</button></form></td>
+      </tr><?php endforeach; ?></tbody></table></section>
+      <?php $ec = $edit ? $pdo->query("SELECT * FROM categories WHERE id = $edit")->fetch() : null; ?>
+      <form class="card form" method="post"><?= csrf_field() ?><input type="hidden" name="action" value="cat_save"><input type="hidden" name="id" value="<?= $ec['id'] ?? 0 ?>">
+        <h2><?= $ec ? 'Editar categoría' : 'Nueva categoría' ?></h2>
+        <label>Nombre<input id="cn" name="name" required value="<?= e($ec['name'] ?? '') ?>"></label>
+        <label>Dirección (slug)<input name="slug" data-slug-from="#cn" value="<?= e($ec['slug'] ?? '') ?>"></label>
+        <label>Orden<input type="number" name="sort" value="<?= (int)($ec['sort'] ?? count($cats)) ?>"></label>
+        <button class="btn"><?= $ec ? 'Guardar' : 'Añadir' ?></button> <?php if ($ec): ?><a href="/admin/?p=categories">Cancelar</a><?php endif; ?>
+      </form>
+    </div>
+    <?php layout_end(); break;
+
+/* ---------------- LOGOS DE CLIENTES ---------------- */
+case 'clients':
+    $rows = $pdo->query('SELECT * FROM clients ORDER BY sort, name')->fetchAll();
+    layout_start('Logos de clientes', 'clients'); ?>
+    <header class="head"><h1>Logos de clientes</h1><div class="head-actions"><a class="btn" href="/admin/?p=client">+ Nuevo logo</a></div></header>
+    <p class="muted tip">Arrastra los logos para cambiar el orden en la web. Los logos se muestran sobre fondo blanco: mejor PNG con fondo transparente o blanco.</p>
+    <div class="logos" data-sortable>
+    <?php foreach ($rows as $r): ?>
+      <a class="logo card <?= $r['visible'] ? '' : 'off' ?>" href="/admin/?p=client&id=<?= $r['id'] ?>" draggable="true" data-id="<?= $r['id'] ?>">
+        <span><img src="<?= e(img_url($r['logo'])) ?>" alt=""></span><small><?= e($r['name']) ?><?= $r['visible'] ? '' : ' (oculto)' ?></small>
+      </a>
+    <?php endforeach; ?>
+    </div>
+    <script>
+    (() => {
+      const box = document.querySelector('[data-sortable]'); let drag = null;
+      box.addEventListener('dragstart', e => { drag = e.target.closest('.logo'); drag.classList.add('dragging'); });
+      box.addEventListener('dragover', e => { e.preventDefault(); const over = e.target.closest('.logo'); if (!over || over === drag) return;
+        const r = over.getBoundingClientRect(); box.insertBefore(drag, (e.clientX - r.left) > r.width / 2 ? over.nextSibling : over); });
+      box.addEventListener('dragend', () => { drag.classList.remove('dragging');
+        const fd = new FormData(); fd.append('csrf', '<?= csrf() ?>'); fd.append('action', 'clients_order');
+        box.querySelectorAll('.logo').forEach(l => fd.append('order[]', l.dataset.id));
+        fetch('/admin/', { method: 'POST', body: fd }); });
+    })();
+    </script>
+    <?php layout_end(); break;
+
+case 'client':
+    $id = (int)($_GET['id'] ?? 0);
+    $r = $id ? $pdo->query("SELECT * FROM clients WHERE id = $id")->fetch() : null;
+    $r = $r ?: ['id' => 0, 'name' => '', 'logo' => '', 'url' => '', 'visible' => 1, 'sort' => 100];
+    layout_start($r['name'] ?: 'Nuevo logo', 'clients'); ?>
+    <header class="head"><div><a class="back" href="/admin/?p=clients">← Logos</a><h1><?= e($r['name'] ?: 'Nuevo logo') ?></h1></div></header>
+    <form class="card form narrow" method="post" enctype="multipart/form-data"><?= csrf_field() ?><input type="hidden" name="action" value="client_save"><input type="hidden" name="id" value="<?= $r['id'] ?>">
+      <label>Nombre del cliente<input name="name" required value="<?= e($r['name']) ?>"></label>
+      <div class="preview logo-prev" id="lprev"><?php if ($r['logo']): ?><img src="<?= e(img_url($r['logo'])) ?>" alt=""><?php endif; ?></div>
+      <label class="drop"><?= $r['logo'] ? 'Cambiar logo' : 'Subir logo' ?> <small>(PNG transparente o fondo blanco)</small><input type="file" name="logo" accept="image/*" data-preview="#lprev" <?= $r['logo'] ? '' : 'required' ?>></label>
+      <label>Web del cliente <small>(opcional)</small><input name="url" type="url" value="<?= e($r['url']) ?>" placeholder="https://"></label>
+      <div class="grid-2"><label>Orden<input type="number" name="sort" value="<?= (int)$r['sort'] ?>"></label><label class="check"><input type="checkbox" name="visible" <?= $r['visible'] ? 'checked' : '' ?>> Visible en la web</label></div>
+      <button class="btn">Guardar</button>
+    </form>
+    <?php if ($id): ?><form method="post" class="danger-zone"><?= csrf_field() ?><input type="hidden" name="action" value="client_delete"><input type="hidden" name="id" value="<?= $id ?>"><button class="link-danger" data-confirm="¿Eliminar este logo?">Eliminar logo</button></form><?php endif;
+    layout_end(); break;
+
+/* ---------------- BLOG ---------------- */
+case 'posts':
+    $rows = $pdo->query('SELECT * FROM posts ORDER BY published_at DESC')->fetchAll();
+    layout_start('Blog', 'posts'); ?>
+    <header class="head"><h1>Blog</h1><div class="head-actions"><a class="btn" href="/admin/?p=post">+ Nuevo artículo</a></div></header>
+    <div class="card"><table class="table"><thead><tr><th></th><th>Título</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>
+    <?php foreach ($rows as $r): ?><tr onclick="location='/admin/?p=post&id=<?= $r['id'] ?>'">
+      <td class="thumb"><?php if ($r['cover']): ?><img src="<?= e(img_url($r['cover'])) ?>" alt=""><?php endif; ?></td>
+      <td><b><?= e($r['title']) ?></b><br><small class="muted"><?= e(mb_strimwidth($r['excerpt'], 0, 110, '…')) ?></small></td>
+      <td class="nowrap muted"><?= e(date('d/m/Y', strtotime($r['published_at']))) ?></td>
+      <td><span class="pill <?= $r['published'] ? 's-cliente' : 's-descartado' ?>"><?= $r['published'] ? (strtotime($r['published_at']) > time() ? 'Programado' : 'Publicado') : 'Borrador' ?></span></td>
+    </tr><?php endforeach; ?></tbody></table></div>
+    <?php layout_end(); break;
+
+case 'post':
+    $id = (int)($_GET['id'] ?? 0);
+    $r = $id ? $pdo->query("SELECT * FROM posts WHERE id = $id")->fetch() : null;
+    $r = $r ?: ['id' => 0, 'title' => '', 'slug' => '', 'excerpt' => '', 'body' => '', 'cover' => '', 'published' => 1, 'published_at' => date('Y-m-d H:i:s'), 'meta_title' => '', 'meta_description' => ''];
+    layout_start($r['title'] ?: 'Nuevo artículo', 'posts'); ?>
+    <header class="head"><div><a class="back" href="/admin/?p=posts">← Blog</a><h1><?= e($r['title'] ?: 'Nuevo artículo') ?></h1></div>
+      <?php if ($id && $r['published']): ?><div class="head-actions"><a class="btn btn-light" href="/blog/<?= e($r['slug']) ?>/" target="_blank">Ver en la web ↗</a></div><?php endif; ?></header>
+    <form class="form" method="post" enctype="multipart/form-data"><?= csrf_field() ?><input type="hidden" name="action" value="post_save"><input type="hidden" name="id" value="<?= $r['id'] ?>">
+      <div class="grid-main">
+        <section class="card">
+          <label>Título<input id="t" name="title" required value="<?= e($r['title']) ?>"></label>
+          <label>Dirección en la web <small>/blog/…</small><input name="slug" data-slug-from="#t" value="<?= e($r['slug']) ?>"></label>
+          <label>Entradilla <small>(resumen de 1-2 frases)</small><textarea name="excerpt" rows="2"><?= e($r['excerpt']) ?></textarea></label>
+          <label>Texto del artículo <small>Formato: <code>## Título</code>, <code>### Subtítulo</code>, <code>**negrita**</code>, <code>- lista</code>, <code>[texto](https://enlace)</code>. Deja una línea en blanco entre párrafos.</small><textarea name="body" rows="22" class="mono"><?= e($r['body']) ?></textarea></label>
+        </section>
+        <aside>
+          <section class="card">
+            <label class="check"><input type="checkbox" name="published" <?= $r['published'] ? 'checked' : '' ?>> Publicado</label>
+            <label>Fecha de publicación <small>(si es futura, se publica ese día)</small><input type="datetime-local" name="published_at" value="<?= e(date('Y-m-d\TH:i', strtotime($r['published_at']))) ?>"></label>
+            <button class="btn full">Guardar artículo</button>
+          </section>
+          <section class="card">
+            <h3>Imagen de portada</h3>
+            <div class="preview cover" id="cprev"><?php if ($r['cover']): ?><img src="<?= e(img_url($r['cover'])) ?>" alt=""><?php endif; ?></div>
+            <label class="drop">Subir imagen<input type="file" name="cover" accept="image/*" data-preview="#cprev"></label>
+          </section>
+          <section class="card">
+            <h3>SEO <small class="muted">(opcional)</small></h3>
+            <label>Título para Google<input name="meta_title" maxlength="70" value="<?= e($r['meta_title']) ?>"></label>
+            <label>Descripción para Google<textarea name="meta_description" rows="3" maxlength="170"><?= e($r['meta_description']) ?></textarea></label>
+          </section>
+        </aside>
+      </div>
+    </form>
+    <?php if ($id): ?><form method="post" class="danger-zone"><?= csrf_field() ?><input type="hidden" name="action" value="post_delete"><input type="hidden" name="id" value="<?= $id ?>"><button class="link-danger" data-confirm="¿Eliminar este artículo?">Eliminar artículo</button></form><?php endif;
+    layout_end(); break;
+
+/* ---------------- CUENTA ---------------- */
+case 'account':
+    layout_start('Mi cuenta'); ?>
+    <header class="head"><h1>Mi cuenta</h1><p class="muted"><?= e(user()['email']) ?></p></header>
+    <form class="card form narrow" method="post"><?= csrf_field() ?><input type="hidden" name="action" value="account">
+      <h2>Cambiar contraseña</h2>
+      <label>Contraseña actual<input type="password" name="current" required autocomplete="current-password"></label>
+      <label>Nueva contraseña (mín. 10 caracteres)<input type="password" name="new" required minlength="10" autocomplete="new-password"></label>
+      <button class="btn">Cambiar</button>
+    </form>
+    <?php layout_end(); break;
+
+default:
+    go('p=dashboard');
+}

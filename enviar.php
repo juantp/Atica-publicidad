@@ -33,10 +33,13 @@ $headers = [
 ];
 $subject = '=?UTF-8?B?' . base64_encode("Nuevo contacto web: $servicio - $nombre") . '?=';
 
-// Copia de seguridad del contacto (por si falla el correo)
-$dir = __DIR__ . '/data';
-if (!is_dir($dir)) @mkdir($dir, 0750, true);
-@file_put_contents($dir . '/contactos.csv', implode(';', array_map(fn($v) => '"' . str_replace('"', "'", $v) . '"', [date('c'), $nombre, $telefono, $email, $servicio, str_replace(["\r", "\n"], ' ', $mensaje)])) . "\n", FILE_APPEND | LOCK_EX);
+// Guardar en el panel (Contactos), aunque falle el correo
+try {
+    db()->prepare("INSERT INTO leads (created_at, name, phone, email, service, message, page) VALUES (datetime('now','localtime'),?,?,?,?,?,?)")
+        ->execute([$nombre, $telefono, $email, $servicio, $mensaje, (string)($_SERVER['HTTP_REFERER'] ?? '')]);
+} catch (Throwable $e) {
+    error_log('Atica leads: ' . $e->getMessage());
+}
 
 $sent = @mail(EMAIL, $subject, $body, implode("\r\n", $headers));
 respond(true, $sent ? '¡Gracias! Te contestamos en menos de 24 horas.' : '¡Recibido! Te contestamos en menos de 24 horas.');

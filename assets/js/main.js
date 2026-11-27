@@ -41,6 +41,28 @@
     });
   }
 
+  /* ---------- Filtro de proyectos por categoría ---------- */
+  const filterBar = document.querySelector('[data-filter-bar]');
+  if (filterBar) {
+    const cards = document.querySelectorAll('[data-cats]');
+    const apply = (slug) => {
+      filterBar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.filter === slug));
+      cards.forEach(c => {
+        const show = slug === '*' || c.dataset.cats.split(' ').includes(slug);
+        c.classList.toggle('is-hidden', !show);
+        if (show) { c.style.opacity = 1; c.style.transform = 'none'; }
+      });
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    };
+    filterBar.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      apply(b.dataset.filter);
+      history.replaceState(null, '', b.dataset.filter === '*' ? location.pathname : '#' + b.dataset.filter);
+    });
+    const initial = location.hash.slice(1);
+    if (initial && filterBar.querySelector(`[data-filter="${CSS.escape(initial)}"]`)) apply(initial);
+  }
+
   /* ---------- Cabecera: fondo al bajar, se oculta al hacer scroll hacia abajo ---------- */
   const header = document.querySelector('[data-header]');
   let lastY = 0;
@@ -76,15 +98,17 @@
   }
 
   /* ---------- Entrada del hero ---------- */
-  const heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  heroTl
-    .to('.hero-title [data-line]', { y: 0, duration: 1.4, stagger: 0.12 }, 0.15)
-    .to('.hero [data-fade]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, 0.5)
-    .from('.hero-circle', { scale: 0.6, opacity: 0, duration: 2 }, 0.3);
-
-  /* Vídeo: zoom suave al hacer scroll + el texto sube */
-  gsap.to('.hero-video', { scale: 1, yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero-content', { yPercent: -25, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (document.querySelector('.hero')) {
+    gsap.timeline({ defaults: { ease: 'expo.out' } })
+      .to('.hero-title [data-line]', { y: 0, duration: 1.4, stagger: 0.12 }, 0.15)
+      .to('.hero [data-fade]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, 0.5)
+      .from('.hero-circle', { scale: 0.6, opacity: 0, duration: 2 }, 0.3);
+    /* Vídeo: zoom suave al hacer scroll + el texto sube */
+    gsap.to('.hero-video', { scale: 1, yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero-content', { yPercent: -25, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+  /* Cabecera de páginas interiores */
+  gsap.to('.page-hero [data-fade]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', delay: 0.1 });
 
   /* ---------- Círculo giratorio: gira siempre y acelera con el scroll ---------- */
   const ring = document.querySelector('.ring-outer');
@@ -100,7 +124,7 @@
   const loops = [];
   if (ring) {
     loops.push(gsap.to(ring, { rotation: 360, duration: 15, repeat: -1, ease: 'none', transformOrigin: '50% 50%' }));
-    loops.push(gsap.to(inner, { rotation: -360, duration: 26, repeat: -1, ease: 'none', transformOrigin: '50% 50%' }));
+    loops.push(gsap.to(inner, { rotation: -360, duration: 20, repeat: -1, ease: 'none', transformOrigin: '50% 50%' }));
   }
 
   /* ---------- Marquee que se mueve según el scroll ---------- */
@@ -130,14 +154,8 @@
     gsap.fromTo(split.words, { opacity: 0.15 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: manifest, start: 'top 80%', end: 'bottom 45%', scrub: true } });
   }
 
-  /* ---------- Contadores ---------- */
-  document.querySelectorAll('[data-count]').forEach(el => {
-    const obj = { n: 0 };
-    gsap.to(obj, { n: +el.dataset.count, duration: 2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate() { el.textContent = Math.round(obj.n); } });
-  });
-
   /* ---------- Aparición de bloques ---------- */
-  ST.batch('[data-fade]:not(.hero [data-fade]), [data-card]', {
+  ST.batch('[data-fade]:not(.hero [data-fade]):not(.page-hero [data-fade]), [data-card]', {
     start: 'top 88%',
     onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out' }),
   });
@@ -163,17 +181,9 @@
     gsap.from(row, { x: -60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: row, start: 'top 92%' } });
   });
 
-  /* ---------- Proyectos: scroll horizontal fijado (escritorio) ---------- */
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 901px)', () => {
-    const track = document.querySelector('[data-work-track]');
-    const section = document.querySelector('[data-work]');
-    if (!track || !section) return;
-    const dist = () => Math.max(0, track.scrollWidth - (window.innerWidth - track.getBoundingClientRect().left) + 40);
-    gsap.to(track, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + dist(), pin: '.work-pin', scrub: 0.8, invalidateOnRefresh: true },
-    });
+  /* ---------- Trabajos: la letra grande sube un poco al hacer scroll ---------- */
+  gsap.utils.toArray('.work-letter').forEach(l => {
+    gsap.fromTo(l, { yPercent: 12 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: l.closest('.work-card'), start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
   /* ---------- Botones magnéticos ---------- */

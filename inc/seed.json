@@ -1,0 +1,585 @@
+{
+ "projects": [
+  {
+   "title": "Medsea Invest",
+   "slug": "medsea-invest",
+   "cats": [
+    "diseno-grafico"
+   ],
+   "images": [
+    "uploads/trabajos/medsea-invest-0.webp",
+    "uploads/trabajos/medsea-invest-1.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de imagen corporativa y folletos para MEDSEA INVEST, empresa inmobiliaria noruega afincada en Torrevieja.",
+   "body": "Desarrollo de imagen corporativa y folletos para MEDSEA INVEST, empresa inmobiliaria noruega afincada en Torrevieja.",
+   "sort": 100
+  },
+  {
+   "title": "Contigo Siempre",
+   "slug": "contigo-siempre",
+   "cats": [
+    "diseno-web",
+    "aplicaciones"
+   ],
+   "images": [
+    "uploads/trabajos/contigo-siempre-0.webp",
+    "uploads/trabajos/contigo-siempre-1.webp"
+   ],
+   "featured": false,
+   "summary": "El Ayuntamiento de Torre Pacheco junto con la COEC nos solicitó el desarrollo y mantenimiento de una web corporativa y plataforma para la dinamización del comercio local.",
+   "body": "El Ayuntamiento de Torre Pacheco junto con la COEC nos solicitó el desarrollo y mantenimiento de una web corporativa y plataforma para la dinamización del comercio local.\n\nCliente: AYUNTAMIENTO DE TORRE PACHECO Y COEC",
+   "sort": 101
+  },
+  {
+   "title": "Guiver Fruits · Fruit Logistica Berlín",
+   "slug": "feria-de-berlin-fruits-logistica",
+   "cats": [
+    "diseno-grafico"
+   ],
+   "images": [
+    "uploads/trabajos/feria-de-berlin-fruits-logistica-0.webp",
+    "uploads/trabajos/feria-de-berlin-fruits-logistica-1.webp"
+   ],
+   "featured": false,
+   "summary": "Un año más la empresa GUIVER FRUITS, empresa de proyección internacional, confió en nosotros para la creación de su Stand en la Feria Fruits Logística de Berlín y en la que presentó sus nuevos productos.",
+   "body": "Un año más la empresa GUIVER FRUITS, empresa de proyección internacional, confió en nosotros para la creación de su Stand en la Feria Fruits Logística de Berlín y en la que presentó sus nuevos productos.",
+   "sort": 102
+  },
+  {
+   "title": "Feria del Comercio",
+   "slug": "feria-del-comercio",
+   "cats": [
+    "diseno-grafico"
+   ],
+   "images": [
+    "uploads/trabajos/feria-del-comercio-0.webp",
+    "uploads/trabajos/feria-del-comercio-1.webp"
+   ],
+   "featured": true,
+   "summary": "Junto con COEC desarrollamos y creamos el cartel identificativo para la Feria del Comercio 2022, así como las bolsas, tarjetones … para la Plataforma Empresarial «Contigo Siempre».",
+   "body": "Junto con COEC desarrollamos y creamos el cartel identificativo para la Feria del Comercio 2022, así como las bolsas, tarjetones … para la Plataforma Empresarial «Contigo Siempre».\n\nCliente: AYUNTAMIENTO DE TORRE PACHECO",
+   "sort": 3
+  },
+  {
+   "title": "Inseguros",
+   "slug": "inseguros",
+   "cats": [
+    "diseno-grafico"
+   ],
+   "images": [
+    "uploads/trabajos/inseguros-0.webp",
+    "uploads/trabajos/inseguros-1.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de imagen corporativa para Inseguros, empresa dedicada a la protección del usuario frente a las compañías de seguros.",
+   "body": "Desarrollo de imagen corporativa para Inseguros, empresa dedicada a la protección del usuario frente a las compañías de seguros.",
+   "sort": 104
+  },
+  {
+   "title": "OEL Empresarial",
+   "slug": "oel-empresarial",
+   "cats": [
+    "diseno-web"
+   ],
+   "images": [
+    "uploads/trabajos/oel-empresarial-0.webp",
+    "uploads/trabajos/oel-empresarial-1.webp"
+   ],
+   "featured": true,
+   "summary": "Desarrollo y creación de web corporativa para la constructora y promotora OEL, empresa gran relevancia a nivel nacional.",
+   "body": "Desarrollo y creación de web corporativa para la constructora y promotora OEL, empresa gran relevancia a nivel nacional.",
+   "sort": 2
+  },
+  {
+   "title": "Guía turística Los Alcázares",
+   "slug": "guia-de-turismo",
+   "cats": [
+    "diseno-grafico"
+   ],
+   "images": [
+    "uploads/trabajos/guia-de-turismo-0.webp",
+    "uploads/trabajos/guia-de-turismo-1.webp"
+   ],
+   "featured": false,
+   "summary": "Bajo el nombre «LOS ALCÁZARES, Mar Menor» nos hemos encargado de la elaboración e impresión de esta guía turística para la Oficina de Turismo del Ayuntamiento de Los Alcázares.",
+   "body": "Bajo el nombre «LOS ALCÁZARES, Mar Menor» nos hemos encargado de la elaboración e impresión de esta guía turística para la Oficina de Turismo del Ayuntamiento de Los Alcázares.\n\nCliente: Ayuntamiento de Los Alcázares",
+   "sort": 106
+  },
+  {
+   "title": "Santa Rosalía Resort",
+   "slug": "santa-rosalia-resort",
+   "cats": [
+    "diseno-web"
+   ],
+   "images": [
+    "uploads/trabajos/santa-rosalia-resort-0.webp",
+    "uploads/trabajos/santa-rosalia-resort-1.webp",
+    "uploads/trabajos/santa-rosalia-resort-2.webp"
+   ],
+   "featured": true,
+   "summary": "Web desarrollada y diseñada para la venta de propiedades en el nuevo resort en Santa Rosalía situado en el Mar Menor y perteneciente a la Costa Cálida de la Región de Murcia.",
+   "body": "Web desarrollada y diseñada para la venta de propiedades en el nuevo resort en Santa Rosalía situado en el Mar Menor y perteneciente a la Costa Cálida de la Región de Murcia.",
+   "sort": 1
+  },
+  {
+   "title": "Villa Salada",
+   "slug": "villasalada",
+   "cats": [
+    "diseno-web",
+    "e-commerce",
+    "aplicaciones"
+   ],
+   "images": [
+    "uploads/trabajos/villasalada-0.webp",
+    "uploads/trabajos/villasalada-1.webp",
+    "uploads/trabajos/villasalada-2.webp"
+   ],
+   "featured": true,
+   "summary": "Desarrollo de web corporativa y de gestión clientes, reserva de clases en el club hípico y reservas para el restaurante.",
+   "body": "Desarrollo de web corporativa y de gestión clientes, reserva de clases en el club hípico y reservas para el restaurante.\n\nCliente: VILLASALADA CENTRO HIPICO",
+   "sort": 0
+  },
+  {
+   "title": "Prosercam",
+   "slug": "prosercam",
+   "cats": [
+    "diseno-web",
+    "e-commerce"
+   ],
+   "images": [
+    "uploads/trabajos/prosercam-0.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de web corporativa de empresa hortofrutícola líder en el sector perteneciente al grupo Campoés.",
+   "body": "Desarrollo de web corporativa de empresa hortofrutícola líder en el sector perteneciente al grupo Campoés.",
+   "sort": 109
+  },
+  {
+   "title": "Gas Campomar",
+   "slug": "gas-campomar",
+   "cats": [
+    "diseno-web"
+   ],
+   "images": [
+    "uploads/trabajos/gas-campomar-0.webp"
+   ],
+   "featured": false,
+   "summary": "Diseño y desarrollo de web corporativa para Gas Campomar, empresa de distribución de gas, instalación de placas ….",
+   "body": "Diseño y desarrollo de web corporativa para Gas Campomar, empresa de distribución de gas, instalación de placas …",
+   "sort": 110
+  },
+  {
+   "title": "Ruta de la Tapa",
+   "slug": "ruta-de-la-tapa",
+   "cats": [
+    "diseno-grafico"
+   ],
+   "images": [
+    "uploads/trabajos/ruta-de-la-tapa-0.webp"
+   ],
+   "featured": false,
+   "summary": "Diseño e impresión de plano rutero de tapas para la Concejalía de Comercio del Ayuntamiento de Los Alcázares.",
+   "body": "Diseño e impresión de plano rutero de tapas para la Concejalía de Comercio del Ayuntamiento de Los Alcázares.\n\nCliente: AYUNTAMIENTO DE LOS ALCÁZARES",
+   "sort": 111
+  },
+  {
+   "title": "Shiro Helmets",
+   "slug": "shiro-helmets",
+   "cats": [
+    "diseno-grafico"
+   ],
+   "images": [
+    "uploads/trabajos/shiro-helmets-0.webp"
+   ],
+   "featured": true,
+   "summary": "Diseño y maquetación de catálogo para Shiro, empresa líder en la fabricación de cascos para motos.",
+   "body": "Diseño y maquetación de catálogo para Shiro, empresa líder en la fabricación de cascos para motos.",
+   "sort": 6
+  },
+  {
+   "title": "Aquario Celebraciones",
+   "slug": "aquario-celebraciones",
+   "cats": [
+    "diseno-web"
+   ],
+   "images": [
+    "uploads/trabajos/aquario-celebraciones-0.webp",
+    "uploads/trabajos/aquario-celebraciones-1.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de web corporativa del complejo hostelero Aquario Celebraciones referente en la Región de Murcia.",
+   "body": "Desarrollo de web corporativa del complejo hostelero Aquario Celebraciones referente en la Región de Murcia.\n\nCliente: AQUARIO CELEBRACIONES",
+   "sort": 113
+  },
+  {
+   "title": "Clemente Spin",
+   "slug": "clemente-spin",
+   "cats": [
+    "diseno-web",
+    "e-commerce"
+   ],
+   "images": [
+    "uploads/trabajos/clemente-spin-0.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo y creación de tienda online para una empresa de electrodomésticos.",
+   "body": "Desarrollo y creación de tienda online para una empresa de electrodomésticos. Gestión de clientes, catálogo de productos, ofertas, gestión de envíos, pago mediante pasarelas tpv, paypal …",
+   "sort": 114
+  },
+  {
+   "title": "Armería Román",
+   "slug": "armeria-roman",
+   "cats": [
+    "diseno-web",
+    "e-commerce"
+   ],
+   "images": [
+    "uploads/trabajos/armeria-roman-0.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo y creación de tienda online para venta de material de Armería.",
+   "body": "Desarrollo y creación de tienda online para venta de material de Armería. Gestión de clientes, catálogo de productos, ofertas, gestión de envíos, pago mediante pasarelas tpv, paypal …",
+   "sort": 115
+  },
+  {
+   "title": "Te lo sirvo",
+   "slug": "te-lo-sirvo",
+   "cats": [
+    "diseno-web",
+    "e-commerce"
+   ],
+   "images": [
+    "uploads/trabajos/te-lo-sirvo-0.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo y creación de tienda online con conexión a plataformas Amazon y Ebay.",
+   "body": "Desarrollo y creación de tienda online con conexión a plataformas Amazon y Ebay. Gestión de clientes, catálogo de productos, ofertas, gestión de envíos, pago mediante pasarelas tpv, paypal …",
+   "sort": 116
+  },
+  {
+   "title": "Construcciones y Reformas Sergio Peñalver",
+   "slug": "construcciones-y-reformas-sergio-penalver",
+   "cats": [
+    "diseno-web",
+    "kit-digital"
+   ],
+   "images": [
+    "uploads/trabajos/construcciones-y-reformas-sergio-penalver-0.webp",
+    "uploads/trabajos/construcciones-y-reformas-sergio-penalver-1.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de web corporativa esta empresa de Torre-Pacheco (en la provincia de Murcia) dedicada a todo tipo de construcciones y reformas.",
+   "body": "Desarrollo de web corporativa esta empresa de Torre-Pacheco (en la provincia de Murcia) dedicada a todo tipo de construcciones y reformas..\n\nCliente: CONSTRUCCIONES Y REFORMAS SERGIO PEÑALVER",
+   "sort": 117
+  },
+  {
+   "title": "Ejusal Instalaciones Eléctricas",
+   "slug": "ejusal-instalaciones-electricas",
+   "cats": [
+    "diseno-web",
+    "kit-digital"
+   ],
+   "images": [
+    "uploads/trabajos/ejusal-instalaciones-electricas-0.webp",
+    "uploads/trabajos/ejusal-instalaciones-electricas-1.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de web corporativa dentro del marco Kit Digital esta empresa de electricidad de Torre-Pacheco.",
+   "body": "Desarrollo de web corporativa dentro del marco Kit Digital esta empresa de electricidad de Torre-Pacheco.\n\nCliente: EJUSAL INSTALACIONES ELÉCTRICAS",
+   "sort": 118
+  },
+  {
+   "title": "Nenuco Torre Pacheco",
+   "slug": "nenuco-torre-pacheco",
+   "cats": [
+    "diseno-web",
+    "kit-digital",
+    "e-commerce"
+   ],
+   "images": [
+    "uploads/trabajos/nenuco-torre-pacheco-0.webp",
+    "uploads/trabajos/nenuco-torre-pacheco-1.webp",
+    "uploads/trabajos/nenuco-torre-pacheco-2.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de tienda online dentro del marco Kit Digital esta tienda de puericultura en Torre-Pacheco.",
+   "body": "Desarrollo de tienda online dentro del marco Kit Digital esta tienda de puericultura en Torre-Pacheco.\n\nCliente:  NENUCO TORRE PACHECO",
+   "sort": 119
+  },
+  {
+   "title": "Clínica Dental MSB",
+   "slug": "clinica-dental-msb",
+   "cats": [
+    "diseno-web",
+    "kit-digital"
+   ],
+   "images": [
+    "uploads/trabajos/clinica-dental-msb-0.webp",
+    "uploads/trabajos/clinica-dental-msb-1.webp",
+    "uploads/trabajos/clinica-dental-msb-2.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de web corporativa dentro del marco Kit Digital esta clínica dental de Torre-Pacheco.",
+   "body": "Desarrollo de web corporativa dentro del marco Kit Digital esta clínica dental de Torre-Pacheco.\n\nCliente: CLÍNICA DENTAL MSB",
+   "sort": 120
+  },
+  {
+   "title": "Acruz Fisios",
+   "slug": "acruz-fisios",
+   "cats": [
+    "diseno-web",
+    "kit-digital"
+   ],
+   "images": [
+    "uploads/trabajos/acruz-fisios-0.webp",
+    "uploads/trabajos/acruz-fisios-1.webp",
+    "uploads/trabajos/acruz-fisios-2.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de web empresarial dentro del marco Kit Digital esta Clínica de fisioterapia en Torre Pacheco.",
+   "body": "Desarrollo de web empresarial dentro del marco Kit Digital esta Clínica de fisioterapia en Torre Pacheco.",
+   "sort": 121
+  },
+  {
+   "title": "Glamour Torre Pacheco",
+   "slug": "glamour-torre-pacheco",
+   "cats": [
+    "diseno-web",
+    "kit-digital",
+    "e-commerce"
+   ],
+   "images": [
+    "uploads/trabajos/glamour-torre-pacheco-0.webp",
+    "uploads/trabajos/glamour-torre-pacheco-1.webp",
+    "uploads/trabajos/glamour-torre-pacheco-2.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de tienda online dentro del marco Kit Digital esta tienda de moda en Torre Pacheco.",
+   "body": "Desarrollo de tienda online dentro del marco Kit Digital esta tienda de moda en Torre Pacheco.\n\nCliente:  GLAMOUR Torre Pacheco",
+   "sort": 122
+  },
+  {
+   "title": "Agrocertia",
+   "slug": "agrocertia",
+   "cats": [
+    "diseno-web"
+   ],
+   "images": [
+    "uploads/trabajos/agrocertia-0.webp",
+    "uploads/trabajos/agrocertia-1.webp",
+    "uploads/trabajos/agrocertia-2.webp",
+    "uploads/trabajos/agrocertia-3.webp"
+   ],
+   "featured": true,
+   "summary": "Diseño y desarrollo de web corporativa para AGROCERTIA, empresa en el asesoramiento y gestión energética agrícola.",
+   "body": "Diseño y desarrollo de web corporativa para AGROCERTIA, empresa en el asesoramiento y gestión energética agrícola.",
+   "sort": 4
+  },
+  {
+   "title": "Ribeiro y Montesinos Asesores",
+   "slug": "ribeiro-y-montesinos-asesores",
+   "cats": [
+    "diseno-web",
+    "kit-digital"
+   ],
+   "images": [
+    "uploads/trabajos/ribeiro-y-montesinos-asesores-0.webp",
+    "uploads/trabajos/ribeiro-y-montesinos-asesores-1.webp",
+    "uploads/trabajos/ribeiro-y-montesinos-asesores-2.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de web empresarial dentro del marco Kit Digital de esta asesoría en Torrevieja.",
+   "body": "Desarrollo de web empresarial dentro del marco Kit Digital de esta asesoría en Torrevieja.\n\nCliente: RIBEIRO Y MONTESINOS ASESORES",
+   "sort": 124
+  },
+  {
+   "title": "La Casa de Cecilia Decoración",
+   "slug": "la-casa-de-cecilia-decoracion",
+   "cats": [
+    "diseno-web",
+    "e-commerce",
+    "kit-digital"
+   ],
+   "images": [
+    "uploads/trabajos/la-casa-de-cecilia-decoracion-0.webp",
+    "uploads/trabajos/la-casa-de-cecilia-decoracion-1.webp",
+    "uploads/trabajos/la-casa-de-cecilia-decoracion-2.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de tienda online dentro del marco Kit Digital esta tienda de decoración en Torre Pacheco.",
+   "body": "Desarrollo de tienda online dentro del marco Kit Digital esta tienda de decoración en Torre Pacheco.\n\nCliente:  LA CASA DE CECILIA DECORACIÓN",
+   "sort": 125
+  },
+  {
+   "title": "Gestimur",
+   "slug": "gestimur",
+   "cats": [
+    "diseno-web",
+    "kit-digital"
+   ],
+   "images": [
+    "uploads/trabajos/gestimur-0.webp",
+    "uploads/trabajos/gestimur-1.webp",
+    "uploads/trabajos/gestimur-2.webp"
+   ],
+   "featured": false,
+   "summary": "Desarrollo de web empresarial dentro del marco Kit Digital de esta gestoria en Murcia.",
+   "body": "Desarrollo de web empresarial dentro del marco Kit Digital de esta gestoria en Murcia.\n\nCliente:  GESTIMUR Administración de Fincas",
+   "sort": 126
+  },
+  {
+   "title": "Yo compro, yo decido",
+   "slug": "yo-compro-yo-decido",
+   "cats": [
+    "diseno-grafico"
+   ],
+   "images": [
+    "uploads/trabajos/yo-compro-yo-decido-0.webp",
+    "uploads/trabajos/yo-compro-yo-decido-1.webp"
+   ],
+   "featured": true,
+   "summary": "Proyecto de diseño de 6 marquesinas para la Concejalía de Comercio del Ayuntamiento de Torre Pacheco.",
+   "body": "Proyecto de diseño de 6 marquesinas para la Concejalía de Comercio del Ayuntamiento de Torre Pacheco.\n\nSe pone en marcha esta campaña fomentando el comercio local y poniendo en valor los productos locales y la proximidad, renovando así, los diseños publicitarios instalados en el centro comercial urbano de Torre Pacheco.\n\nCliente: AYUNTAMIENTO DE TORRE PACHECO",
+   "sort": 7
+  },
+  {
+   "title": "Gastrobar 6 Sentidos",
+   "slug": "gastrobar-6-sentidos",
+   "cats": [
+    "diseno-web"
+   ],
+   "images": [
+    "uploads/trabajos/gastrobar-6-sentidos-0.webp",
+    "uploads/trabajos/gastrobar-6-sentidos-1.webp",
+    "uploads/trabajos/gastrobar-6-sentidos-2.webp"
+   ],
+   "featured": true,
+   "summary": "Diseño y desarrollo de web corporativa para Gastrobar 6 Sentidos, restaurante en Mosa Trajectum/Altaona.",
+   "body": "Diseño y desarrollo de web corporativa para Gastrobar 6 Sentidos, restaurante en Mosa Trajectum/Altaona.\n\nCliente: GASTROBAR 6 SENTIDOS",
+   "sort": 5
+  }
+ ],
+ "clients": [
+  {
+   "file": "uploads/clientes/climente.webp",
+   "name": "Airpacheco Clementespin"
+  },
+  {
+   "file": "uploads/clientes/ribtiro.webp",
+   "name": "Ribeiro Montesinos Asesores"
+  },
+  {
+   "file": "uploads/clientes/abs.webp",
+   "name": "ABS Real Estate"
+  },
+  {
+   "file": "uploads/clientes/lahita.webp",
+   "name": "Lahita"
+  },
+  {
+   "file": "uploads/clientes/gbadministraciondefincas.webp",
+   "name": "GB Administración de Fincas"
+  },
+  {
+   "file": "uploads/clientes/arimesa.webp",
+   "name": "Arimesa"
+  },
+  {
+   "file": "uploads/clientes/alternativas.webp",
+   "name": "Alternativas Servicios"
+  },
+  {
+   "file": "uploads/clientes/aquario.webp",
+   "name": "Aquario Celebraciones"
+  },
+  {
+   "file": "uploads/clientes/prometeo.webp",
+   "name": "Prometeo"
+  },
+  {
+   "file": "uploads/clientes/ayuntamientodelosalcazares.webp",
+   "name": "Ayuntamiento de Los Alcázares"
+  },
+  {
+   "file": "uploads/clientes/ayuntamientotp.webp",
+   "name": "Ayuntamiento de Torre Pacheco"
+  },
+  {
+   "file": "uploads/clientes/elbarranquillo.webp",
+   "name": "El Barranquillo"
+  },
+  {
+   "file": "uploads/clientes/florette.webp",
+   "name": "Florette"
+  },
+  {
+   "file": "uploads/clientes/hida.webp",
+   "name": "Hida"
+  },
+  {
+   "file": "uploads/clientes/miramar.webp",
+   "name": "Miramar La Ribera"
+  },
+  {
+   "file": "uploads/clientes/tropical.webp",
+   "name": "La Tropical"
+  },
+  {
+   "file": "uploads/clientes/inmopolt.webp",
+   "name": "Inmopolt"
+  },
+  {
+   "file": "uploads/clientes/oel.webp",
+   "name": "OEL Construcciones"
+  }
+ ],
+ "categories": [
+  [
+   "Diseño web",
+   "diseno-web"
+  ],
+  [
+   "Diseño gráfico",
+   "diseno-grafico"
+  ],
+  [
+   "Tiendas online",
+   "e-commerce"
+  ],
+  [
+   "Aplicaciones a medida",
+   "aplicaciones"
+  ],
+  [
+   "Kit Digital",
+   "kit-digital"
+  ]
+ ],
+ "posts": [
+  {
+   "title": "¿Cuánto cuesta una página web para tu empresa?",
+   "slug": "cuanto-cuesta-una-pagina-web",
+   "cover": "uploads/blog/cuanto-cuesta-web.webp",
+   "date": "2026-11-20",
+   "excerpt": "Qué influye en el precio de una web, qué tipos de proyecto existen y cómo pedir un presupuesto que puedas comparar.",
+   "body": "Es la primera pregunta que nos hacen casi todos los clientes, y la respuesta honesta es: depende de lo que necesites que haga tu web. Te contamos qué influye en el precio para que puedas decidir con criterio.\n\n## Qué influye en el precio\n\n- **El tipo de web.** Una web corporativa de presentación no es lo mismo que una tienda online o una plataforma de reservas.\n- **El diseño.** Una plantilla adaptada es más económica; un diseño a medida transmite mejor tu marca y te diferencia.\n- **Los contenidos.** Textos pensados para Google, fotografías profesionales o vídeo suman calidad y tiempo.\n- **Las funcionalidades.** Formularios, reservas, pagos online, área de clientes, conexión con tu programa de gestión...\n- **El mantenimiento.** Actualizaciones, copias de seguridad, seguridad y hosting.\n\n## Tipos de proyecto más habituales\n\n**Web corporativa.** Presenta tu empresa, tus servicios y facilita que te contacten. Es la opción para la mayoría de pymes y autónomos.\n\n**Tienda online.** Catálogo, carrito, pagos y gestión de pedidos. Requiere más trabajo de configuración y de fotografía de producto.\n\n**Web con aplicación a medida.** Reservas, gestión de clientes, alquileres, inmuebles... Aquí la web se convierte en una herramienta de trabajo diaria.\n\n## Cómo pedir un presupuesto que puedas comparar\n\nPide que el presupuesto detalle qué incluye: número de páginas, si los textos están optimizados para Google, si el diseño es a medida, quién es el propietario del dominio y de la web, y qué cuesta el mantenimiento anual.\n\nEn Atica te damos un presupuesto cerrado y sin compromiso en 24-48 horas. [Cuéntanos tu proyecto](/contacto/)."
+  },
+  {
+   "title": "Chatbot con inteligencia artificial: qué es y cómo puede ayudar a tu negocio",
+   "slug": "chatbot-inteligencia-artificial-empresas",
+   "cover": "uploads/blog/chatbot-ia.webp",
+   "date": "2026-11-13",
+   "excerpt": "Un asistente que responde a tus clientes las 24 horas, en tu web o en WhatsApp. Te explicamos cómo funciona y qué necesitas.",
+   "body": "Los chatbots ya no son esos menús de opciones que nadie usaba. Con la inteligencia artificial actual, un chatbot entiende lo que le preguntan y responde con naturalidad, como lo haría una persona de tu equipo.\n\n## Qué puede hacer por tu empresa\n\n- **Atender a tus clientes 24/7**, también fines de semana y festivos.\n- **Responder las preguntas frecuentes**: horarios, precios orientativos, plazos, cómo llegar...\n- **Recoger contactos interesados** y enviártelos por email con toda la información.\n- **Tomar reservas o citas** y conectarse con tu calendario.\n- **Atender en varios idiomas** sin coste adicional.\n\n## Cómo funciona\n\nEntrenamos al asistente con la información de tu empresa: servicios, precios, preguntas habituales y forma de hablar. Después lo instalamos en tu web, en WhatsApp o en ambos. Tú no necesitas saber de tecnología: revisas las conversaciones y los contactos que te llegan.\n\n## ¿Cuánto cuesta?\n\nTiene una parte de puesta en marcha (configuración y entrenamiento) y un coste mensual de uso que, para una pyme, suele ser muy contenido. Te lo calculamos según el volumen de conversaciones que esperes.\n\n¿Quieres verlo funcionando con los datos de tu negocio? [Pídenos una demostración](/contacto/)."
+  },
+  {
+   "title": "5 tareas que puedes automatizar con IA en tu pyme (sin saber programar)",
+   "slug": "tareas-automatizar-ia-pyme",
+   "cover": "uploads/blog/automatizar-ia.webp",
+   "date": "2026-11-06",
+   "excerpt": "Presupuestos, correos, facturas o redes sociales: tareas repetitivas que la inteligencia artificial puede hacer por ti.",
+   "body": "Cada semana se pierden horas en tareas que se repiten una y otra vez. La buena noticia: muchas de ellas se pueden automatizar con inteligencia artificial, sin cambiar tus programas y sin que tengas que aprender a programar.\n\n## 1. Responder correos habituales\n\nLa IA lee los correos que llegan, los clasifica y prepara una respuesta para que solo tengas que revisarla y enviarla.\n\n## 2. Preparar presupuestos\n\nA partir de un formulario o de un email del cliente, se genera el presupuesto con tus precios y tu formato, listo para enviar.\n\n## 3. Registrar facturas y gastos\n\nLas facturas que recibes por email se leen automáticamente y sus datos pasan a tu hoja de cálculo o programa de contabilidad.\n\n## 4. Pasar datos de un programa a otro\n\nContactos de la web al CRM, pedidos de la tienda a la hoja de pedidos, reservas al calendario... sin copiar y pegar.\n\n## 5. Crear contenido para redes sociales\n\nBorradores de publicaciones a partir de tus novedades, adaptados a cada red social, para que tú solo los revises.\n\n## Cómo empezamos\n\nAnalizamos contigo qué tareas te quitan más tiempo, te proponemos las automatizaciones con más impacto y las ponemos en marcha. [Hablemos](/contacto/)."
+  }
+ ]
+}

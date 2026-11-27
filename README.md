@@ -1,18 +1,34 @@
 # Atica Publicidad: web nueva
 
-Web en PHP sin WordPress, con animaciones GSAP. Pruebas en **web.aticapublicidad.com**.
+Web en PHP (sin WordPress) con animaciones GSAP y panel de gestión propio.
+Pruebas en **web.aticapublicidad.com**.
 
-## Subir al hosting
-Sube todo el contenido de esta carpeta a la **raíz del subdominio** (no a una subcarpeta), por ejemplo por FTP.
-Requisitos: PHP 8 y Apache con `mod_rewrite`.
+## Subir al hosting (Plesk)
+- Git → repositorio `juantp/atica-publicidad`, rama `main`, ruta de implementación = **raíz del subdominio**.
+- Requisitos: PHP 8.1 o superior con SQLite y GD (vienen activados en Plesk), Apache con `mod_rewrite`.
+- La carpeta `data/` (base de datos) y `uploads/` necesitan permiso de escritura para PHP (en Plesk ya lo tienen por defecto).
+
+## Panel de gestión: `/admin/`
+**Primer acceso:**
+1. Entra en `https://web.aticapublicidad.com/admin/`.
+2. En Plesk → Administrador de archivos, abre `data/codigo-instalacion.txt` y copia el código.
+3. Pégalo en el formulario, pon tu email y una contraseña (mín. 10 caracteres).
+
+**Qué gestiona:**
+- **Contactos:** cada formulario de la web llega aquí (además de por email). Estados: nuevo, contactado, presupuesto, cliente, descartado; notas internas, exportación a Excel.
+- **Trabajos:** título, textos, imagen principal, galería, categorías, ⭐ destacado en portada y orden.
+- **Categorías** de trabajos.
+- **Logos de clientes:** subir, ocultar y ordenar arrastrando.
+- **Blog:** artículos con imagen, fecha (se pueden programar) y datos SEO.
+
+La primera vez que se abre la web se crea la base de datos con los 29 trabajos, 18 logos, 5 categorías y 3 artículos de la web actual (`inc/seed.json`).
 
 ## Archivos
-- `index.php`: home
-- `inc/config.php`: teléfonos, email, servicios, zonas y clientes (editar aquí)
-- `inc/head.php`: SEO (title, description, schema)
-- `assets/`: CSS, JS, imágenes, vídeo y fuentes
-- `enviar.php`: formulario de contacto (envía a murcia@aticapublicidad.com y guarda copia en `data/contactos.csv`)
+- `index.php` home · `proyectos.php` / `proyecto.php` · `blog.php` / `post.php` · `contacto.php` · `404.php` · `sitemap.php` (`/sitemap.xml`)
+- `inc/config.php`: teléfonos, email, servicios · `inc/db.php`: base de datos · `inc/head.php`: SEO y schema
+- `admin/`: panel · `enviar.php`: formulario de contacto
+- `assets/`: CSS, JS, imágenes, vídeo y fuente Satoshi
 
 ## Mientras esté en pruebas
-`SITE_NOINDEX = true` en `inc/config.php` y `robots.txt` bloquean Google, para no duplicar contenido con aticapublicidad.com.
-Al publicar en el dominio definitivo: cambiar `SITE_URL`, poner `SITE_NOINDEX = false` y actualizar `robots.txt`.
+`SITE_NOINDEX = true` en `inc/config.php` y `robots.txt` bloquean Google.
+Al publicar en el dominio definitivo: cambiar `SITE_URL`, poner `SITE_NOINDEX = false` y en `robots.txt` permitir todo y añadir `Sitemap: https://aticapublicidad.com/sitemap.xml`.

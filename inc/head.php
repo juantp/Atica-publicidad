@@ -1,7 +1,7 @@
 <?php
 /** @var array $page title, description, path, schema (array opcional) */
 $canonical = SITE_URL . ($page['path'] ?? '/');
-$ogImage   = SITE_URL . '/assets/img/hero-poster.jpg';
+$ogImage   = SITE_URL . ($page['image'] ?? '/assets/img/hero-poster.jpg');
 ?><!doctype html>
 <html lang="es">
 <head>
@@ -16,7 +16,7 @@ $ogImage   = SITE_URL . '/assets/img/hero-poster.jpg';
 <meta name="geo.placename" content="Torre Pacheco, Murcia">
 <meta name="theme-color" content="#0c0c0c">
 
-<meta property="og:type" content="website">
+<meta property="og:type" content="<?= e($page['og_type'] ?? 'website') ?>">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="<?= e(SITE_NAME) ?>">
 <meta property="og:title" content="<?= e($page['title']) ?>">
@@ -27,8 +27,7 @@ $ogImage   = SITE_URL . '/assets/img/hero-poster.jpg';
 
 <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/logo-icon.png">
-<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/satoshi.woff2" as="font" type="font/woff2" crossorigin>
 <?php if (!empty($page['preload_poster'])): ?><link rel="preload" href="/assets/img/hero-poster.webp" as="image"><?php endif; ?>
 <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
 <script>document.documentElement.classList.add('js')</script>
@@ -44,7 +43,7 @@ $org = [
   'url' => SITE_URL . '/',
   'logo' => SITE_URL . '/assets/img/atica_logo6.png',
   'image' => $ogImage,
-  'description' => 'Agencia de publicidad, diseño web, aplicaciones a medida e inteligencia artificial para empresas de Murcia, Alicante y toda España.',
+  'description' => 'Agencia de publicidad, diseño web, software a medida e inteligencia artificial para empresas de toda España, con sede en Torre Pacheco (Murcia).',
   'telephone' => PHONE_MOBILE_T,
   'email' => EMAIL,
   'priceRange' => '€€',

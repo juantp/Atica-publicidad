@@ -1,6 +1,7 @@
 # Atica Publicidad
 Options -Indexes
 DirectoryIndex index.php
+ErrorDocument 404 /404.php
 AddDefaultCharset UTF-8
 
 <IfModule mod_rewrite.c>
@@ -10,8 +11,19 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# URLs limpias: /agencia/ -> agencia.php, /servicios/diseno-web/ -> servicio.php?s=diseno-web
+# Direcciones de la web antigua (WordPress) -> nuevas, para no perder posicionamiento
+RewriteRule ^portfolio/([a-z0-9-]+)/?$ /proyectos/$1/ [R=301,L]
+RewriteRule ^disenio-web/?$ /servicios/diseno-web/ [R=301,L]
+RewriteRule ^disenio-grafico/?$ /servicios/diseno-grafico/ [R=301,L]
+RewriteRule ^marketing-digital/?$ /servicios/marketing-digital/ [R=301,L]
+RewriteRule ^hosting-dominios/?$ /servicios/hosting-dominios/ [R=301,L]
+RewriteRule ^pages/(agencia|contacto|kit-digital)/?$ /$1/ [R=301,L]
+
+# URLs limpias
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
 RewriteRule ^servicios/([a-z0-9-]+)/?$ servicio.php?s=$1 [L,QSA]
+RewriteRule ^proyectos/([a-z0-9-]+)/?$ proyecto.php?slug=$1 [L,QSA]
+RewriteRule ^blog/([a-z0-9-]+)/?$ post.php?slug=$1 [L,QSA]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.php -f
