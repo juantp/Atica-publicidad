@@ -8,7 +8,7 @@ require __DIR__ . '/inc/header.php';
 <main id="main">
   <section class="page-hero" style="min-height:70vh">
     <div class="wrap">
-      <p class="kicker">_Error 404</p>
+      <p class="kicker">Error 404</p>
       <h1 class="h1">Esta página <span class="accent">no existe</span>… todavía.</h1>
       <p class="lead">Puede que haya cambiado de dirección. Vuelve al inicio o cuéntanos qué buscabas.</p>
       <p style="margin-top:2rem"><a class="pill-btn pill-light" href="/">Ir al inicio <span>→</span></a></p>

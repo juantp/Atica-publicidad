@@ -13,6 +13,7 @@ function db(): PDO {
     ]);
     $pdo->exec('PRAGMA foreign_keys = ON');
     if ($new) { db_schema($pdo); db_seed($pdo); }
+    db_migrate($pdo);
     return $pdo;
 }
 
@@ -37,6 +38,16 @@ function db_schema(PDO $pdo): void {
         id INTEGER PRIMARY KEY, created_at TEXT DEFAULT CURRENT_TIMESTAMP, name TEXT, phone TEXT, email TEXT,
         service TEXT, message TEXT, page TEXT, status TEXT DEFAULT 'nuevo', notes TEXT DEFAULT '', updated_at TEXT DEFAULT CURRENT_TIMESTAMP);
     SQL);
+}
+
+/** Cambios de estructura para bases de datos ya creadas (se ejecuta siempre, es rápido) */
+function db_migrate(PDO $pdo): void {
+    $pdo->exec("CREATE TABLE IF NOT EXISTS services (id INTEGER PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, short TEXT DEFAULT '', img TEXT DEFAULT '', sort INTEGER DEFAULT 0, visible INTEGER DEFAULT 1)");
+    if (!(int)$pdo->query('SELECT COUNT(*) FROM services')->fetchColumn()) {
+        foreach ($GLOBALS['SERVICES_DEFAULT'] ?? [] as $i => $sv) {
+            $pdo->prepare('INSERT INTO services (slug, name, short, img, sort) VALUES (?,?,?,?,?)')->execute([$sv['slug'], $sv['name'], $sv['short'], $sv['img'], $i]);
+        }
+    }
 }
 
 function db_seed(PDO $pdo): void {
@@ -67,6 +78,10 @@ function db_seed(PDO $pdo): void {
 }
 
 /* ---------- Consultas para la web pública ---------- */
+function get_services(bool $all = false): array {
+    return db()->query('SELECT * FROM services' . ($all ? '' : ' WHERE visible = 1') . ' ORDER BY sort, id')->fetchAll();
+}
+
 function get_categories(): array {
     return db()->query('SELECT c.*, (SELECT COUNT(*) FROM project_categories pc JOIN projects p ON p.id = pc.project_id WHERE pc.category_id = c.id AND p.published = 1) AS total FROM categories c ORDER BY sort, name')->fetchAll();
 }

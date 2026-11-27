@@ -73,7 +73,9 @@
     lastY = y;
   }
 
+  const curtain = document.querySelector('[data-curtain]');
   if (reduce || !window.gsap) {
+    if (curtain) curtain.classList.remove('is-loading');
     doc.classList.remove('js');
     window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
     return;
@@ -97,9 +99,32 @@
     window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
   }
 
+  /* ---------- Cortina de entrada / salida entre páginas ---------- */
+  let introDelay = 0;
+  if (curtain) {
+    gsap.set(curtain, { scaleY: 1, transformOrigin: 'top' });
+    curtain.classList.remove('is-loading');
+    gsap.to(curtain.querySelector('img'), { opacity: 0, duration: 0.3, delay: 0.15 });
+    gsap.to(curtain, { scaleY: 0, duration: 0.9, ease: 'expo.inOut', delay: 0.2 });
+    introDelay = 0.55;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const href = a.getAttribute('href') || '';
+      if (a.target === '_blank' || a.hasAttribute('download') || !href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname.startsWith('/admin') || (url.pathname === location.pathname && url.hash)) return;
+      e.preventDefault();
+      gsap.set(curtain, { transformOrigin: 'bottom' });
+      gsap.to(curtain, { scaleY: 1, duration: 0.55, ease: 'expo.inOut', onComplete: () => { location.href = url.href; } });
+    });
+    // Al volver con el botón "atrás", quitar la cortina
+    window.addEventListener('pageshow', ev => { if (ev.persisted) gsap.set(curtain, { scaleY: 0 }); });
+  }
+
   /* ---------- Entrada del hero ---------- */
   if (document.querySelector('.hero')) {
-    gsap.timeline({ defaults: { ease: 'expo.out' } })
+    gsap.timeline({ defaults: { ease: 'expo.out' }, delay: introDelay })
       .to('.hero-title [data-line]', { y: 0, duration: 1.4, stagger: 0.12 }, 0.15)
       .to('.hero [data-fade]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, 0.5)
       .from('.hero-circle', { scale: 0.6, opacity: 0, duration: 2 }, 0.3);
@@ -108,7 +133,7 @@
     gsap.to('.hero-content', { yPercent: -25, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
   /* Cabecera de páginas interiores */
-  gsap.to('.page-hero [data-fade]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', delay: 0.1 });
+  gsap.to('.page-hero [data-fade]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', delay: introDelay + 0.1 });
 
   /* ---------- Círculo giratorio: gira siempre y acelera con el scroll ---------- */
   const ring = document.querySelector('.ring-outer');
@@ -130,6 +155,11 @@
   /* ---------- Marquee que se mueve según el scroll ---------- */
   const marquee = document.querySelector('[data-marquee]');
   if (marquee) loops.push(gsap.to(marquee, { xPercent: -50, duration: 30, ease: 'none', repeat: -1 }));
+  /* Filas de etiquetas (software a medida) en sentidos opuestos */
+  document.querySelectorAll('[data-tag-row]').forEach((row, i) => {
+    const d = +row.dataset.tagRow;
+    loops.push(gsap.fromTo(row, { xPercent: d < 0 ? 0 : -50 }, { xPercent: d < 0 ? -50 : 0, duration: 38 + i * 6, ease: 'none', repeat: -1 }));
+  });
 
   gsap.ticker.add(() => {
     target += (dir - target) * 0.04;
@@ -140,8 +170,8 @@
   /* ---------- Títulos grandes: líneas que suben ---------- */
   document.querySelectorAll('[data-reveal]').forEach(el => {
     if (window.SplitText) {
-      const split = new window.SplitText(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
-      gsap.from(split.lines, { yPercent: 110, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+      const split = new window.SplitText(el, { type: 'lines,words', mask: 'lines', linesClass: 'split-line' });
+      gsap.from(split.words, { yPercent: 115, rotate: 4, transformOrigin: '0% 100%', duration: 1.1, stagger: 0.045, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 86%' } });
     } else {
       gsap.from(el, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
     }
@@ -185,6 +215,52 @@
   gsap.utils.toArray('.work-letter').forEach(l => {
     gsap.fromTo(l, { yPercent: 12 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: l.closest('.work-card'), start: 'top bottom', end: 'bottom top', scrub: true } });
   });
+
+  /* ---------- Imágenes que se descubren al entrar en pantalla ---------- */
+  gsap.utils.toArray('.work-img, .post-img, .project-cover, .project-gallery figure, .article-cover img').forEach(el => {
+    gsap.fromTo(el, { clipPath: 'inset(18% 8% 18% 8% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
+    const img = el.tagName === 'IMG' ? null : el.querySelector('img');
+    if (img) gsap.fromTo(img, { scale: 1.25 }, { scale: 1.02, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
+  });
+
+  /* ---------- Pilares: la línea superior se dibuja ---------- */
+  gsap.utils.toArray('.pillars article, .ai-cols > *, .benefits article').forEach((el, i) => {
+    gsap.from(el, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', delay: (i % 4) * 0.08, scrollTrigger: { trigger: el, start: 'top 90%' } });
+  });
+
+  /* ---------- Logos: aparecen en cascada ---------- */
+  const logos = gsap.utils.toArray('.logo-grid li');
+  if (logos.length) gsap.from(logos, { opacity: 0, scale: 0.85, duration: 0.8, ease: 'back.out(1.6)', stagger: { each: 0.04, from: 'random' }, scrollTrigger: { trigger: '.logo-grid', start: 'top 85%' } });
+
+  /* ---------- Tarjetas con inclinación 3D al pasar el ratón ---------- */
+  if (finePointer) {
+    document.querySelectorAll('.ai-card, .benefits article, .kit-card').forEach(card => {
+      card.style.transformStyle = 'preserve-3d';
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(card, { rotateY: x * 8, rotateX: -y * 8, transformPerspective: 900, duration: 0.5, ease: 'power3' });
+      });
+      card.addEventListener('mouseleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'elastic.out(1, 0.5)' }));
+    });
+  }
+
+  /* ---------- Cursor personalizado ---------- */
+  if (finePointer) {
+    const cur = document.createElement('div');
+    cur.className = 'cursor'; cur.innerHTML = '<span>Ver</span>';
+    document.body.appendChild(cur);
+    const cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' });
+    const cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+    window.addEventListener('mousemove', e => { cx(e.clientX); cy(e.clientY); cur.classList.add('is-on'); });
+    document.addEventListener('mouseleave', () => cur.classList.remove('is-on'));
+    document.addEventListener('mouseover', e => {
+      const view = e.target.closest('.work-card, .post-card');
+      const link = e.target.closest('a, button, summary, label, select');
+      cur.classList.toggle('is-view', !!view);
+      cur.classList.toggle('is-link', !view && !!link);
+    });
+  }
 
   /* ---------- Botones magnéticos ---------- */
   if (finePointer) {

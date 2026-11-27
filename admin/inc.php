@@ -106,7 +106,7 @@ function layout_start(string $title, string $active = ''): void {
     $newLeads = user() ? (int)db()->query("SELECT COUNT(*) FROM leads WHERE status = 'nuevo'")->fetchColumn() : 0;
     $nav = [
         'dashboard' => ['Inicio', ''], 'leads' => ['Contactos', $newLeads ?: ''], 'projects' => ['Trabajos', ''],
-        'categories' => ['Categorías', ''], 'clients' => ['Logos de clientes', ''], 'posts' => ['Blog', ''],
+        'categories' => ['Categorías', ''], 'services' => ['Servicios', ''], 'clients' => ['Logos de clientes', ''], 'posts' => ['Blog', ''],
     ];
     ?><!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

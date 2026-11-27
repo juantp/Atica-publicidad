@@ -1,4 +1,6 @@
 <body class="<?= e($page['body_class'] ?? '') ?>">
+<div class="curtain is-loading" aria-hidden="true" data-curtain><img src="/assets/img/atica_logo6.png" alt="" width="171" height="28"></div>
+<script>setTimeout(function(){var c=document.querySelector('[data-curtain]');if(c)c.classList.remove('is-loading')},2500)</script>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-header <?= !empty($page['header_light']) ? 'is-light' : '' ?>" data-header>
   <a class="brand" href="/" aria-label="Atica Publicidad, inicio">

@@ -66,20 +66,20 @@ require __DIR__ . '/inc/header.php';
   <!-- INTRO + DIFERENCIAS -->
   <section class="intro section bg-cream">
     <div class="wrap">
-      <p class="kicker">_Nos importas tú</p>
+      <p class="kicker">Nos importas tú</p>
       <p class="manifesto-text" data-split>Llevamos más de 20 años ayudando a empresas a vender más. Diseñamos marcas, webs y campañas, programamos el software que tu negocio necesita y <strong>ponemos la inteligencia artificial a trabajar para ti</strong>, sin que tengas que saber de tecnología.</p>
       <div class="pillars">
-        <article data-fade>
+        <article>
           <span class="pillar-n">01</span>
           <h2 class="h4">Todo en un mismo equipo</h2>
           <p>Diseño, web, software, marketing e imprenta. Un solo interlocutor que entiende tu negocio de principio a fin.</p>
         </article>
-        <article data-fade>
+        <article>
           <span class="pillar-n">02</span>
           <h2 class="h4">Tecnología propia</h2>
           <p>No dependemos de plantillas: programamos webs y aplicaciones a medida, y las adaptamos cuando tu empresa crece.</p>
         </article>
-        <article data-fade>
+        <article>
           <span class="pillar-n">03</span>
           <h2 class="h4">Cerca, estés donde estés</h2>
           <p>Reuniones en persona en Murcia y Alicante, y online con clientes de toda España. Siempre con la misma persona al otro lado.</p>
@@ -93,14 +93,14 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap">
       <header class="section-head split">
         <div>
-          <p class="kicker">_Qué hacemos</p>
+          <p class="kicker">Qué hacemos</p>
           <h2 class="h2" data-reveal>Diseñamos.<br>Desarrollamos.<br><span class="accent">Automatizamos.</span></h2>
         </div>
         <p class="section-lead" data-fade>Todo lo que tu empresa necesita para comunicar, vender y trabajar mejor, bajo un mismo techo.</p>
       </header>
       <ol class="service-list" data-service-list>
         <?php foreach ($SERVICES as $i => $s): ?>
-        <li class="service-row" data-img="/assets/img/<?= $s['img'] ?>">
+        <li class="service-row" data-img="<?= e(img_url($s['img'])) ?>">
           <a href="/servicios/<?= $s['slug'] ?>/">
             <span class="service-num"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
             <span class="service-name"><?= e($s['name']) ?></span>
@@ -119,23 +119,25 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap">
       <header class="section-head split">
         <div>
-          <p class="kicker">_Software a medida</p>
+          <p class="kicker">Software a medida</p>
           <h2 class="h2" data-reveal>Si tu negocio<br>lo necesita,<br><span class="accent">lo programamos.</span></h2>
         </div>
         <div data-fade>
-          <p class="section-lead">Creamos aplicaciones web a medida para cualquier sector: herramientas que se usan desde el ordenador, la tablet o el móvil, sin instalar nada, y que hacen exactamente lo que tu empresa necesita.</p>
+          <p class="section-lead">Dejamos atrás las hojas de cálculo, las libretas y los programas que no encajan. Diseñamos y desarrollamos la herramienta exacta que tu empresa necesita, sea del sector que sea.</p>
           <a class="pill-btn pill-light" href="/servicios/software-a-medida/" data-magnetic>Cuéntanos tu idea <span>→</span></a>
         </div>
       </header>
-      <ul class="tags" data-fade>
-        <li>Reservas y citas online</li><li>Gestión de clientes (CRM)</li><li>Presupuestos y facturación</li><li>Pedidos y stock</li>
-        <li>Alquiler de vehículos</li><li>Gestión inmobiliaria</li><li>Hostelería y restauración</li><li>Intranets y portales de empleados</li>
-        <li>Áreas privadas de clientes</li><li>Paneles de datos e informes</li><li>Conexión con tus programas</li><li>Lo que se te ocurra</li>
-      </ul>
-      <div class="cases">
-        <article class="case" data-card><span class="case-tag">Reservas</span><h3 class="h4">Villa Salada</h3><p>Gestión de clientes, reservas de clases en el club hípico y reservas del restaurante.</p></article>
-        <article class="case" data-card><span class="case-tag">Alquiler</span><h3 class="h4">Mobility Mar Menor</h3><p>Flota, reservas online, contratos y disponibilidad de vehículos en un solo panel.</p></article>
-        <article class="case" data-card><span class="case-tag">Inmobiliaria</span><h3 class="h4">Inmopolt</h3><p>Inmuebles, propietarios e inquilinos gestionados y publicados en la web al instante.</p></article>
+    </div>
+    <div class="tag-rows" aria-label="Ejemplos de aplicaciones a medida">
+      <ul class="tag-row" data-tag-row="-1"><?php for ($i = 0; $i < 2; $i++): ?><li>Reservas y citas online</li><li>Gestión de clientes (CRM)</li><li>Presupuestos y facturación</li><li>Pedidos y stock</li><li>Alquiler de vehículos</li><li>Gestión inmobiliaria</li><li>Control de horarios</li><?php endfor; ?></ul>
+      <ul class="tag-row" data-tag-row="1"><?php for ($i = 0; $i < 2; $i++): ?><li>Hostelería y restauración</li><li>Intranets para empleados</li><li>Áreas privadas de clientes</li><li>Paneles de datos e informes</li><li>Conexión con tus programas</li><li>Gestión de proyectos</li><li>Lo que se te ocurra</li><?php endfor; ?></ul>
+    </div>
+    <div class="wrap">
+      <div class="benefits">
+        <article><span class="benefit-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="1.5"/><rect x="17" y="8" width="5" height="10" rx="1"/><path d="M6 18h6"/></svg></span><h3 class="h4">Desde cualquier dispositivo</h3><p>Ordenador, tablet o móvil. Sin instalar nada: entras desde el navegador estés donde estés.</p></article>
+        <article><span class="benefit-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 class="h4">Tus datos, seguros</h3><p>Copias de seguridad diarias, accesos por usuario y cumplimiento de la protección de datos.</p></article>
+        <article><span class="benefit-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"/></svg></span><h3 class="h4">Conectado con todo</h3><p>Con tu web, tu tienda online, tu correo, WhatsApp o tu programa de facturación.</p></article>
+        <article><span class="benefit-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3 class="h4">Crece contigo</h3><p>Empezamos por lo imprescindible y añadimos funciones cuando tu negocio las necesita.</p></article>
       </div>
     </div>
   </section>
@@ -145,25 +147,25 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap">
       <header class="section-head split">
         <div>
-          <p class="kicker">_Inteligencia artificial</p>
+          <p class="kicker">Inteligencia artificial</p>
           <h2 class="h2" data-reveal>Pon la IA<br>a <span class="accent">trabajar</span> para ti.</h2>
         </div>
         <p class="section-lead" data-fade>Sin tecnicismos y sin que tengas que aprender nada nuevo: nosotros lo configuramos, tú ves los resultados.</p>
       </header>
       <div class="ai-cols">
-        <a class="ai-card" href="/servicios/chatbot-ia/" data-card>
+        <a class="ai-card" href="/servicios/chatbot-ia/">
           <span class="ai-n">01</span>
           <h3 class="h3">Chatbot con IA</h3>
           <p>Atiende a tus clientes 24 horas en tu web y WhatsApp, resuelve dudas, toma reservas y te pasa los contactos interesados.</p>
           <span class="ai-more">Quiero un chatbot <i>→</i></span>
         </a>
-        <a class="ai-card" href="/servicios/automatizacion-ia/" data-card>
+        <a class="ai-card" href="/servicios/automatizacion-ia/">
           <span class="ai-n">02</span>
           <h3 class="h3">Automatizaciones</h3>
           <p>Presupuestos que se envían solos, facturas que se registran y correos que se responden. Menos horas perdidas en tareas repetitivas.</p>
           <span class="ai-more">Quiero automatizar <i>→</i></span>
         </a>
-        <a class="ai-card" href="/servicios/apps-moviles/" data-card>
+        <a class="ai-card" href="/servicios/apps-moviles/">
           <span class="ai-n">03</span>
           <h3 class="h3">Apps móviles</h3>
           <p>Tu propia app para iPhone y Android. Nos ocupamos del diseño, el desarrollo y la publicación en las tiendas.</p>
@@ -179,7 +181,7 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap">
       <header class="section-head split">
         <div>
-          <p class="kicker">_Casos de éxito</p>
+          <p class="kicker">Casos de éxito</p>
           <h2 class="h2" data-reveal><span class="accent">Ideas claras.</span><br>Resultados reales.</h2>
         </div>
         <div data-fade>
@@ -211,12 +213,12 @@ require __DIR__ . '/inc/header.php';
   <section class="clients section bg-white">
     <div class="wrap">
       <header class="section-head center">
-        <p class="kicker">_Clientes</p>
+        <p class="kicker">Clientes</p>
         <h2 class="h2" data-reveal>Empresas que<br>confían en nosotros</h2>
       </header>
       <ul class="logo-grid">
         <?php foreach ($clients as $c): ?>
-        <li data-card><?php if ($c['url']): ?><a href="<?= e($c['url']) ?>" target="_blank" rel="noopener nofollow"><?php endif; ?>
+        <li><?php if ($c['url']): ?><a href="<?= e($c['url']) ?>" target="_blank" rel="noopener nofollow"><?php endif; ?>
           <img src="<?= e(img_url($c['logo'])) ?>" alt="<?= e($c['name']) ?>" loading="lazy">
         <?php if ($c['url']): ?></a><?php endif; ?></li>
         <?php endforeach; ?>
@@ -231,7 +233,7 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap">
       <header class="section-head split">
         <div>
-          <p class="kicker">_Blog</p>
+          <p class="kicker">Blog</p>
           <h2 class="h2" data-reveal>Ideas para<br>hacer crecer tu negocio</h2>
         </div>
         <div data-fade><a class="pill-btn" href="/blog/" data-magnetic>Ver el blog <span>→</span></a></div>
@@ -250,13 +252,23 @@ require __DIR__ . '/inc/header.php';
   </section>
   <?php endif; ?>
 
-  <!-- KIT DIGITAL (discreto) -->
-  <section class="kit bg-white">
-    <div class="wrap kit-inner" data-fade>
-      <div>
-        <p class="kicker">_Agentes digitalizadores</p>
-        <p class="kit-text">Somos <strong>Agente Digitalizador</strong> del programa <strong>Kit Digital</strong>. Te informamos de las ayudas disponibles para digitalizar tu empresa.</p>
-        <a class="link-arrow" href="/kit-digital/">Más información →</a>
+  <!-- KIT DIGITAL -->
+  <section class="kit section bg-white">
+    <div class="wrap">
+      <div class="kit-card" data-fade>
+        <div class="kit-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="kitRing" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#kitRing" textLength="289" lengthAdjust="spacing">AGENTE DIGITALIZADOR • KIT DIGITAL • </textPath></text></svg>
+          <span>✓</span>
+        </div>
+        <div class="kit-body">
+          <p class="kicker">Ayudas para tu empresa</p>
+          <h2 class="h2">Somos <span class="accent">Agente Digitalizador</span> oficial</h2>
+          <p class="kit-text">Estamos adheridos al programa <strong>Kit Digital</strong>, financiado por los fondos Next Generation EU. Te informamos de las ayudas a las que puede acogerse tu empresa o tu negocio como autónomo y nos encargamos de toda la tramitación.</p>
+          <div class="kit-actions">
+            <a class="pill-btn" href="/kit-digital/" data-magnetic>¿Puedo pedir la ayuda? <span>→</span></a>
+            <a class="link-arrow" href="/contacto/">Pregúntanos sin compromiso</a>
+          </div>
+        </div>
       </div>
       <img class="kit-logos" src="/assets/img/logo-digitalizadores-1536x178-1.png" alt="Financiado por la Unión Europea, NextGenerationEU, Gobierno de España, Plan de Recuperación y Kit Digital" loading="lazy" width="1536" height="178">
     </div>

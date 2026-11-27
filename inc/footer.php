@@ -2,7 +2,7 @@
 <section class="cta-band">
   <div class="cta-card" data-fade>
     <div>
-      <p class="kicker">_Hablemos</p>
+      <p class="kicker">Hablemos</p>
       <h2 class="h2">¿Tienes una idea?<br><span class="accent">Le damos forma.</span></h2>
       <p class="cta-text">Cuéntanos qué necesitas y te respondemos en menos de 24 horas con una propuesta sin compromiso. Trabajamos con empresas de toda España.</p>
     </div>
@@ -16,7 +16,7 @@
 
 <footer class="site-footer">
   <div class="footer-services">
-    <p class="kicker">_Servicios</p>
+    <p class="kicker">Servicios</p>
     <ul>
       <?php foreach ($GLOBALS['SERVICES'] as $s): ?><li><a href="/servicios/<?= $s['slug'] ?>/"><span><?= e($s['name']) ?></span><i aria-hidden="true">↗</i></a></li><?php endforeach; ?>
     </ul>

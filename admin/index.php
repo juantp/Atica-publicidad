@@ -104,6 +104,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->prepare('DELETE FROM categories WHERE id = ?')->execute([(int)post('id')]);
                 flash('Categoría eliminada (los trabajos no se borran).'); go('p=categories');
 
+            /* ---- Servicios ---- */
+            case 'service_save':
+                $id = (int)post('id');
+                if (post('name') === '') throw new RuntimeException('Escribe el nombre del servicio.');
+                $pdo->prepare('UPDATE services SET name = ?, short = ?, sort = ?, visible = ? WHERE id = ?')->execute([post('name'), post('short'), (int)post('sort'), isset($_POST['visible']) ? 1 : 0, $id]);
+                if ($img = upload_image($_FILES['img'] ?? [], 'servicios', 1400)) {
+                    delete_upload($pdo->query("SELECT img FROM services WHERE id = $id")->fetchColumn());
+                    $pdo->prepare('UPDATE services SET img = ? WHERE id = ?')->execute([$img, $id]);
+                }
+                flash('Servicio guardado.'); go('p=services');
+
             /* ---- Logos de clientes ---- */
             case 'client_save':
                 $id = (int)post('id');
@@ -422,6 +433,40 @@ case 'categories':
         <button class="btn"><?= $ec ? 'Guardar' : 'Añadir' ?></button> <?php if ($ec): ?><a href="/admin/?p=categories">Cancelar</a><?php endif; ?>
       </form>
     </div>
+    <?php layout_end(); break;
+
+/* ---------------- SERVICIOS ---------------- */
+case 'services':
+    $rows = get_services(true);
+    layout_start('Servicios', 'services'); ?>
+    <header class="head"><h1>Servicios</h1></header>
+    <p class="muted tip">La foto aparece al pasar el ratón por cada servicio en la portada. Mejor horizontal, mínimo 1000 px de ancho.</p>
+    <div class="cards">
+    <?php foreach ($rows as $r): ?>
+      <a class="pcard card <?= $r['visible'] ? '' : 'off' ?>" href="/admin/?p=service&id=<?= $r['id'] ?>">
+        <span class="pcard-img"><?php if ($r['img']): ?><img src="<?= e(img_url($r['img'])) ?>" alt="" loading="lazy"><?php endif; ?></span>
+        <span class="pcard-body"><b><?= e($r['name']) ?></b><small class="muted"><?= e($r['short']) ?></small><span class="muted small">Orden <?= (int)$r['sort'] ?><?= $r['visible'] ? '' : ' · Oculto' ?></span></span>
+      </a>
+    <?php endforeach; ?>
+    </div>
+    <?php layout_end(); break;
+
+case 'service':
+    $id = (int)($_GET['id'] ?? 0);
+    $r = $pdo->query("SELECT * FROM services WHERE id = $id")->fetch();
+    if (!$r) go('p=services');
+    layout_start($r['name'], 'services'); ?>
+    <header class="head"><div><a class="back" href="/admin/?p=services">← Servicios</a><h1><?= e($r['name']) ?></h1></div></header>
+    <form class="card form narrow" method="post" enctype="multipart/form-data"><?= csrf_field() ?><input type="hidden" name="action" value="service_save"><input type="hidden" name="id" value="<?= $r['id'] ?>">
+      <label>Nombre<input name="name" required value="<?= e($r['name']) ?>"></label>
+      <label>Descripción corta <small>(aparece en la lista de servicios)</small><textarea name="short" rows="3"><?= e($r['short']) ?></textarea></label>
+      <h3>Foto</h3>
+      <div class="preview cover" id="sprev"><?php if ($r['img']): ?><img src="<?= e(img_url($r['img'])) ?>" alt=""><?php endif; ?></div>
+      <label class="drop">Cambiar foto<input type="file" name="img" accept="image/*" data-preview="#sprev"></label>
+      <div class="grid-2"><label>Orden<input type="number" name="sort" value="<?= (int)$r['sort'] ?>"></label><label class="check"><input type="checkbox" name="visible" <?= $r['visible'] ? 'checked' : '' ?>> Visible en la web</label></div>
+      <p class="muted small">La dirección de la página (/servicios/<?= e($r['slug']) ?>/) no cambia para no perder posicionamiento.</p>
+      <button class="btn">Guardar</button>
+    </form>
     <?php layout_end(); break;
 
 /* ---------------- LOGOS DE CLIENTES ---------------- */
