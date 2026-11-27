@@ -133,3 +133,8 @@ body.out .main { padding: 16px; width: 100%; }
 .ql-snow .ql-tooltip a.ql-remove::before { content: "Quitar"; }
 .ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: "Guardar"; }
 .ql-snow .ql-tooltip[data-mode=link]::before { content: "Dirección:"; }
+
+/* Vista previa de Google */
+.serp { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 4px 0 16px; background: #fff; font-family: Arial, sans-serif; }
+.serp small { color: #4d5156; font-size: 12px; } .serp b { display: block; color: #1a0dab; font-size: 19px; font-weight: 400; margin: 4px 0 3px; }
+.serp p { color: #4d5156; font-size: 14px; line-height: 1.5; margin: 0; }

@@ -1,36 +1,42 @@
 <?php
 require __DIR__ . '/inc/config.php';
 $posts = get_posts();
-$page = [
-  'title' => 'Blog de marketing, diseño web e inteligencia artificial | Atica',
-  'description' => 'Consejos prácticos sobre diseño web, marketing digital, SEO, software a medida e inteligencia artificial para pymes y autónomos.',
-  'path' => '/blog/',
-  'schema' => [['@context' => 'https://schema.org', '@type' => 'Blog', 'name' => 'Blog de Atica Publicidad', 'url' => SITE_URL . '/blog/', 'publisher' => ['@id' => SITE_URL . '/#empresa']]],
-];
+$page = array_merge(page_meta('/blog/'), [
+  'body_class' => 'page-blog',
+  'schema' => [
+    ['@context' => 'https://schema.org', '@type' => 'Blog', 'name' => 'Blog de Atica Publicidad', 'url' => SITE_URL . '/blog/', 'publisher' => ['@id' => SITE_URL . '/#empresa'],
+     'blogPost' => array_map(fn($b) => ['@type' => 'BlogPosting', 'headline' => $b['title'], 'url' => SITE_URL . '/blog/' . $b['slug'] . '/', 'datePublished' => date('c', strtotime($b['published_at']))], array_slice($posts, 0, 10))],
+    breadcrumb_schema([['Inicio', '/'], ['Blog', '/blog/']]),
+  ],
+]);
 require __DIR__ . '/inc/head.php';
 require __DIR__ . '/inc/header.php';
 ?>
-<main id="main">
-  <section class="page-hero">
+<main id="main" class="bg-dark">
+  <section class="blog-hero">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Migas de pan" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Blog</span></nav>
-      <h1 class="h1" data-fade>Ideas para hacer <span class="accent">crecer</span> tu negocio</h1>
-      <p class="lead" data-fade>Marketing, diseño web, software e inteligencia artificial explicados de forma clara y práctica.</p>
+      <h1 class="blog-title" data-giant><span>Blog<i>.</i></span></h1>
+      <p class="lead" data-fade>Ideas prácticas sobre marketing, diseño web, software e inteligencia artificial para hacer crecer tu negocio.</p>
     </div>
   </section>
-  <section class="section bg-cream page-end-cream">
+  <section class="section blog-list">
     <div class="wrap">
       <?php if (!$posts): ?><p class="empty">Pronto publicaremos nuevos artículos.</p><?php else: ?>
-      <div class="post-grid">
-        <?php foreach ($posts as $b): ?>
-        <a class="post-card" href="/blog/<?= e($b['slug']) ?>/" data-card>
-          <span class="post-img"><?php if ($b['cover']): ?><img src="<?= e(img_url($b['cover'])) ?>" alt="" loading="lazy" width="600" height="400"><?php endif; ?></span>
-          <time datetime="<?= e(substr($b['published_at'], 0, 10)) ?>"><?= e(fecha($b['published_at'])) ?></time>
-          <h2 class="h4"><?= e($b['title']) ?></h2>
-          <p><?= e($b['excerpt']) ?></p>
-        </a>
+      <div class="news-grid" data-news>
+        <?php foreach ($posts as $i => $b): ?>
+        <article class="news-card<?= $i >= 12 ? ' is-more' : '' ?>" data-card>
+          <a href="/blog/<?= e($b['slug']) ?>/" class="news-link">
+            <span class="news-img"><?php if ($b['cover']): ?><img src="<?= e(img_url($b['cover'])) ?>" alt="" loading="lazy" width="600" height="420"><?php endif; ?></span>
+            <span class="news-meta"><?= read_time($b['body']) ?> · <time datetime="<?= e(substr($b['published_at'], 0, 10)) ?>"><?= e(fecha($b['published_at'])) ?></time></span>
+            <h2 class="news-title"><?= e($b['title']) ?></h2>
+            <p><?= e($b['excerpt']) ?></p>
+            <span class="news-btn">Leer artículo <i>→</i></span>
+          </a>
+        </article>
         <?php endforeach; ?>
       </div>
+      <?php if (count($posts) > 12): ?><div class="more-wrap"><button class="pill-btn pill-light" type="button" data-more>Cargar más <span>↓</span></button></div><?php endif; ?>
       <?php endif; ?>
     </div>
   </section>

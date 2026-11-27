@@ -41,6 +41,21 @@
     });
   }
 
+  /* ---------- Mapa: se carga solo al pulsar (evita cookies de Google) ---------- */
+  const mapBox = document.querySelector('[data-map]');
+  if (mapBox) mapBox.querySelector('[data-map-load]').addEventListener('click', () => {
+    mapBox.innerHTML = '<iframe src="' + mapBox.dataset.map + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Atica Publicidad" allowfullscreen></iframe>';
+  });
+
+  /* ---------- Blog: cargar más ---------- */
+  const moreBtn = document.querySelector('[data-more]');
+  if (moreBtn) moreBtn.addEventListener('click', () => {
+    const hidden = [...document.querySelectorAll('.news-card.is-more')];
+    hidden.slice(0, 12).forEach(c => { c.classList.remove('is-more'); c.style.opacity = 1; c.style.transform = 'none'; });
+    if (hidden.length <= 12) moreBtn.parentNode.remove();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  });
+
   /* ---------- Filtro de proyectos por categoría ---------- */
   const filterBar = document.querySelector('[data-filter-bar]');
   if (filterBar) {
@@ -282,6 +297,61 @@
       cur.classList.toggle('is-link', !view && !!link);
     });
   }
+
+  /* ---------- Palabras gigantes (servicios, agencia, blog) ---------- */
+  document.querySelectorAll('[data-giant]').forEach(el => {
+    gsap.from(el.children, { yPercent: 70, opacity: 0, rotate: 3, transformOrigin: '0% 100%', duration: 1.3, stagger: 0.12, ease: 'expo.out', delay: introDelay + 0.1 });
+  });
+
+  /* ---------- Imágenes con parallax ---------- */
+  gsap.utils.toArray('[data-parallax]').forEach(el => {
+    const amt = parseFloat(el.dataset.parallax) || 10;
+    const target = el.querySelector('img') || el;
+    if (el.classList.contains('svc-band-img')) {
+      gsap.fromTo(target, { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.from(el, { clipPath: 'inset(12% 6% 12% 6% round 22px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+    } else {
+      gsap.fromTo(el, { yPercent: amt }, { yPercent: -amt, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
+  });
+
+  /* ---------- Número gigante del servicio ---------- */
+  const svcNum = document.querySelector('[data-svc-num]');
+  if (svcNum) {
+    gsap.from(svcNum, { xPercent: 30, opacity: 0, duration: 1.6, ease: 'expo.out', delay: introDelay + 0.2 });
+    gsap.to(svcNum, { yPercent: 40, ease: 'none', scrollTrigger: { trigger: '.svc-hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  /* ---------- Línea de pasos que se rellena ---------- */
+  gsap.utils.toArray('[data-steps]').forEach(el => {
+    gsap.fromTo(el, { '--prog': 0 }, { '--prog': 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 55%', scrub: true } });
+    gsap.from(el.children, { y: 40, opacity: 0, stagger: 0.12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+
+  /* ---------- Bloques en cascada ---------- */
+  [['.includes li', 0.07], ['.sol-grid li', 0.05], ['.checklist li', 0.07], ['.after-steps li', 0.1], ['.values li', 0.1], ['.svc-big li', 0.05], ['.others-list li', 0.03], ['.rel-services li', 0.06]].forEach(([sel, st]) => {
+    const els = gsap.utils.toArray(sel); if (!els.length) return;
+    ST.batch(els, { start: 'top 90%', onEnter: b => gsap.from(b, { y: 40, opacity: 0, stagger: st, duration: 0.9, ease: 'expo.out', overwrite: true }) });
+  });
+
+  /* ---------- Proceso en círculo: los pasos se iluminan por turnos ---------- */
+  const orbit = document.querySelector('[data-orbit]');
+  if (orbit) {
+    const items = orbit.querySelectorAll('.orbit-steps li'); let k = 0;
+    gsap.from(items, { scale: 0, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'back.out(1.8)', scrollTrigger: { trigger: orbit, start: 'top 80%' } });
+    setInterval(() => { items.forEach(i => i.classList.remove('on')); items[k % items.length].classList.add('on'); k++; }, 1300);
+  }
+
+  /* ---------- Año "Desde 2000" que cuenta ---------- */
+  const year = document.querySelector('[data-year]');
+  if (year) {
+    const o = { y: 1980 };
+    gsap.to(o, { y: 2000, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: year, start: 'top 85%' }, onUpdate: () => { year.textContent = Math.round(o.y); } });
+  }
+
+  /* ---------- Barra de lectura del artículo ---------- */
+  const prog = document.querySelector('[data-progress]');
+  if (prog) gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#main', start: 'top top', end: 'bottom bottom', scrub: 0.3 } });
 
   /* ---------- Botones magnéticos ---------- */
   if (finePointer) {

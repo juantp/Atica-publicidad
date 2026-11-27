@@ -2,8 +2,11 @@
 // Mapa del sitio para Google (se genera solo con los trabajos y artículos publicados)
 require __DIR__ . '/inc/config.php';
 header('Content-Type: application/xml; charset=utf-8');
-$urls = [['/', '1.0'], ['/proyectos/', '0.8'], ['/blog/', '0.7'], ['/contacto/', '0.6']];
-foreach ($GLOBALS['SERVICES'] as $s) if (is_file(__DIR__ . '/servicio.php')) $urls[] = ['/servicios/' . $s['slug'] . '/', '0.9'];
+$urls = [];
+foreach (array_keys(seo_defaults()) as $path) {
+    $prio = $path === '/' ? '1.0' : (str_starts_with($path, '/servicios/') ? '0.9' : (str_starts_with($path, '/politica') || $path === '/aviso-legal/' ? '0.2' : '0.7'));
+    $urls[] = [$path, $prio];
+}
 foreach (get_projects() as $p) $urls[] = ['/proyectos/' . $p['slug'] . '/', '0.6', $p['updated_at']];
 foreach (get_posts() as $b) $urls[] = ['/blog/' . $b['slug'] . '/', '0.6', $b['updated_at'] ?: $b['published_at']];
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";

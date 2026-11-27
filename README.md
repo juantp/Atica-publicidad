@@ -32,3 +32,9 @@ La primera vez que se abre la web se crea la base de datos con los 29 trabajos, 
 ## Mientras esté en pruebas
 `SITE_NOINDEX = true` en `inc/config.php` y `robots.txt` bloquean Google.
 Al publicar en el dominio definitivo: cambiar `SITE_URL`, poner `SITE_NOINDEX = false` y en `robots.txt` permitir todo y añadir `Sitemap: https://aticapublicidad.com/sitemap.xml`.
+
+## SEO
+- **Título y descripción de cada página fija** (inicio, agencia, servicios, cada servicio, Kit Digital, contacto, blog, legales): Panel → **SEO**. Si dejas un campo vacío se usa el texto por defecto (`inc/seo.php` y `inc/services-content.php`).
+- **Trabajos y artículos:** apartado SEO dentro de cada uno en el panel.
+- **Schema (datos estructurados):** automático. Empresa local en todas las páginas; Service + FAQPage en cada servicio; BlogPosting en artículos; CreativeWork en trabajos; BreadcrumbList en todas.
+- **Mapa del sitio:** `/sitemap.xml`, se genera solo.

@@ -41,3 +41,4 @@ $SERVICES_DEFAULT = [
 
 require_once __DIR__ . '/db.php';
 $SERVICES = get_services();
+require_once __DIR__ . '/seo.php';

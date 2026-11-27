@@ -17,6 +17,12 @@ $telefono = $clean('telefono');
 $email    = $clean('email');
 $servicio = $clean('servicio');
 $mensaje  = trim((string)($_POST['mensaje'] ?? ''));
+// Campos extra del formulario de contacto completo
+$extra = [];
+foreach (['empresa' => 'Empresa', 'web' => 'Web actual', 'objetivo' => 'Objetivo', 'presupuesto' => 'Inversión orientativa'] as $k => $label) {
+    if (($v = $clean($k)) !== '') $extra[] = "$label: $v";
+}
+if ($extra) $mensaje = implode("\n", $extra) . "\n\n" . $mensaje;
 
 if ($nombre === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) respond(false, 'Revisa tu nombre y tu email.');
 if (empty($_POST['privacidad'])) respond(false, 'Debes aceptar la política de privacidad.');

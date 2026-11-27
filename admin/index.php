@@ -198,6 +198,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->prepare('DELETE FROM posts WHERE id = ?')->execute([$id]);
                 flash('Artículo eliminado.'); go('p=posts');
 
+            /* ---- SEO de páginas fijas ---- */
+            case 'seo_save':
+                $path = post('path');
+                if (!isset(seo_defaults()[$path])) throw new RuntimeException('Página no válida.');
+                $pdo->prepare("INSERT INTO seo_pages (path, title, description, updated_at) VALUES (?,?,?,datetime('now','localtime'))
+                    ON CONFLICT(path) DO UPDATE SET title = excluded.title, description = excluded.description, updated_at = excluded.updated_at")
+                    ->execute([$path, post('title'), post('description')]);
+                flash('SEO guardado. Deja un campo vacío para volver al texto por defecto.'); go('p=seo');
+
             /* ---- Cuenta ---- */
             case 'account':
                 $st = $pdo->prepare('SELECT pass_hash FROM users WHERE id = ?'); $st->execute([user()['id']]);
@@ -567,6 +576,38 @@ case 'post':
     </form>
     <?php if ($id): ?><form method="post" class="danger-zone"><?= csrf_field() ?><input type="hidden" name="action" value="post_delete"><input type="hidden" name="id" value="<?= $id ?>"><button class="link-danger" data-confirm="¿Eliminar este artículo?">Eliminar artículo</button></form><?php endif;
     layout_end(); break;
+
+/* ---------------- SEO ---------------- */
+case 'seo':
+    $over = $pdo->query('SELECT * FROM seo_pages')->fetchAll(PDO::FETCH_UNIQUE);
+    $edit = $_GET['path'] ?? '';
+    layout_start('SEO', 'seo'); ?>
+    <header class="head"><h1>SEO de las páginas</h1></header>
+    <p class="muted tip">Título y descripción que muestra Google en los resultados. Los trabajos y artículos del blog tienen su propio apartado SEO dentro de cada uno.</p>
+    <?php if ($edit && isset(seo_defaults()[$edit])):
+      [$name, $dt, $dd] = seo_defaults()[$edit]; $o = $over[$edit] ?? ['title' => '', 'description' => '']; ?>
+    <form class="card form" method="post" style="max-width:760px;margin-bottom:18px"><?= csrf_field() ?><input type="hidden" name="action" value="seo_save"><input type="hidden" name="path" value="<?= e($edit) ?>">
+      <h2><?= e($name) ?> <small class="muted"><?= e($edit) ?></small></h2>
+      <label>Título para Google <small data-count-for="st">(recomendado: 50-60 caracteres)</small><input id="st" name="title" maxlength="80" value="<?= e($o['title']) ?>" placeholder="<?= e($dt) ?>"></label>
+      <label>Descripción para Google <small data-count-for="sd">(recomendado: 140-160 caracteres)</small><textarea id="sd" name="description" rows="3" maxlength="200" placeholder="<?= e($dd) ?>"><?= e($o['description']) ?></textarea></label>
+      <div class="serp"><small><?= e(parse_url(SITE_URL, PHP_URL_HOST) . rtrim($edit, '/')) ?></small><b data-serp-title><?= e($o['title'] ?: $dt) ?></b><p data-serp-desc><?= e($o['description'] ?: $dd) ?></p></div>
+      <button class="btn">Guardar</button> <a href="/admin/?p=seo">Cancelar</a>
+    </form>
+    <script>
+    (() => { const t = document.getElementById('st'), d = document.getElementById('sd');
+      const upd = () => {
+        document.querySelector('[data-serp-title]').textContent = t.value || t.placeholder;
+        document.querySelector('[data-serp-desc]').textContent = d.value || d.placeholder;
+        [[t, 60], [d, 160]].forEach(([el, max]) => { const n = (el.value || el.placeholder).length; const c = document.querySelector('[data-count-for=' + el.id + ']'); c.textContent = n + ' caracteres' + (n > max ? ' · algo largo, Google puede cortarlo' : ''); c.style.color = n > max ? '#c62828' : ''; });
+      }; t.addEventListener('input', upd); d.addEventListener('input', upd); upd(); })();
+    </script>
+    <?php endif; ?>
+    <div class="card"><table class="table"><thead><tr><th>Página</th><th>Título en Google</th><th></th></tr></thead><tbody>
+    <?php foreach (seo_defaults() as $path => [$name, $dt, $dd]): $o = $over[$path] ?? null; ?>
+      <tr onclick="location='/admin/?p=seo&path=<?= rawurlencode($path) ?>'"><td><b><?= e($name) ?></b><br><small class="muted"><?= e($path) ?></small></td><td><?= e(($o['title'] ?? '') ?: $dt) ?></td><td class="nowrap"><?= $o && ($o['title'] || $o['description']) ? '<span class="pill s-cliente">Personalizado</span>' : '<span class="pill">Por defecto</span>' ?></td></tr>
+    <?php endforeach; ?>
+    </tbody></table></div>
+    <?php layout_end(); break;
 
 /* ---------------- CUENTA ---------------- */
 case 'account':

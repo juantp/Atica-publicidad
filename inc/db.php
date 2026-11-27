@@ -43,6 +43,7 @@ function db_schema(PDO $pdo): void {
 /** Cambios de estructura para bases de datos ya creadas (se ejecuta siempre, es rápido) */
 function db_migrate(PDO $pdo): void {
     $pdo->exec("CREATE TABLE IF NOT EXISTS services (id INTEGER PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, short TEXT DEFAULT '', img TEXT DEFAULT '', sort INTEGER DEFAULT 0, visible INTEGER DEFAULT 1)");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS seo_pages (path TEXT PRIMARY KEY, title TEXT DEFAULT '', description TEXT DEFAULT '', updated_at TEXT DEFAULT CURRENT_TIMESTAMP)");
     if (!(int)$pdo->query('SELECT COUNT(*) FROM services')->fetchColumn()) {
         foreach ($GLOBALS['SERVICES_DEFAULT'] ?? [] as $i => $sv) {
             $pdo->prepare('INSERT INTO services (slug, name, short, img, sort) VALUES (?,?,?,?,?)')->execute([$sv['slug'], $sv['name'], $sv['short'], $sv['img'], $i]);
@@ -137,6 +138,8 @@ function slugify(string $s): string {
 // Markdown mínimo: ## títulos, ### subtítulos, **negrita**, *cursiva*, [enlace](url), listas con "- "
 function md(string $text): string {
     $text = str_replace("\r\n", "\n", trim($text));
+    // Un título siempre forma su propio bloque, aunque no tenga línea en blanco después
+    $text = preg_replace('/^(#{2,3} .+)$/m', "\n$1\n", $text);
     $blocks = preg_split("/\n{2,}/", $text);
     $out = '';
     $inline = function (string $s): string {
@@ -244,4 +247,10 @@ function sanitize_html(string $html): string {
 function render_body(string $body): string {
     $t = ltrim($body);
     return $t !== '' && $t[0] === '<' ? sanitize_html($body) : md($body);
+}
+
+/** Minutos de lectura aproximados */
+function read_time(string $body): string {
+    $m = max(1, (int)ceil(count(preg_split('/\s+/u', trim(strip_tags(render_body($body))))) / 200));
+    return $m . ($m === 1 ? ' minuto' : ' minutos');
 }

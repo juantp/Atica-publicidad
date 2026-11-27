@@ -4,9 +4,7 @@ $projects = get_projects();
 $cats = array_filter(get_categories(), fn($c) => $c['total'] > 0);
 
 $page = [
-  'title' => 'Proyectos de diseño web, branding y software | Atica Publicidad',
-  'description' => 'Webs, tiendas online, aplicaciones a medida, identidad corporativa y campañas que hemos hecho para empresas y ayuntamientos. Descubre nuestros trabajos.',
-  'path' => '/proyectos/',
+  ...page_meta('/proyectos/'),
   'schema' => [[
     '@context' => 'https://schema.org', '@type' => 'BreadcrumbList',
     'itemListElement' => [

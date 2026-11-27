@@ -6,11 +6,10 @@ $clients  = get_clients();
 $posts    = get_posts(3);
 
 $page = [
-  'title' => 'Agencia de Publicidad, Diseño Web e IA | Atica Publicidad',
-  'description' => 'Agencia de publicidad y diseño: webs, tiendas online, software a medida, chatbots e inteligencia artificial, marketing y SEO. Más de 20 años ayudando a empresas de toda España. Pide presupuesto.',
-  'path' => '/',
+  ...page_meta('/'),
   'body_class' => 'home',
   'preload_poster' => true,
+  'schema' => [['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => 'Atica Publicidad', 'url' => SITE_URL . '/', 'inLanguage' => 'es-ES', 'publisher' => ['@id' => SITE_URL . '/#empresa']]],
 ];
 
 $circleOuter = 'DISEÑO WEB • CHATBOT IA • APPS • AUTOMATIZACIÓN IA • ';
