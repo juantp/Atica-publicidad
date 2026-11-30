@@ -51,6 +51,7 @@
       <li><a href="/aviso-legal/">Aviso legal</a></li>
       <li><a href="/politica-de-privacidad/">Privacidad</a></li>
       <li><a href="/politica-de-cookies/">Cookies</a></li>
+      <li><button type="button" class="link-btn" data-cookies-open>Configurar cookies</button></li>
     </ul>
   </div>
 </footer>
@@ -60,6 +61,54 @@
   <span class="wa-label">WhatsApp</span>
 </a>
 
+
+<!-- Aviso de cookies -->
+<div class="ck-banner" role="region" aria-label="Aviso de cookies" data-ck-banner hidden>
+  <div class="ck-banner-in">
+    <p class="ck-title"><span aria-hidden="true">🍪</span> Usamos cookies</p>
+    <p class="ck-text">Utilizamos cookies propias necesarias para que la web funcione y, solo si lo aceptas, cookies de análisis, de publicidad y de contenido de terceros (como Google Maps). Puedes aceptarlas, rechazarlas o elegir cuáles. Más información en la <a href="/politica-de-cookies/">política de cookies</a>.</p>
+    <div class="ck-actions">
+      <button type="button" class="ck-btn ck-solid" data-ck="accept">Aceptar todas</button>
+      <button type="button" class="ck-btn ck-solid" data-ck="reject">Rechazar todas</button>
+      <button type="button" class="ck-btn ck-ghost" data-ck="config">Configurar</button>
+    </div>
+  </div>
+</div>
+
+<dialog class="ck-modal" data-ck-modal aria-labelledby="ck-modal-title">
+  <form method="dialog" class="ck-modal-in">
+    <header class="ck-modal-head">
+      <h2 id="ck-modal-title">Configuración de cookies</h2>
+      <button type="button" class="ck-close" data-ck="close" aria-label="Cerrar">×</button>
+    </header>
+    <p class="ck-text">Elige qué cookies quieres permitir. Puedes cambiar tu decisión cuando quieras desde el enlace «Configurar cookies» del pie de la web.</p>
+    <div class="ck-cats">
+      <div class="ck-cat">
+        <div class="ck-cat-head"><div><b>Necesarias</b><small>Siempre activas</small></div><span class="ck-switch is-locked" aria-hidden="true"><i></i></span></div>
+        <p>Imprescindibles para que la web funcione y para recordar tu elección sobre las cookies (<code>atica_consent</code>) y la sesión del panel privado. No se pueden desactivar.</p>
+      </div>
+      <div class="ck-cat">
+        <div class="ck-cat-head"><div><b>Análisis</b><small>Google Analytics</small></div><label class="ck-switch"><input type="checkbox" name="analytics"><i></i><span class="sr-only">Permitir cookies de análisis</span></label></div>
+        <p>Nos ayudan a saber cuántas personas visitan la web y qué páginas consultan, de forma agregada, para mejorarla.</p>
+      </div>
+      <div class="ck-cat">
+        <div class="ck-cat-head"><div><b>Publicidad</b><small>Google Ads, Meta</small></div><label class="ck-switch"><input type="checkbox" name="marketing"><i></i><span class="sr-only">Permitir cookies de publicidad</span></label></div>
+        <p>Permiten medir nuestras campañas y mostrarte anuncios relacionados con tus intereses en otras webs y redes sociales.</p>
+      </div>
+      <div class="ck-cat">
+        <div class="ck-cat-head"><div><b>Contenido de terceros</b><small>Google Maps, vídeos</small></div><label class="ck-switch"><input type="checkbox" name="external"><i></i><span class="sr-only">Permitir contenido de terceros</span></label></div>
+        <p>Cargan servicios externos integrados en la web, como el mapa de la página de contacto. Esos servicios pueden instalar sus propias cookies.</p>
+      </div>
+    </div>
+    <footer class="ck-modal-foot">
+      <button type="button" class="ck-btn ck-solid" data-ck="reject">Rechazar todas</button>
+      <button type="button" class="ck-btn ck-ghost" data-ck="save">Guardar selección</button>
+      <button type="button" class="ck-btn ck-solid" data-ck="accept">Aceptar todas</button>
+    </footer>
+  </form>
+</dialog>
+
+<script src="<?= asset('js/cookies.js') ?>" defer></script>
 <script src="<?= asset('vendor/gsap.min.js') ?>" defer></script>
 <script src="<?= asset('vendor/ScrollTrigger.min.js') ?>" defer></script>
 <script src="<?= asset('vendor/SplitText.min.js') ?>" defer></script>

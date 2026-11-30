@@ -21,7 +21,9 @@ require __DIR__ . '/header.php';
       <nav class="legal-nav" aria-label="Textos legales">
         <?php foreach ($docs as $p => [$t]): ?><a href="<?= $p ?>" <?= $p === $legalPath ? 'aria-current="page"' : '' ?>><?= e($t) ?></a><?php endforeach; ?>
       </nav>
-      <div class="prose"><?= md($legalBody) ?></div>
+      <div class="prose"><?= md($legalBody) ?>
+        <?php if ($legalPath === '/politica-de-cookies/'): ?><p class="cookie-cta"><button type="button" class="pill-btn" data-cookies-open>Cambiar mi configuración de cookies <span>→</span></button></p><?php endif; ?>
+      </div>
     </div>
   </section>
 </main>

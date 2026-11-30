@@ -38,3 +38,9 @@ Al publicar en el dominio definitivo: cambiar `SITE_URL`, poner `SITE_NOINDEX = 
 - **Trabajos y artículos:** apartado SEO dentro de cada uno en el panel.
 - **Schema (datos estructurados):** automático. Empresa local en todas las páginas; Service + FAQPage en cada servicio; BlogPosting en artículos; CreativeWork en trabajos; BreadcrumbList en todas.
 - **Mapa del sitio:** `/sitemap.xml`, se genera solo.
+
+## Cookies
+- Aviso con **Aceptar todas / Rechazar todas / Configurar** (mismo peso visual, criterio AEPD) y panel por categorías: necesarias, análisis, publicidad y contenido de terceros.
+- La decisión se guarda 12 meses en la cookie `atica_consent`; se reabre desde «Configurar cookies» en el pie o en la política de cookies.
+- Cada decisión queda registrada (fecha, elección e IP anonimizada). Exportable desde el panel → Inicio → «Consentimientos de cookies».
+- Para activar Google Analytics o el píxel de Meta: rellena `GA4_ID` o `META_PIXEL_ID` en `inc/config.php`. Solo se cargan si el visitante lo acepta (Google Consent Mode v2 incluido).

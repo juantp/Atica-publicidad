@@ -63,27 +63,37 @@ MD],
 
 '/politica-de-cookies/' => ['Política de cookies', <<<MD
 ## Qué son las cookies
-Las cookies son pequeños archivos que un sitio web guarda en tu navegador para que funcione correctamente o para recordar información sobre tu visita.
+Las cookies son pequeños archivos que un sitio web guarda en tu navegador para que funcione correctamente, para recordar tus preferencias o para obtener información sobre tu visita.
+
+## Cómo gestionamos tu consentimiento
+Al entrar por primera vez te mostramos un aviso para **aceptar**, **rechazar** o **configurar** las cookies. Solo las cookies necesarias se instalan sin tu permiso. Tu decisión se guarda durante **12 meses**; pasado ese tiempo, o si cambian las cookies que usamos, te la volveremos a pedir. Puedes cambiarla en cualquier momento desde el enlace **«Configurar cookies»** del pie de la web.
 
 ## Cookies que utiliza esta web
-Este sitio web **solo utiliza cookies técnicas**, necesarias para su funcionamiento, que no requieren tu consentimiento:
 
-- **atica_admin:** cookie de sesión del panel de gestión, solo para el personal autorizado. Se elimina al cerrar el navegador.
+### Necesarias (siempre activas)
+- **atica_consent** (propia, 12 meses): guarda tu elección sobre las cookies.
+- **atica_admin** (propia, sesión): solo para el personal autorizado que accede al panel de gestión.
 
-No utilizamos cookies de análisis ni de publicidad.
+### Análisis (solo si las aceptas)
+- **_ga y _ga_XXXX** (Google Analytics, 2 años): estadísticas de uso de la web de forma agregada.
 
-## Contenidos de terceros
-El **mapa** de la página de contacto se carga desde Google Maps solo cuando pulsas el botón para verlo. En ese momento Google puede instalar sus propias cookies, de acuerdo con su [política de privacidad](https://policies.google.com/privacy).
+### Publicidad (solo si las aceptas)
+- **_fbp** (Meta, 3 meses) y **_gcl_au** (Google Ads, 3 meses): medición de campañas y publicidad personalizada.
 
-## Cómo gestionar las cookies
-Puedes permitir, bloquear o eliminar las cookies desde la configuración de tu navegador:
+### Contenido de terceros (solo si lo aceptas)
+- **Google Maps**: el mapa de la página de contacto. Google puede instalar sus propias cookies conforme a su [política de privacidad](https://policies.google.com/privacy).
+
+Las cookies de análisis y publicidad solo se activan si en algún momento usamos esas herramientas; mientras tanto no se instalan aunque las aceptes.
+
+## Transferencias internacionales
+Algunos proveedores (Google y Meta) pueden tratar datos fuera del Espacio Económico Europeo. Lo hacen al amparo del Marco de Privacidad de Datos UE-EE. UU. y de las cláusulas contractuales tipo de la Comisión Europea.
+
+## Cómo gestionar las cookies desde tu navegador
+Además de nuestro panel de configuración, puedes permitir, bloquear o eliminar las cookies desde tu navegador:
 
 - [Google Chrome](https://support.google.com/chrome/answer/95647)
 - [Mozilla Firefox](https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias)
 - [Safari](https://support.apple.com/es-es/guide/safari/sfri11471/mac)
 - [Microsoft Edge](https://support.microsoft.com/es-es/microsoft-edge/eliminar-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09)
-
-## Cambios
-Si en el futuro añadimos herramientas de análisis o publicidad, actualizaremos esta política y te pediremos tu consentimiento antes de instalarlas.
 MD],
 ];

@@ -30,7 +30,10 @@ $ogImage   = SITE_URL . ($page['image'] ?? '/assets/img/hero-poster.jpg');
 <link rel="preload" href="/assets/fonts/satoshi.woff2" as="font" type="font/woff2" crossorigin>
 <?php if (!empty($page['preload_poster'])): ?><link rel="preload" href="/assets/img/hero-poster.webp" as="image"><?php endif; ?>
 <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');
+window.ATICA_COOKIES = { v: <?= COOKIE_CONSENT_VERSION ?>, ga: <?= json_encode(GA4_ID) ?>, meta: <?= json_encode(META_PIXEL_ID) ?> };
+window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });</script>
 
 <?php
 // Datos estructurados: empresa local (se repite en todas las páginas)

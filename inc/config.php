@@ -6,6 +6,11 @@ const SITE_URL    = 'https://web.aticapublicidad.com';
 // Mientras la web esté en pruebas, no indexar (evita contenido duplicado con aticapublicidad.com)
 const SITE_NOINDEX = true;
 
+// Analítica y publicidad. Déjalos vacíos si no los usas: solo se cargan si el visitante los acepta.
+const GA4_ID        = '';   // Google Analytics 4, ej. 'G-XXXXXXXXXX'
+const META_PIXEL_ID = '';   // Píxel de Meta (Facebook/Instagram), ej. '1234567890'
+const COOKIE_CONSENT_VERSION = 1; // súbelo si cambian las categorías: vuelve a pedir el consentimiento
+
 const PHONE_MOBILE   = '+34 679 16 98 45';
 const PHONE_MOBILE_T = '+34679169845';
 const PHONE_FIXED    = '+34 968 58 57 66';

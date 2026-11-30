@@ -43,9 +43,13 @@
 
   /* ---------- Mapa: se carga solo al pulsar (evita cookies de Google) ---------- */
   const mapBox = document.querySelector('[data-map]');
-  if (mapBox) mapBox.querySelector('[data-map-load]').addEventListener('click', () => {
-    mapBox.innerHTML = '<iframe src="' + mapBox.dataset.map + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Atica Publicidad" allowfullscreen></iframe>';
-  });
+  if (mapBox) {
+    const loadMap = () => { mapBox.innerHTML = '<iframe src="' + mapBox.dataset.map + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Atica Publicidad" allowfullscreen></iframe>'; };
+    mapBox.querySelector('[data-map-load]').addEventListener('click', loadMap);
+    // Si ya aceptó el contenido de terceros, el mapa se carga directamente
+    const ck = window.AticaCookies && window.AticaCookies.get();
+    if (ck && ck.external) loadMap();
+  }
 
   /* ---------- Blog: cargar más ---------- */
   const moreBtn = document.querySelector('[data-more]');

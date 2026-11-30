@@ -246,6 +246,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+/* Exportar registro de consentimientos de cookies (prueba del consentimiento) */
+if ($p === 'consents_csv') {
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="consentimientos-cookies-' . date('Y-m-d') . '.csv"');
+    $out = fopen('php://output', 'w'); fwrite($out, "\xEF\xBB\xBF");
+    fputcsv($out, ['Fecha', 'ID consentimiento', 'Versión', 'Análisis', 'Publicidad', 'Terceros', 'IP (anonimizada)', 'Navegador'], ';');
+    foreach ($pdo->query('SELECT * FROM cookie_consents ORDER BY created_at DESC') as $c) fputcsv($out, [$c['created_at'], $c['consent_id'], $c['version'], $c['analytics'] ? 'Sí' : 'No', $c['marketing'] ? 'Sí' : 'No', $c['external'] ? 'Sí' : 'No', $c['ip'], $c['user_agent']], ';');
+    exit;
+}
+
 /* Exportar contactos a CSV (Excel) */
 if ($p === 'leads_csv') {
     header('Content-Type: text/csv; charset=utf-8');
@@ -271,6 +281,7 @@ case 'dashboard':
         ['Destacados en portada', $c('SELECT COUNT(*) FROM projects WHERE featured=1 AND published=1'), 'projects&f=featured'],
         ['Logos visibles', $c('SELECT COUNT(*) FROM clients WHERE visible=1'), 'clients'],
         ['Artículos del blog', $c('SELECT COUNT(*) FROM posts WHERE published=1'), 'posts'],
+        ['Consentimientos de cookies', $c('SELECT COUNT(*) FROM cookie_consents'), 'consents_csv'],
     ];
     $last = $pdo->query('SELECT * FROM leads ORDER BY created_at DESC LIMIT 6')->fetchAll();
     layout_start('Inicio', 'dashboard'); ?>
