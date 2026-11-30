@@ -329,7 +329,7 @@
   });
 
   /* ---------- Bloques en cascada ---------- */
-  [['.includes li', 0.07], ['.sol-grid li', 0.05], ['.checklist li', 0.07], ['.after-steps li', 0.1], ['.values li', 0.1], ['.svc-big li', 0.05], ['.others-list li', 0.03], ['.rel-services li', 0.06]].forEach(([sel, st]) => {
+  [['.cf-chips label', 0.03], ['.includes li', 0.07], ['.sol-grid li', 0.05], ['.checklist li', 0.07], ['.after-steps li', 0.1], ['.values li', 0.1], ['.svc-big li', 0.05], ['.others-list li', 0.03], ['.rel-services li', 0.06]].forEach(([sel, st]) => {
     const els = gsap.utils.toArray(sel); if (!els.length) return;
     ST.batch(els, { start: 'top 90%', onEnter: b => gsap.from(b, { y: 40, opacity: 0, stagger: st, duration: 0.9, ease: 'expo.out', overwrite: true }) });
   });

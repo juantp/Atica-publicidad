@@ -25,63 +25,44 @@ require __DIR__ . '/inc/header.php';
   </section>
 
   <section class="section bg-dark contact-form-sec">
-    <div class="wrap">
-      <form class="contact-form big" action="/enviar.php" method="post" data-form data-fade>
-        <div class="field-row">
-          <div class="field"><label for="f-nombre">Nombre *</label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
-          <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+    <div class="wrap cf-grid">
+      <aside class="cf-side" data-fade>
+        <p class="kicker">Hablemos directamente</p>
+        <ul class="cf-direct">
+          <li><small>Llámanos</small><a href="tel:<?= PHONE_MOBILE_T ?>"><?= PHONE_MOBILE ?></a></li>
+          <li><small>Escríbenos</small><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a></li>
+          <li><small>WhatsApp</small><a href="https://wa.me/<?= WHATSAPP ?>" target="_blank" rel="noopener">Abrir conversación ↗</a></li>
+        </ul>
+        <p class="cf-note">Te respondemos en menos de 24 horas laborables.</p>
+      </aside>
+
+      <form class="cf" action="/enviar.php" method="post" data-form data-fade>
+        <fieldset class="cf-chips">
+          <legend>¿En qué podemos ayudarte?</legend>
+          <?php foreach ($SERVICES as $s): ?>
+          <label><input type="radio" name="servicio" value="<?= e($s['name']) ?>" <?= $pre === $s['name'] ? 'checked' : '' ?>><span><?= e($s['name']) ?></span></label>
+          <?php endforeach; ?>
+          <label><input type="radio" name="servicio" value="Kit Digital" <?= $pre === 'Kit Digital' ? 'checked' : '' ?>><span>Kit Digital</span></label>
+          <label><input type="radio" name="servicio" value="No lo tengo claro"><span>No lo tengo claro</span></label>
+        </fieldset>
+
+        <div class="cf-row">
+          <div class="cf-field"><input id="f-nombre" name="nombre" required autocomplete="name" placeholder=" "><label for="f-nombre">Nombre *</label></div>
+          <div class="cf-field"><input id="f-empresa" name="empresa" autocomplete="organization" placeholder=" "><label for="f-empresa">Empresa</label></div>
         </div>
-        <div class="field-row">
-          <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-          <div class="field"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel"></div>
+        <div class="cf-row">
+          <div class="cf-field"><input id="f-email" name="email" type="email" required autocomplete="email" placeholder=" "><label for="f-email">Email *</label></div>
+          <div class="cf-field"><input id="f-tel" name="telefono" type="tel" autocomplete="tel" placeholder=" "><label for="f-tel">Teléfono</label></div>
         </div>
-        <div class="field"><label for="f-web">Web actual</label><input id="f-web" name="web" placeholder="https://" autocomplete="url"></div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-servicio">¿En qué crees que podemos ayudarte?</label>
-            <select id="f-servicio" name="servicio">
-              <option value="">Selecciona una opción</option>
-              <?php foreach ($SERVICES as $s): ?><option <?= $pre === $s['name'] ? 'selected' : '' ?>><?= e($s['name']) ?></option><?php endforeach; ?>
-              <option <?= $pre === 'Kit Digital' ? 'selected' : '' ?>>Kit Digital</option>
-              <option>No lo tengo claro</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-objetivo">¿Qué te gustaría conseguir?</label>
-            <select id="f-objetivo" name="objetivo">
-              <option value="">Qué necesitas conseguir</option>
-              <option>Conseguir más clientes</option><option>Mejorar mi imagen de marca</option><option>Vender online</option>
-              <option>Ahorrar tiempo y organizarme mejor</option><option>Aparecer en Google</option><option>Otro objetivo</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-presupuesto">Inversión orientativa</label>
-          <select id="f-presupuesto" name="presupuesto">
-            <option value="">Rango aproximado</option>
-            <option>Menos de 1.000 €</option><option>1.000 € – 3.000 €</option><option>3.000 € – 6.000 €</option><option>Más de 6.000 €</option><option>Aún no lo sé</option>
-          </select>
-        </div>
-        <div class="field"><label for="f-msg">Cuéntanos un poco más *</label><textarea id="f-msg" name="mensaje" rows="5" required placeholder="Qué tienes ahora, qué quieres conseguir, plazos, referencias o cualquier detalle importante."></textarea></div>
+        <div class="cf-field"><textarea id="f-msg" name="mensaje" rows="4" required placeholder=" "></textarea><label for="f-msg">Cuéntanos tu proyecto *</label></div>
         <div class="hp" aria-hidden="true"><label>Web <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="form-foot">
-          <label class="check"><input type="checkbox" name="privacidad" required> Acepto la <a href="/politica-de-privacidad/">política de privacidad</a></label>
-          <p class="muted-note">Si te resulta más cómodo, también puedes escribirnos por <a href="https://wa.me/<?= WHATSAPP ?>" target="_blank" rel="noopener">WhatsApp</a> y lo vemos entre manos.</p>
+
+        <div class="cf-foot">
+          <label class="cf-check"><input type="checkbox" name="privacidad" required><span></span><em>Acepto la <a href="/politica-de-privacidad/">política de privacidad</a></em></label>
+          <button class="cf-send" type="submit" data-magnetic><span>Enviar solicitud</span><i aria-hidden="true">→</i></button>
         </div>
-        <button class="pill-btn" type="submit">Enviar solicitud <span>→</span></button>
         <p class="form-msg" role="status" data-form-msg></p>
       </form>
-    </div>
-  </section>
-
-  <section class="section bg-cream">
-    <div class="wrap">
-      <header class="section-head"><p class="kicker">Después de enviar</p><h2 class="h2" data-reveal>¿Qué ocurre cuando<br>nos escribes?</h2></header>
-      <ol class="after-steps">
-        <li><span>01</span><h3>Leemos el contexto.</h3><p>Revisamos tu empresa, el punto de partida y lo que quieres conseguir.</p></li>
-        <li><span>02</span><h3>Ordenamos la necesidad.</h3><p>Valoramos qué puede ayudarte más y qué debería tener prioridad.</p></li>
-        <li><span>03</span><h3>Te proponemos el siguiente paso.</h3><p>Te respondemos en menos de 24 horas con una primera orientación, el posible alcance y la información para preparar el presupuesto.</p></li>
-      </ol>
     </div>
   </section>
 
