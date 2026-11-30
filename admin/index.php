@@ -134,8 +134,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->prepare('DELETE FROM clients WHERE id = ?')->execute([$id]);
                 flash('Logo eliminado.'); go('p=clients');
             case 'clients_order':
+                $pdo->beginTransaction();
                 foreach ((array)($_POST['order'] ?? []) as $i => $cid) $pdo->prepare('UPDATE clients SET sort = ? WHERE id = ?')->execute([$i, (int)$cid]);
-                exit('ok');
+                $pdo->commit();
+                json_out(['ok' => true, 'msg' => 'Orden de los logos guardado']);
+
+            /* ---- Trabajos: orden arrastrando, categorías y estados sin recargar ---- */
+            case 'projects_order':
+                // Reordena la lista completa: los trabajos movidos ocupan los huecos que tenían (sirve también con filtros)
+                $moved = array_map('intval', (array)($_POST['order'] ?? []));
+                $all = array_map('intval', $pdo->query('SELECT id FROM projects ORDER BY sort, id DESC')->fetchAll(PDO::FETCH_COLUMN));
+                $slots = array_keys(array_filter($all, fn($id) => in_array($id, $moved, true)));
+                foreach ($slots as $k => $pos) $all[$pos] = $moved[$k];
+                $pdo->beginTransaction();
+                foreach ($all as $i => $pid) $pdo->prepare('UPDATE projects SET sort = ? WHERE id = ?')->execute([$i, $pid]);
+                $pdo->commit();
+                json_out(['ok' => true, 'msg' => 'Orden de los trabajos guardado']);
+            case 'project_cat':
+                $pid = (int)post('id'); $cid = (int)post('cat');
+                $st = $pdo->prepare('SELECT COUNT(*) FROM project_categories WHERE project_id = ? AND category_id = ?'); $st->execute([$pid, $cid]);
+                if ($st->fetchColumn()) { $pdo->prepare('DELETE FROM project_categories WHERE project_id = ? AND category_id = ?')->execute([$pid, $cid]); $on = false; }
+                else { $pdo->prepare('INSERT INTO project_categories VALUES (?,?)')->execute([$pid, $cid]); $on = true; }
+                json_out(['ok' => true, 'on' => $on, 'msg' => $on ? 'Categoría añadida' : 'Categoría quitada']);
+            case 'project_flag':
+                $pid = (int)post('id'); $field = post('field') === 'published' ? 'published' : 'featured';
+                $pdo->exec("UPDATE projects SET $field = 1 - $field WHERE id = $pid");
+                $on = (bool)$pdo->query("SELECT $field FROM projects WHERE id = $pid")->fetchColumn();
+                json_out(['ok' => true, 'on' => $on, 'msg' => $field === 'featured' ? ($on ? 'Destacado en portada' : 'Quitado de portada') : ($on ? 'Publicado' : 'Oculto en la web')]);
 
             /* ---- Trabajos ---- */
             case 'project_save':
@@ -337,28 +362,30 @@ case 'projects':
     $sql = 'SELECT p.*, (SELECT COUNT(*) FROM project_images i WHERE i.project_id = p.id) imgs FROM projects p WHERE 1';
     if ($f === 'featured') $sql .= ' AND featured = 1';
     if ($cat) $sql .= " AND id IN (SELECT project_id FROM project_categories WHERE category_id = $cat)";
-    $rows = attach_categories($pdo->query($sql . ' ORDER BY featured DESC, sort, id DESC')->fetchAll());
+    $rows = attach_categories($pdo->query($sql . ' ORDER BY sort, id DESC')->fetchAll());
     $cats = get_categories();
-    $back = http_build_query(array_filter(['f' => $f, 'cat' => $cat ?: null]));
     layout_start('Trabajos', 'projects'); ?>
     <header class="head"><h1>Trabajos</h1><div class="head-actions"><a class="btn" href="/admin/?p=project">+ Nuevo trabajo</a></div></header>
-    <p class="muted tip">⭐ Los <b>destacados</b> aparecen en la portada (se recomiendan 8). El número de <b>orden</b> decide la posición: menor = antes.</p>
+    <p class="muted tip"><b>Arrastra las fichas</b> para cambiar el orden en la web (se guarda solo). Pulsa las <b>categorías</b> de cada ficha para asignarlas o quitarlas. ⭐ Los <b>destacados</b> salen en la portada (se recomiendan 8).</p>
     <div class="filters">
       <a href="/admin/?p=projects" class="<?= !$f && !$cat ? 'on' : '' ?>">Todos</a>
       <a href="/admin/?p=projects&f=featured" class="<?= $f === 'featured' ? 'on' : '' ?>">⭐ Destacados</a>
       <?php foreach ($cats as $c): ?><a href="/admin/?p=projects&cat=<?= $c['id'] ?>" class="<?= $cat == $c['id'] ? 'on' : '' ?>"><?= e($c['name']) ?> <small><?= $c['total'] ?></small></a><?php endforeach; ?>
     </div>
-    <div class="cards">
-    <?php foreach ($rows as $r): ?>
-      <article class="pcard card <?= $r['published'] ? '' : 'off' ?>">
-        <a class="pcard-img" href="/admin/?p=project&id=<?= $r['id'] ?>"><?php if ($r['cover']): ?><img src="<?= e(img_url($r['cover'])) ?>" alt="" loading="lazy"><?php endif; ?></a>
+    <div class="cards" data-sort="projects_order">
+    <?php foreach ($rows as $r): $mine = array_column($r['categories'], 'slug'); ?>
+      <article class="pcard card <?= $r['published'] ? '' : 'off' ?>" data-id="<?= $r['id'] ?>">
+        <span class="drag-handle" title="Arrastra para ordenar" aria-hidden="true">⠿</span>
+        <a class="pcard-img" href="/admin/?p=project&id=<?= $r['id'] ?>" draggable="false"><?php if ($r['cover']): ?><img src="<?= e(img_url($r['cover'])) ?>" alt="" loading="lazy" draggable="false"><?php endif; ?></a>
         <div class="pcard-body">
-          <a href="/admin/?p=project&id=<?= $r['id'] ?>"><b><?= e($r['title']) ?></b></a>
-          <small class="muted"><?= e(implode(' · ', array_column($r['categories'], 'name'))) ?: 'Sin categoría' ?></small>
+          <a href="/admin/?p=project&id=<?= $r['id'] ?>" draggable="false"><b><?= e($r['title']) ?></b></a>
+          <div class="pcard-cats">
+            <?php foreach ($cats as $c): ?><button type="button" class="cat-chip <?= in_array($c['slug'], $mine, true) ? 'on' : '' ?>" data-ajax="project_cat" data-id="<?= $r['id'] ?>" data-cat="<?= $c['id'] ?>"><?= e($c['name']) ?></button><?php endforeach; ?>
+          </div>
           <div class="pcard-actions">
-            <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="project_toggle"><input type="hidden" name="id" value="<?= $r['id'] ?>"><input type="hidden" name="field" value="featured"><input type="hidden" name="back" value="<?= e($back) ?>"><button class="chip <?= $r['featured'] ? 'on' : '' ?>" title="Destacar en portada">⭐ <?= $r['featured'] ? 'Destacado' : 'Destacar' ?></button></form>
-            <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="project_toggle"><input type="hidden" name="id" value="<?= $r['id'] ?>"><input type="hidden" name="field" value="published"><input type="hidden" name="back" value="<?= e($back) ?>"><button class="chip <?= $r['published'] ? 'on' : '' ?>"><?= $r['published'] ? 'Publicado' : 'Oculto' ?></button></form>
-            <span class="muted small">Orden <?= (int)$r['sort'] ?> · <?= (int)$r['imgs'] + ($r['cover'] ? 1 : 0) ?> fotos</span>
+            <button type="button" class="chip <?= $r['featured'] ? 'on' : '' ?>" data-ajax="project_flag" data-field="featured" data-id="<?= $r['id'] ?>" data-on="⭐ Destacado" data-off="☆ Destacar"><?= $r['featured'] ? '⭐ Destacado' : '☆ Destacar' ?></button>
+            <button type="button" class="chip <?= $r['published'] ? 'on' : '' ?>" data-ajax="project_flag" data-field="published" data-id="<?= $r['id'] ?>" data-on="Publicado" data-off="Oculto"><?= $r['published'] ? 'Publicado' : 'Oculto' ?></button>
+            <span class="muted small"><?= (int)$r['imgs'] + ($r['cover'] ? 1 : 0) ?> fotos</span>
           </div>
         </div>
       </article>
@@ -487,25 +514,14 @@ case 'clients':
     layout_start('Logos de clientes', 'clients'); ?>
     <header class="head"><h1>Logos de clientes</h1><div class="head-actions"><a class="btn" href="/admin/?p=client">+ Nuevo logo</a></div></header>
     <p class="muted tip">Arrastra los logos para cambiar el orden en la web. Los logos se muestran sobre fondo blanco: mejor PNG con fondo transparente o blanco.</p>
-    <div class="logos" data-sortable>
+    <div class="logos" data-sort="clients_order">
     <?php foreach ($rows as $r): ?>
-      <a class="logo card <?= $r['visible'] ? '' : 'off' ?>" href="/admin/?p=client&id=<?= $r['id'] ?>" draggable="true" data-id="<?= $r['id'] ?>">
-        <span><img src="<?= e(img_url($r['logo'])) ?>" alt=""></span><small><?= e($r['name']) ?><?= $r['visible'] ? '' : ' (oculto)' ?></small>
+      <a class="logo card <?= $r['visible'] ? '' : 'off' ?>" href="/admin/?p=client&id=<?= $r['id'] ?>" data-id="<?= $r['id'] ?>" draggable="false">
+        <span class="drag-handle" aria-hidden="true">⠿</span>
+        <span class="logo-img"><img src="<?= e(img_url($r['logo'])) ?>" alt="" draggable="false"></span><small><?= e($r['name']) ?><?= $r['visible'] ? '' : ' (oculto)' ?></small>
       </a>
     <?php endforeach; ?>
     </div>
-    <script>
-    (() => {
-      const box = document.querySelector('[data-sortable]'); let drag = null;
-      box.addEventListener('dragstart', e => { drag = e.target.closest('.logo'); drag.classList.add('dragging'); });
-      box.addEventListener('dragover', e => { e.preventDefault(); const over = e.target.closest('.logo'); if (!over || over === drag) return;
-        const r = over.getBoundingClientRect(); box.insertBefore(drag, (e.clientX - r.left) > r.width / 2 ? over.nextSibling : over); });
-      box.addEventListener('dragend', () => { drag.classList.remove('dragging');
-        const fd = new FormData(); fd.append('csrf', '<?= csrf() ?>'); fd.append('action', 'clients_order');
-        box.querySelectorAll('.logo').forEach(l => fd.append('order[]', l.dataset.id));
-        fetch('/admin/', { method: 'POST', body: fd }); });
-    })();
-    </script>
     <?php layout_end(); break;
 
 case 'client':

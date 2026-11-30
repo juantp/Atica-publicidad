@@ -97,7 +97,7 @@ label.check input { width: auto; margin: 0; accent-color: var(--accent); }
 /* Logos */
 .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
 .logo { text-decoration: none; padding: 12px; cursor: grab; text-align: center; } .logo.off { opacity: .45; } .logo.dragging { opacity: .3; }
-.logo span { display: grid; place-items: center; height: 90px; } .logo img { max-height: 80px; width: auto; object-fit: contain; }
+.logo img { max-height: 80px; width: auto; object-fit: contain; }
 .logo small { display: block; margin-top: 8px; color: var(--muted); }
 
 /* Login */
@@ -138,3 +138,24 @@ body.out .main { padding: 16px; width: 100%; }
 .serp { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 4px 0 16px; background: #fff; font-family: Arial, sans-serif; }
 .serp small { color: #4d5156; font-size: 12px; } .serp b { display: block; color: #1a0dab; font-size: 19px; font-weight: 400; margin: 4px 0 3px; }
 .serp p { color: #4d5156; font-size: 14px; line-height: 1.5; margin: 0; }
+
+/* Ordenar arrastrando */
+[data-sort] > * { position: relative; cursor: grab; user-select: none; -webkit-user-select: none; }
+[data-sort] > *:active { cursor: grabbing; }
+.drag-handle { position: absolute; z-index: 2; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 8px; background: rgba(255,255,255,.92); box-shadow: 0 2px 8px rgba(0,0,0,.12); display: grid; place-items: center; font-size: 1rem; color: #555; pointer-events: none; }
+.sort-ghost { opacity: .35; outline: 2px dashed var(--accent); outline-offset: -2px; }
+.sort-chosen { box-shadow: 0 20px 40px rgba(0,0,0,.18); }
+.logo .logo-img { display: grid; place-items: center; height: 90px; }
+.logo .drag-handle { top: 8px; left: 8px; width: 24px; height: 24px; font-size: .85rem; }
+
+/* Categorías dentro de cada ficha */
+.pcard-cats { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.cat-chip { border: 1px dashed #cfcac2; background: #fff; color: var(--muted); border-radius: 99px; padding: 3px 9px; font: 500 .72rem inherit; font-family: inherit; cursor: pointer; transition: all .2s; }
+.cat-chip:hover { border-color: var(--accent); color: var(--accent); }
+.cat-chip.on { background: var(--accent); border: 1px solid var(--accent); color: #fff; }
+.chip:disabled, .cat-chip:disabled { opacity: .5; }
+
+/* Aviso flotante */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); opacity: 0; background: var(--fg); color: #fff; padding: 12px 20px; border-radius: 99px; font-weight: 600; font-size: .9rem; z-index: 100; transition: all .35s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.err { background: #c62828; }

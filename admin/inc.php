@@ -20,6 +20,7 @@ function csrf_field(): string { return '<input type="hidden" name="csrf" value="
 function check_csrf(): void {
     if (!hash_equals(csrf(), $_POST['csrf'] ?? '')) { http_response_code(400); exit('Sesión caducada. Vuelve atrás y recarga la página.'); }
 }
+function json_out(array $data): void { header('Content-Type: application/json; charset=utf-8'); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
 function user(): ?array { return $_SESSION['user'] ?? null; }
 function flash(?string $msg = null): ?string {
     if ($msg !== null) { $_SESSION['flash'] = $msg; return null; }
@@ -140,6 +141,39 @@ document.querySelectorAll('[data-slug-from]').forEach(slug => {
   slug.addEventListener('input', () => touched = true);
   src.addEventListener('input', () => { if (!touched) slug.value = src.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
 });
+// Aviso flotante
+const toast = (msg, ok = true) => {
+  let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.append(t); }
+  t.textContent = msg; t.classList.toggle('err', !ok); t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
+};
+const post = (data) => { const fd = new FormData(); fd.append('csrf', '<?= csrf() ?>'); Object.entries(data).forEach(([k, v]) => [].concat(v).forEach(x => fd.append(k + (Array.isArray(v) ? '[]' : ''), x)));
+  return fetch('/admin/', { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } }).then(r => r.json()); };
+
+// Botones que guardan al momento (categorías, destacado, publicado)
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ajax]'); if (!b) return;
+  e.preventDefault(); b.disabled = true;
+  post({ action: b.dataset.ajax, id: b.dataset.id, cat: b.dataset.cat || '', field: b.dataset.field || '' }).then(r => {
+    b.classList.toggle('on', r.on);
+    if (b.dataset.on) b.textContent = r.on ? b.dataset.on : b.dataset.off;
+    if (b.dataset.field === 'published') b.closest('.pcard').classList.toggle('off', !r.on);
+    toast(r.msg);
+  }).catch(() => toast('No se ha podido guardar', false)).finally(() => b.disabled = false);
+});
+
+// Ordenar arrastrando (trabajos y logos)
+const sortBox = document.querySelector('[data-sort]');
+if (sortBox) {
+  const js = document.createElement('script'); js.src = '/admin/vendor/Sortable.min.js';
+  js.onload = () => Sortable.create(sortBox, {
+    animation: 220, easing: 'cubic-bezier(.22,1,.36,1)', ghostClass: 'sort-ghost', chosenClass: 'sort-chosen', dragClass: 'sort-drag',
+    filter: 'button', preventOnFilter: false, delayOnTouchOnly: true, delay: 150,
+    onEnd: (ev) => { if (ev.oldIndex === ev.newIndex) return;
+      post({ action: sortBox.dataset.sort, order: [...sortBox.children].map(c => c.dataset.id) }).then(r => toast(r.msg)).catch(() => toast('No se ha podido guardar el orden', false)); },
+  });
+  document.head.append(js);
+}
+
 // Editor de texto con formato (negrita, cursiva, títulos, listas, enlaces)
 if (document.querySelector('[data-editor]')) {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/admin/vendor/quill.snow.css'; document.head.append(css);
