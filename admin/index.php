@@ -122,10 +122,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $logo = upload_image($_FILES['logo'] ?? [], 'clientes', 600);
                 if ($id) {
                     if ($logo) { delete_upload($pdo->query("SELECT logo FROM clients WHERE id = $id")->fetchColumn()); $pdo->prepare('UPDATE clients SET logo = ? WHERE id = ?')->execute([$logo, $id]); }
-                    $pdo->prepare('UPDATE clients SET name = ?, url = ?, visible = ?, sort = ? WHERE id = ?')->execute([post('name'), post('url'), isset($_POST['visible']) ? 1 : 0, (int)post('sort'), $id]);
+                    $pdo->prepare('UPDATE clients SET name = ?, url = ?, visible = ?, sort = ? WHERE id = ?')->execute([post('name'), normalize_url(post('url')), isset($_POST['visible']) ? 1 : 0, (int)post('sort'), $id]);
                 } else {
                     if (!$logo) throw new RuntimeException('Sube el logo.');
-                    $pdo->prepare('INSERT INTO clients (name, logo, url, visible, sort) VALUES (?,?,?,?,?)')->execute([post('name'), $logo, post('url'), isset($_POST['visible']) ? 1 : 0, (int)post('sort', '100')]);
+                    $pdo->prepare('INSERT INTO clients (name, logo, url, visible, sort) VALUES (?,?,?,?,?)')->execute([post('name'), $logo, normalize_url(post('url')), isset($_POST['visible']) ? 1 : 0, (int)post('sort', '100')]);
                 }
                 flash('Logo guardado.'); go('p=clients');
             case 'client_delete':
@@ -179,7 +179,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($title === '') throw new RuntimeException('Escribe el título del trabajo.');
                 $slug = unique_slug('projects', slugify(post('slug') ?: $title), $id);
                 $body = post('body'); if ($body !== '' && $body[0] === '<') $body = sanitize_html($body);
-                $vals = [$title, $slug, post('client'), post('summary'), $body, post('url'), isset($_POST['featured']) ? 1 : 0, isset($_POST['published']) ? 1 : 0, (int)post('sort', '100'), post('meta_title'), post('meta_description')];
+                $summary = post('summary'); if ($summary !== '' && $summary[0] === '<') $summary = sanitize_html($summary);
+                $url = normalize_url(post('url'));
+                if (post('url') !== '' && $url === '') throw new RuntimeException('El enlace al proyecto no parece una dirección web válida.');
+                $vals = [$title, $slug, post('client'), $summary, $body, $url, isset($_POST['featured']) ? 1 : 0, isset($_POST['published']) ? 1 : 0, (int)post('sort', '100'), post('meta_title'), post('meta_description')];
                 if ($id) {
                     $pdo->prepare("UPDATE projects SET title=?, slug=?, client=?, summary=?, body=?, url=?, featured=?, published=?, sort=?, meta_title=?, meta_description=?, updated_at=datetime('now','localtime') WHERE id=?")->execute([...$vals, $id]);
                 } else {
@@ -433,12 +436,14 @@ case 'project':
           <label>Título<input id="t" name="title" required value="<?= e($r['title']) ?>"></label>
           <div class="grid-2">
             <label>Cliente<input name="client" value="<?= e($r['client']) ?>"></label>
-            <label>Dirección en la web <small>/proyectos/…</small><input name="slug" data-slug-from="#t" value="<?= e($r['slug']) ?>"></label>
+            <label>Dirección de esta página en tu web <small><?= e(parse_url(SITE_URL, PHP_URL_HOST)) ?>/proyectos/<b data-slug-preview><?= e($r['slug'] ?: '…') ?></b>/</small><input name="slug" data-slug-from="#t" value="<?= e($r['slug']) ?>"></label>
           </div>
-          <label>Resumen <small>(1 frase, aparece en las tarjetas)</small><textarea name="summary" rows="2"><?= e($r['summary']) ?></textarea></label>
+          <div class="field-editor"><span class="lbl">Resumen <small>(1-2 frases: se ve en las tarjetas de proyectos y como entradilla de la página del trabajo)</small></span>
+            <div class="editor mini" data-editor="summary" data-toolbar="mini"><?= render_body($r['summary']) ?></div><textarea name="summary" hidden><?= e($r['summary']) ?></textarea></div>
           <div class="field-editor"><span class="lbl">Descripción completa <small>Puedes pegar desde Word o Google Docs: se mantienen negritas, cursivas, títulos, listas y enlaces.</small></span>
             <div class="editor" data-editor="body" style="min-height:260px"><?= render_body($r['body']) ?></div><textarea name="body" hidden><?= e($r['body']) ?></textarea></div>
-          <label>Enlace al proyecto <small>(opcional, p. ej. la web del cliente)</small><input name="url" type="url" value="<?= e($r['url']) ?>" placeholder="https://"></label>
+          <label>Web del cliente o enlace externo <small>(opcional: aparece en la página del trabajo como «Visitar la web»)</small>
+            <span class="url-row"><input name="url" type="text" inputmode="url" value="<?= e($r['url']) ?>" placeholder="www.webdelcliente.com"><?php if ($r['url']): ?><a class="btn btn-light" href="<?= e($r['url']) ?>" target="_blank" rel="noopener">Abrir ↗</a><?php endif; ?></span></label>
 
           <h3>Galería</h3>
           <?php if ($imgs): ?>
@@ -565,7 +570,7 @@ case 'client':
       <label>Nombre del cliente<input name="name" required value="<?= e($r['name']) ?>"></label>
       <div class="preview logo-prev" id="lprev"><?php if ($r['logo']): ?><img src="<?= e(img_url($r['logo'])) ?>" alt=""><?php endif; ?></div>
       <label class="drop"><?= $r['logo'] ? 'Cambiar logo' : 'Subir logo' ?> <small>(PNG transparente o fondo blanco)</small><input type="file" name="logo" accept="image/*" data-preview="#lprev" <?= $r['logo'] ? '' : 'required' ?>></label>
-      <label>Web del cliente <small>(opcional)</small><input name="url" type="url" value="<?= e($r['url']) ?>" placeholder="https://"></label>
+      <label>Web del cliente <small>(opcional)</small><input name="url" type="text" inputmode="url" value="<?= e($r['url']) ?>" placeholder="www.webdelcliente.com"></label>
       <div class="grid-2"><label>Orden<input type="number" name="sort" value="<?= (int)$r['sort'] ?>"></label><label class="check"><input type="checkbox" name="visible" <?= $r['visible'] ? 'checked' : '' ?>> Visible en la web</label></div>
       <button class="btn">Guardar</button>
     </form>

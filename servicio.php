@@ -98,7 +98,7 @@ $num = str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT);
         <?php foreach ($related as $p): ?>
         <a class="work-card" href="/proyectos/<?= e($p['slug']) ?>/" data-card>
           <span class="work-img"><?php if ($p['cover']): ?><img src="<?= e(img_url($p['cover'])) ?>" alt="<?= e($p['title']) ?>" loading="lazy" width="600" height="800"><?php endif; ?><span class="work-letter" aria-hidden="true"><?= e(mb_strtolower(mb_substr($p['title'], 0, 1))) ?></span></span>
-          <span class="work-meta"><strong><?= e($p['title']) ?></strong><span><?= e($p['summary']) ?></span></span>
+          <span class="work-meta"><strong><?= e($p['title']) ?></strong><span><?= inline_html($p['summary']) ?></span></span>
         </a>
         <?php endforeach; ?>
       </div>

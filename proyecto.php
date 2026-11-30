@@ -16,11 +16,11 @@ $catNames = implode(', ', array_column($p['categories'], 'name'));
 
 $page = [
   'title' => ($p['meta_title'] ?: $p['title'] . ' · ' . ($catNames ?: 'Proyecto')) . ' | Atica Publicidad',
-  'description' => $p['meta_description'] ?: ($p['summary'] ?: 'Proyecto de ' . $catNames . ' realizado por Atica Publicidad.'),
+  'description' => $p['meta_description'] ?: (plain_text($p['summary']) ?: 'Proyecto de ' . $catNames . ' realizado por Atica Publicidad.'),
   'path' => '/proyectos/' . $p['slug'] . '/',
   'image' => $p['cover'] ? img_url($p['cover']) : null,
   'schema' => [
-    ['@context' => 'https://schema.org', '@type' => 'CreativeWork', 'name' => $p['title'], 'description' => $p['summary'],
+    ['@context' => 'https://schema.org', '@type' => 'CreativeWork', 'name' => $p['title'], 'description' => plain_text($p['summary']),
      'image' => $p['cover'] ? SITE_URL . img_url($p['cover']) : null, 'creator' => ['@id' => SITE_URL . '/#empresa'], 'url' => SITE_URL . '/proyectos/' . $p['slug'] . '/'],
     ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
       ['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => SITE_URL . '/'],
@@ -37,7 +37,7 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Migas de pan" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/proyectos/">Proyectos</a><span aria-hidden="true">/</span><span><?= e($p['title']) ?></span></nav>
       <h1 class="h1" data-fade><?= e($p['title']) ?></h1>
-      <?php if ($p['summary']): ?><p class="lead" data-fade><?= e($p['summary']) ?></p><?php endif; ?>
+      <?php if ($p['summary']): ?><p class="lead" data-fade><?= inline_html($p['summary']) ?></p><?php endif; ?>
     </div>
   </section>
 
@@ -56,7 +56,7 @@ require __DIR__ . '/inc/header.php';
         <dl class="project-facts" data-fade>
           <?php if ($p['client']): ?><div><dt>Cliente</dt><dd><?= e($p['client']) ?></dd></div><?php endif; ?>
           <?php if ($catNames): ?><div><dt>Servicios</dt><dd><?= e($catNames) ?></dd></div><?php endif; ?>
-          <?php if ($p['url']): ?><div><dt>Enlace</dt><dd><a class="link-arrow" href="<?= e($p['url']) ?>" target="_blank" rel="noopener">Ver proyecto ↗</a></dd></div><?php endif; ?>
+          <?php if ($url = normalize_url($p['url'])): ?><div><dt>Web</dt><dd><a class="link-arrow" href="<?= e($url) ?>" target="_blank" rel="noopener">Visitar la web ↗</a></dd></div><?php endif; ?>
           <div><a class="pill-btn" href="/contacto/">Quiero algo así <span>→</span></a></div>
         </dl>
       </div>

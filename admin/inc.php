@@ -188,7 +188,9 @@ document.querySelectorAll('[data-slug-from]').forEach(slug => {
   const src = document.querySelector(slug.dataset.slugFrom); if (!src) return;
   let touched = slug.value !== '';
   slug.addEventListener('input', () => touched = true);
-  src.addEventListener('input', () => { if (!touched) slug.value = src.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
+  const prev = document.querySelector('[data-slug-preview]');
+  slug.addEventListener('input', () => { if (prev) prev.textContent = slug.value || '…'; });
+  src.addEventListener('input', () => { if (prev && !touched) setTimeout(() => prev.textContent = slug.value || '…'); if (!touched) slug.value = src.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
 });
 // Aviso flotante
 const toast = (msg, ok = true) => {
@@ -244,8 +246,8 @@ if (document.querySelector('[data-editor]')) {
     const q = new Quill(el, {
       theme: 'snow',
       placeholder: 'Escribe o pega aquí el texto…',
-      modules: { toolbar: [[{ header: [2, 3, false] }], ['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['blockquote', 'link'], ['clean']] },
-      formats: ['header', 'bold', 'italic', 'underline', 'strike', 'list', 'blockquote', 'link'],
+      modules: { toolbar: el.dataset.toolbar === 'mini' ? [['bold', 'italic', 'underline'], ['link'], ['clean']] : [[{ header: [2, 3, false] }], ['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['blockquote', 'link'], ['clean']] },
+      formats: el.dataset.toolbar === 'mini' ? ['bold', 'italic', 'underline', 'link'] : ['header', 'bold', 'italic', 'underline', 'strike', 'list', 'blockquote', 'link'],
     });
     el.closest('form').addEventListener('submit', () => { field.value = q.getLength() > 1 ? q.getSemanticHTML() : ''; });
   });

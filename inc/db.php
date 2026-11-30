@@ -255,3 +255,25 @@ function read_time(string $body): string {
     $m = max(1, (int)ceil(count(preg_split('/\s+/u', trim(strip_tags(render_body($body))))) / 200));
     return $m . ($m === 1 ? ' minuto' : ' minutos');
 }
+
+/** Completa una dirección web escrita sin https:// (www.cliente.com → https://www.cliente.com) */
+function normalize_url(string $url): string {
+    $url = trim($url);
+    if ($url === '') return '';
+    if (!preg_match('~^[a-z][a-z0-9+.-]*://~i', $url)) $url = 'https://' . ltrim($url, '/');
+    return filter_var($url, FILTER_VALIDATE_URL) ? $url : '';
+}
+
+/** Resumen con formato (negrita, cursiva, enlaces) para mostrar en línea, sin párrafos */
+function inline_html(string $s): string {
+    $t = ltrim($s);
+    if ($t === '' || $t[0] !== '<') return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+    $h = sanitize_html($s);
+    $h = preg_replace('~</p>\s*<p>~', ' ', $h);
+    return trim(strip_tags($h, '<strong><em><u><s><a><br>'));
+}
+
+/** Resumen como texto plano (para Google y datos estructurados) */
+function plain_text(string $s): string {
+    return trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('</p>', ' </p>', $s)), ENT_QUOTES, 'UTF-8')));
+}

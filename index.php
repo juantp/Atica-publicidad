@@ -196,7 +196,7 @@ require __DIR__ . '/inc/header.php';
           </span>
           <span class="work-meta">
             <strong><?= e($p['title']) ?></strong>
-            <span><?= e($p['summary']) ?></span>
+            <span><?= inline_html($p['summary']) ?></span>
             <em><?= e(implode(' · ', array_column($p['categories'], 'name'))) ?></em>
           </span>
         </a>

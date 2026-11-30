@@ -169,3 +169,8 @@ body.out .main { padding: 16px; width: 100%; }
 .gdel input { width: auto; margin: 0; accent-color: #c62828; }
 .gimg:has(.gdel input:checked) img { opacity: .35; outline: 2px solid #c62828; outline-offset: -2px; }
 .gimg .drag-handle { top: 6px; left: 6px; width: 26px; height: 26px; }
+.field-editor .editor.mini { min-height: 90px; }
+.url-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.url-row input { margin-top: 0; }
+.url-row .btn { flex: none; padding: 10px 16px; }
+[hidden] { display: none !important; }

@@ -1009,3 +1009,5 @@ body.ck-open .wa-float { opacity: 0; pointer-events: none; }
   .ck-banner { left: 10px; right: 10px; bottom: 10px; width: auto; }
   .ck-modal-foot { grid-template-columns: 1fr; }
 }
+.work-meta span strong, .lead strong { font-weight: 700; color: inherit; }
+.lead a, .work-meta span a { text-decoration: underline; text-underline-offset: 3px; }
