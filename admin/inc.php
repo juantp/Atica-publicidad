@@ -40,40 +40,88 @@ function setup_code(): string {
  * Sube una imagen, la convierte a WebP y la redimensiona.
  * Devuelve la ruta relativa (uploads/...) o null si no se subió nada.
  */
+/** ¿Qué método tiene el servidor para convertir a WebP? ('imagick', 'gd' o '') */
+function webp_engine(): string {
+    if (class_exists('Imagick') && in_array('WEBP', \Imagick::queryFormats('WEBP'), true)) return 'imagick';
+    if (function_exists('imagewebp') && !empty(gd_info()['WebP Support'])) return 'gd';
+    return '';
+}
+
+/**
+ * Sube una imagen y la convierte SIEMPRE a WebP (calidad 80), redimensionada al ancho máximo,
+ * girada según la orientación de la foto (móviles) y sin metadatos.
+ * Acepta JPG, PNG, GIF, WebP y, si el servidor tiene Imagick, también HEIC (iPhone) y AVIF.
+ * Devuelve la ruta relativa (uploads/...) o null si no se subió nada.
+ */
 function upload_image(array $f, string $folder, int $maxW = 1800): ?string {
     if (($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return null;
-    if ($f['error'] !== UPLOAD_ERR_OK) throw new RuntimeException('Error al subir la imagen (código ' . $f['error'] . '). Puede que sea demasiado grande.');
-    $info = @getimagesize($f['tmp_name']);
-    if (!$info || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP, IMAGETYPE_GIF], true)) {
-        throw new RuntimeException('Formato no válido. Usa JPG, PNG o WebP.');
+    if ($f['error'] !== UPLOAD_ERR_OK) throw new RuntimeException('Error al subir la imagen (código ' . $f['error'] . '). Puede que sea demasiado grande: prueba con una de menos de ' . ini_get('upload_max_filesize') . '.');
+    @ini_set('memory_limit', '512M');
+    $tmp = $f['tmp_name'];
+    $ext = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
+    $info = @getimagesize($tmp);
+    $gdTypes = [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP, IMAGETYPE_GIF];
+    $isGdImage = $info && in_array($info[2], $gdTypes, true);
+    $engine = webp_engine();
+    if (!$isGdImage && !($engine === 'imagick' && in_array($ext, ['heic', 'heif', 'avif', 'bmp', 'tif', 'tiff'], true))) {
+        throw new RuntimeException('Formato no válido. Usa JPG, PNG, WebP' . ($engine === 'imagick' ? ', HEIC' : '') . '.');
     }
     $dir = __DIR__ . '/../uploads/' . $folder;
     if (!is_dir($dir)) mkdir($dir, 0755, true);
     $base = slugify(pathinfo($f['name'], PATHINFO_FILENAME)) . '-' . substr(bin2hex(random_bytes(3)), 0, 6);
+    $dest = "$dir/$base.webp";
 
-    if (function_exists('imagewebp')) {
-        $src = match ($info[2]) {
-            IMAGETYPE_JPEG => imagecreatefromjpeg($f['tmp_name']),
-            IMAGETYPE_PNG  => imagecreatefrompng($f['tmp_name']),
-            IMAGETYPE_WEBP => imagecreatefromwebp($f['tmp_name']),
-            IMAGETYPE_GIF  => imagecreatefromgif($f['tmp_name']),
-        };
-        [$w, $h] = [$info[0], $info[1]];
-        if ($w > $maxW) {
-            $nh = (int)round($h * $maxW / $w);
-            $dst = imagecreatetruecolor($maxW, $nh);
-            imagealphablending($dst, false); imagesavealpha($dst, true);
-            imagecopyresampled($dst, $src, 0, 0, 0, 0, $maxW, $nh, $w, $h);
-            $src = $dst;
-        } else {
-            imagepalettetotruecolor($src); imagealphablending($src, false); imagesavealpha($src, true);
-        }
-        imagewebp($src, "$dir/$base.webp", 80);
-        return "uploads/$folder/$base.webp";
+    // 1) Imagick (mejor calidad y más formatos)
+    if ($engine === 'imagick') {
+        try {
+            $im = new \Imagick($tmp);
+            if ($im->getNumberImages() > 1) $im = $im->coalesceImages()->getImage(); // GIF animado: primer fotograma
+            if (method_exists($im, 'autoOrient')) $im->autoOrient();
+            if ($im->getImageWidth() > $maxW) $im->resizeImage($maxW, 0, \Imagick::FILTER_LANCZOS, 1);
+            $im->stripImage();
+            $im->setImageFormat('webp');
+            $im->setImageCompressionQuality(80);
+            $im->setOption('webp:method', '6');
+            if ($im->writeImage($dest) && filesize($dest) > 0) { $im->clear(); return "uploads/$folder/$base.webp"; }
+        } catch (\Throwable $e) { error_log('Imagick: ' . $e->getMessage()); }
     }
-    $ext = image_type_to_extension($info[2], false);
-    move_uploaded_file($f['tmp_name'], "$dir/$base.$ext");
-    return "uploads/$folder/$base.$ext";
+
+    // 2) GD
+    if ($isGdImage && function_exists('imagewebp')) {
+        $src = match ($info[2]) {
+            IMAGETYPE_JPEG => @imagecreatefromjpeg($tmp),
+            IMAGETYPE_PNG  => @imagecreatefrompng($tmp),
+            IMAGETYPE_WEBP => @imagecreatefromwebp($tmp),
+            IMAGETYPE_GIF  => @imagecreatefromgif($tmp),
+        };
+        if ($src) {
+            // Girar según la orientación EXIF (fotos hechas con el móvil)
+            if ($info[2] === IMAGETYPE_JPEG && function_exists('exif_read_data')) {
+                $o = (int)(@exif_read_data($tmp)['Orientation'] ?? 1);
+                $deg = [3 => 180, 6 => -90, 8 => 90][$o] ?? 0;
+                if ($deg) $src = imagerotate($src, $deg, 0);
+            }
+            imagepalettetotruecolor($src);
+            $w = imagesx($src); $h = imagesy($src);
+            if ($w > $maxW) {
+                $nh = (int)round($h * $maxW / $w);
+                $dst = imagecreatetruecolor($maxW, $nh);
+                imagealphablending($dst, false); imagesavealpha($dst, true);
+                imagecopyresampled($dst, $src, 0, 0, 0, 0, $maxW, $nh, $w, $h);
+                imagedestroy($src); $src = $dst;
+            } else { imagealphablending($src, false); imagesavealpha($src, true); }
+            $ok = @imagewebp($src, $dest, 80);
+            imagedestroy($src);
+            if ($ok && is_file($dest) && filesize($dest) > 0) return "uploads/$folder/$base.webp";
+            @unlink($dest);
+        }
+    }
+
+    // 3) Sin conversión posible: se guarda el original y se avisa
+    $orig = $info ? image_type_to_extension($info[2], false) : $ext;
+    move_uploaded_file($tmp, "$dir/$base.$orig");
+    $_SESSION['webp_warning'] = true;
+    return "uploads/$folder/$base.$orig";
 }
 
 /** Reorganiza $_FILES['x'] múltiple en una lista de ficheros */
@@ -129,6 +177,7 @@ function layout_start(string $title, string $active = ''): void {
 <?php endif; ?>
 <main class="main">
 <?php if ($m = flash()): ?><div class="flash"><?= e($m) ?></div><?php endif;
+if (!empty($_SESSION['webp_warning'])): unset($_SESSION['webp_warning']); ?><div class="flash warn">⚠ La imagen se ha guardado en su formato original porque el servidor no puede convertir a WebP. Pide a tu hosting que active <b>WebP en la extensión GD</b> o la extensión <b>Imagick</b> de PHP.</div><?php endif;
 }
 
 function layout_end(): void { ?>
@@ -161,13 +210,25 @@ document.addEventListener('click', e => {
   }).catch(() => toast('No se ha podido guardar', false)).finally(() => b.disabled = false);
 });
 
+// Eliminar desde el listado (con confirmación)
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-remove]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  if (!confirm('¿Eliminar «' + b.dataset.name + '» y todas sus fotos? No se puede deshacer.')) return;
+  const card = b.closest('.pcard') || b.closest('[data-sort] > *') || b;
+  post({ action: b.dataset.remove, id: b.dataset.id }).then(r => {
+    card.style.transition = 'opacity .35s, transform .35s'; card.style.opacity = 0; card.style.transform = 'scale(.92)';
+    setTimeout(() => card.remove(), 350); toast(r.msg);
+  }).catch(() => toast('No se ha podido eliminar', false));
+});
+
 // Ordenar arrastrando (trabajos y logos)
 const sortBox = document.querySelector('[data-sort]');
 if (sortBox) {
   const js = document.createElement('script'); js.src = '/admin/vendor/Sortable.min.js';
   js.onload = () => Sortable.create(sortBox, {
     animation: 220, easing: 'cubic-bezier(.22,1,.36,1)', ghostClass: 'sort-ghost', chosenClass: 'sort-chosen', dragClass: 'sort-drag',
-    filter: 'button', preventOnFilter: false, delayOnTouchOnly: true, delay: 150,
+    filter: 'button, [data-remove]', preventOnFilter: false, delayOnTouchOnly: true, delay: 150,
     onEnd: (ev) => { if (ev.oldIndex === ev.newIndex) return;
       post({ action: sortBox.dataset.sort, order: [...sortBox.children].map(c => c.dataset.id) }).then(r => toast(r.msg)).catch(() => toast('No se ha podido guardar el orden', false)); },
   });

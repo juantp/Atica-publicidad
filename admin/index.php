@@ -150,6 +150,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 foreach ($all as $i => $pid) $pdo->prepare('UPDATE projects SET sort = ? WHERE id = ?')->execute([$i, $pid]);
                 $pdo->commit();
                 json_out(['ok' => true, 'msg' => 'Orden de los trabajos guardado']);
+            case 'project_remove':
+                $pid = (int)post('id');
+                delete_upload($pdo->query("SELECT cover FROM projects WHERE id = $pid")->fetchColumn() ?: null);
+                foreach ($pdo->query("SELECT file FROM project_images WHERE project_id = $pid")->fetchAll(PDO::FETCH_COLUMN) as $f) delete_upload($f);
+                $pdo->prepare('DELETE FROM projects WHERE id = ?')->execute([$pid]);
+                json_out(['ok' => true, 'msg' => 'Trabajo eliminado']);
             case 'project_cat':
                 $pid = (int)post('id'); $cid = (int)post('cat');
                 $st = $pdo->prepare('SELECT COUNT(*) FROM project_categories WHERE project_id = ? AND category_id = ?'); $st->execute([$pid, $cid]);
@@ -294,6 +300,8 @@ case 'dashboard':
         <tr onclick="location='/admin/?p=lead&id=<?= $l['id'] ?>'"><td><span class="pill s-<?= e($l['status']) ?>"><?= e(LEAD_STATUSES[$l['status']] ?? $l['status']) ?></span></td><td><b><?= e($l['name']) ?></b><br><small class="muted"><?= e($l['email']) ?></small></td><td><?= e($l['service']) ?></td><td class="muted nowrap"><?= e(date('d/m/Y H:i', strtotime($l['created_at']))) ?></td></tr>
       <?php endforeach; ?></tbody></table><?php endif; ?>
     </section>
+    <?php $eng = webp_engine(); ?>
+    <p class="muted small" style="margin-top:14px">Conversión de imágenes a WebP: <?= $eng ? '<b style="color:#1f9d55">activa</b> (' . ($eng === 'imagick' ? 'Imagick' : 'GD') . ')' : '<b style="color:#c62828">no disponible en el servidor</b>: pide a tu hosting que active WebP en GD o la extensión Imagick' ?></p>
     <div class="quick">
       <a class="btn" href="/admin/?p=project">+ Nuevo trabajo</a>
       <a class="btn btn-light" href="/admin/?p=client">+ Nuevo logo</a>
@@ -397,6 +405,7 @@ case 'projects':
             <button type="button" class="chip <?= $r['featured'] ? 'on' : '' ?>" data-ajax="project_flag" data-field="featured" data-id="<?= $r['id'] ?>" data-on="⭐ Destacado" data-off="☆ Destacar"><?= $r['featured'] ? '⭐ Destacado' : '☆ Destacar' ?></button>
             <button type="button" class="chip <?= $r['published'] ? 'on' : '' ?>" data-ajax="project_flag" data-field="published" data-id="<?= $r['id'] ?>" data-on="Publicado" data-off="Oculto"><?= $r['published'] ? 'Publicado' : 'Oculto' ?></button>
             <span class="muted small"><?= (int)$r['imgs'] + ($r['cover'] ? 1 : 0) ?> fotos</span>
+            <button type="button" class="del-btn" data-remove="project_remove" data-id="<?= $r['id'] ?>" data-name="<?= e($r['title']) ?>" title="Eliminar trabajo" aria-label="Eliminar <?= e($r['title']) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
       </article>

@@ -159,3 +159,7 @@ body.out .main { padding: 16px; width: 100%; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); opacity: 0; background: var(--fg); color: #fff; padding: 12px 20px; border-radius: 99px; font-weight: 600; font-size: .9rem; z-index: 100; transition: all .35s cubic-bezier(.22,1,.36,1); pointer-events: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast.err { background: #c62828; }
+.del-btn { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: #9a958e; display: grid; place-items: center; cursor: pointer; transition: all .2s; }
+.del-btn svg { width: 17px; }
+.del-btn:hover { background: #c62828; border-color: #c62828; color: #fff; }
+.flash.warn { background: #fff4e0; color: #7a4a00; }
