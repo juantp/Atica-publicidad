@@ -353,6 +353,15 @@
   const prog = document.querySelector('[data-progress]');
   if (prog) gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#main', start: 'top top', end: 'bottom bottom', scrub: 0.3 } });
 
+  /* ---------- Hablemos: el contorno se rellena una vez al aparecer y se vacía ---------- */
+  const ctaSpans = gsap.utils.toArray('.cta-track span');
+  if (ctaSpans.length) {
+    gsap.timeline({ scrollTrigger: { trigger: '.cta-band', start: 'top 70%' } })
+      .to(ctaSpans, { backgroundSize: '100% 100%', duration: 1.1, ease: 'expo.inOut', stagger: 0.05 })
+      .to(ctaSpans, { backgroundSize: '0% 100%', duration: 1.1, ease: 'expo.inOut', stagger: 0.05, clearProps: 'backgroundSize' }, '+=0.6');
+    gsap.from('.cta-orb', { scale: 0.4, rotate: -120, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.cta-body', start: 'top 85%' } });
+  }
+
   /* ---------- Botones magnéticos ---------- */
   if (finePointer) {
     document.querySelectorAll('[data-magnetic]').forEach(btn => {

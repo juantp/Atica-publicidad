@@ -1,15 +1,24 @@
 <?php if (empty($page['no_cta'])): ?>
-<section class="cta-band">
-  <div class="cta-card" data-fade>
-    <div>
-      <p class="kicker">Hablemos</p>
-      <h2 class="h2">¿Tienes una idea?<br><span class="accent">Le damos forma.</span></h2>
-      <p class="cta-text">Cuéntanos qué necesitas y te respondemos en menos de 24 horas con una propuesta sin compromiso. Trabajamos con empresas de toda España.</p>
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="cta-head wrap">
+    <p class="kicker">Hablemos</p>
+    <h2 id="cta-title" class="sr-only">¿Tienes una idea? Le damos forma.</h2>
+  </div>
+  <div class="cta-marquee" aria-hidden="true">
+    <div class="cta-track" data-tag-row="-1">
+      <?php for ($i = 0; $i < 2; $i++): ?><span>¿Tienes una idea?</span><i>✦</i><span class="red">Le damos forma</span><i>✦</i><?php endfor; ?>
     </div>
-    <div class="cta-actions">
-      <a class="pill-btn" href="/contacto/" data-magnetic>Pide tu propuesta <span>→</span></a>
-      <a class="cta-link" href="tel:<?= PHONE_MOBILE_T ?>"><?= PHONE_MOBILE ?></a>
-    </div>
+  </div>
+  <div class="cta-body wrap">
+    <p class="cta-text" data-fade>Cuéntanos qué necesitas y te respondemos en menos de 24 horas con una propuesta clara y sin compromiso. Trabajamos con empresas de toda España.</p>
+    <ul class="cta-links" data-fade>
+      <li><small>Llámanos</small><a href="tel:<?= PHONE_MOBILE_T ?>"><?= PHONE_MOBILE ?></a></li>
+      <li><small>Escríbenos</small><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a></li>
+    </ul>
+    <a class="cta-orb" href="/contacto/" data-magnetic aria-label="Pide tu propuesta">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ctaRing" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#ctaRing" textLength="488" lengthAdjust="spacing">PIDE TU PROPUESTA • PIDE TU PROPUESTA • </textPath></text></svg>
+      <span aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 <?php endif; ?>

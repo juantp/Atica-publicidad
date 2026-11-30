@@ -2,6 +2,7 @@
    ATICA PUBLICIDAD — estilos
    ========================================================== */
 @font-face { font-family: "Satoshi"; src: url("../fonts/satoshi.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi Black"; src: url("../fonts/satoshi-black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 @font-face { font-family: "Satoshi"; src: url("../fonts/satoshi-italic.woff2") format("woff2"); font-weight: 300 900; font-style: italic; font-display: swap; }
 
 :root {
@@ -851,3 +852,42 @@ body:has(.page-end-cream) .cta-band { background: var(--cream); }
 .cta-band { background: var(--white); padding-top: clamp(64px, 7vw, 110px); }
 main:has(> :last-child.bg-white) + .cta-band { padding-top: 0; }
 .blog-list { padding-bottom: clamp(80px, 9vw, 140px); }
+
+/* ---------- Bloque "Hablemos" (fondo blanco, texto de contorno en movimiento) ---------- */
+.cta-band { color: var(--ink); --muted: var(--muted-l); --line: rgba(20,20,20,.1); overflow: hidden; padding-bottom: clamp(64px, 7vw, 110px); border-top: 1px solid rgba(20,20,20,.08); }
+main:has(> :last-child.bg-white) + .cta-band { padding-top: clamp(40px, 4vw, 64px); }
+.cta-head { padding: 0 var(--gutter); }
+.cta-marquee { padding: clamp(10px, 2vw, 24px) 0 clamp(28px, 4vw, 56px); }
+.cta-track { display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); width: max-content; white-space: nowrap; will-change: transform; }
+.cta-track span {
+  font-size: clamp(4rem, 12vw, 12.5rem); line-height: 1; font-weight: 900; letter-spacing: -.055em;
+  color: transparent; -webkit-text-stroke: 1.5px var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat left bottom / 0% 100%; -webkit-background-clip: text; background-clip: text;
+  transition: background-size .9s var(--ease);
+}
+.cta-track span.red { -webkit-text-stroke-color: var(--accent); background-image: linear-gradient(var(--accent), var(--accent)); }
+.cta-marquee:hover .cta-track span { background-size: 100% 100%; }
+.cta-track i { font-style: normal; color: var(--accent); font-size: clamp(2rem, 5vw, 4.5rem); }
+.cta-body { padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
+.cta-text { color: var(--muted-l); font-size: clamp(1.05rem, 1.35vw, 1.25rem); max-width: 44ch; }
+.cta-links li { padding: 12px 0; border-top: 1px solid rgba(20,20,20,.1); }
+.cta-links li:last-child { border-bottom: 1px solid rgba(20,20,20,.1); }
+.cta-links small { display: block; font-size: .8rem; color: var(--muted-l); }
+.cta-links a { font-size: clamp(1.05rem, 1.4vw, 1.3rem); font-weight: 700; letter-spacing: -.02em; transition: color .3s; word-break: break-word; }
+.cta-links a:hover { color: var(--accent); }
+.cta-orb { position: relative; width: clamp(150px, 14vw, 200px); aspect-ratio: 1; display: grid; place-items: center; color: var(--ink); }
+.cta-orb svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 16s linear infinite; }
+.cta-orb text { font: 800 15px var(--font); letter-spacing: .1em; fill: currentColor; }
+.cta-orb span { width: 44%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: clamp(1.4rem, 2vw, 1.9rem); box-shadow: 0 14px 34px rgba(224,54,44,.35); transition: transform .5s var(--ease), background .3s; }
+.cta-orb:hover span { transform: scale(1.12) rotate(-45deg); background: var(--ink); }
+.cta-orb:hover svg { animation-duration: 5s; }
+@media (max-width: 900px) {
+  .cta-body { grid-template-columns: 1fr; }
+  .cta-orb { justify-self: start; }
+}
+.cta-band { padding-left: 0; padding-right: 0; }
+
+/* Textos de contorno: fuente estática (la variable dibuja líneas internas al trazar el contorno) */
+.cta-track span, .svc-num, .svc-big-num, .giant-words .o, .since-year b, .outline, .ring-outer text {
+  font-family: "Satoshi Black", var(--font); font-weight: 900;
+}
