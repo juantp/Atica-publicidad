@@ -150,6 +150,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 foreach ($all as $i => $pid) $pdo->prepare('UPDATE projects SET sort = ? WHERE id = ?')->execute([$i, $pid]);
                 $pdo->commit();
                 json_out(['ok' => true, 'msg' => 'Orden de los trabajos guardado']);
+            case 'images_order':
+                $pdo->beginTransaction();
+                foreach ((array)($_POST['order'] ?? []) as $i => $iid) $pdo->prepare('UPDATE project_images SET sort = ? WHERE id = ?')->execute([$i, (int)$iid]);
+                $pdo->commit();
+                json_out(['ok' => true, 'msg' => 'Orden de las fotos guardado']);
             case 'project_remove':
                 $pid = (int)post('id');
                 delete_upload($pdo->query("SELECT cover FROM projects WHERE id = $pid")->fetchColumn() ?: null);
@@ -436,8 +441,14 @@ case 'project':
           <label>Enlace al proyecto <small>(opcional, p. ej. la web del cliente)</small><input name="url" type="url" value="<?= e($r['url']) ?>" placeholder="https://"></label>
 
           <h3>Galería</h3>
-          <?php if ($imgs): ?><div class="gallery"><?php foreach ($imgs as $i): ?>
-            <label class="gimg"><img src="<?= e(img_url($i['file'])) ?>" alt=""><span><input type="checkbox" name="del_img[]" value="<?= $i['id'] ?>"> Eliminar</span></label>
+          <?php if ($imgs): ?>
+          <p class="muted small" style="margin:-4px 0 10px">Arrastra las fotos para cambiar el orden en que se ven en la web (se guarda solo).</p>
+          <div class="gallery" data-sort="images_order"><?php foreach ($imgs as $i): ?>
+            <div class="gimg" data-id="<?= $i['id'] ?>">
+              <span class="drag-handle" aria-hidden="true">⠿</span>
+              <img src="<?= e(img_url($i['file'])) ?>" alt="" draggable="false">
+              <label class="gdel"><input type="checkbox" name="del_img[]" value="<?= $i['id'] ?>"> Eliminar</label>
+            </div>
           <?php endforeach; ?></div><?php endif; ?>
           <label class="drop">Añadir fotos a la galería <small>(puedes elegir varias)</small><input type="file" name="gallery[]" accept="image/*" multiple data-preview="#gprev"></label>
           <div class="preview" id="gprev"></div>

@@ -78,7 +78,6 @@ label.check input { width: auto; margin: 0; accent-color: var(--accent); }
 .logo-prev img { width: auto; height: 90px; object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 8px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-bottom: 12px; }
 .gimg { margin: 0; font-weight: 400; } .gimg img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; }
-.gimg span { display: flex; gap: 6px; align-items: center; font-size: .8rem; color: var(--muted); margin-top: 4px; } .gimg input { width: auto; margin: 0; }
 .danger-zone { margin-top: 26px; } .inline { display: inline; }
 .link-danger { background: none; border: 0; color: #c62828; cursor: pointer; font: inherit; padding: 0 0 0 10px; text-decoration: underline; }
 .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
@@ -163,3 +162,10 @@ body.out .main { padding: 16px; width: 100%; }
 .del-btn svg { width: 17px; }
 .del-btn:hover { background: #c62828; border-color: #c62828; color: #fff; }
 .flash.warn { background: #fff4e0; color: #7a4a00; }
+/* Galería ordenable */
+.gimg { position: relative; margin: 0; }
+.gimg img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; pointer-events: none; }
+.gdel { display: flex; gap: 6px; align-items: center; font-size: .8rem; font-weight: 400; color: var(--muted); margin: 4px 0 0; cursor: pointer; }
+.gdel input { width: auto; margin: 0; accent-color: #c62828; }
+.gimg:has(.gdel input:checked) img { opacity: .35; outline: 2px solid #c62828; outline-offset: -2px; }
+.gimg .drag-handle { top: 6px; left: 6px; width: 26px; height: 26px; }

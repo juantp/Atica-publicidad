@@ -228,7 +228,7 @@ if (sortBox) {
   const js = document.createElement('script'); js.src = '/admin/vendor/Sortable.min.js';
   js.onload = () => Sortable.create(sortBox, {
     animation: 220, easing: 'cubic-bezier(.22,1,.36,1)', ghostClass: 'sort-ghost', chosenClass: 'sort-chosen', dragClass: 'sort-drag',
-    filter: 'button, [data-remove]', preventOnFilter: false, delayOnTouchOnly: true, delay: 150,
+    filter: 'button, [data-remove], .gdel, input', preventOnFilter: false, delayOnTouchOnly: true, delay: 150,
     onEnd: (ev) => { if (ev.oldIndex === ev.newIndex) return;
       post({ action: sortBox.dataset.sort, order: [...sortBox.children].map(c => c.dataset.id) }).then(r => toast(r.msg)).catch(() => toast('No se ha podido guardar el orden', false)); },
   });
