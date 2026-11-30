@@ -846,3 +846,8 @@ body:has(.page-end-cream) .cta-band { background: var(--cream); }
 }
 .cf-check em { font-style: normal; }
 .cf-field input, .cf-field textarea { display: block; }
+
+/* Bloque "Hablemos": siempre sobre blanco y con aire cuando la sección anterior no es blanca */
+.cta-band { background: var(--white); padding-top: clamp(64px, 7vw, 110px); }
+main:has(> :last-child.bg-white) + .cta-band { padding-top: 0; }
+.blog-list { padding-bottom: clamp(80px, 9vw, 140px); }
