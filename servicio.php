@@ -47,7 +47,7 @@ $num = str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT);
   </section>
 
   <?php if ($svc['img']): ?>
-  <div class="svc-band" aria-hidden="true"><div class="svc-band-img" data-parallax><img src="<?= e(img_url($svc['img'])) ?>" alt="" width="1600" height="900"></div></div>
+  <div class="svc-band full" aria-hidden="true"><div class="svc-band-img" data-parallax><img src="<?= e(img_url($svc['img'])) ?>" alt="" width="1600" height="900"></div></div>
   <?php endif; ?>
 
   <section class="section bg-white">
@@ -63,9 +63,13 @@ $num = str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT);
         <div><p class="kicker">Qué incluye</p><h2 class="h2" data-reveal>Todo lo que<br>necesitas, <span class="accent">resuelto.</span></h2></div>
         <p class="section-lead" data-fade>Adaptamos cada proyecto a tu empresa: elige lo que necesitas ahora y amplía cuando quieras.</p>
       </header>
-      <ol class="includes">
+      <ol class="bento" data-bento>
         <?php foreach ($c['includes'] as $i => [$t, $d]): ?>
-        <li><span class="inc-n"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span><h3 class="h4"><?= e($t) ?></h3><p><?= e($d) ?></p></li>
+        <li class="bento-item b<?= $i + 1 ?>">
+          <span class="bento-n"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
+          <div><h3 class="h4"><?= e($t) ?></h3><p><?= e($d) ?></p></div>
+          <?php if ($i === 0): ?><span class="bento-mark" aria-hidden="true">✦</span><?php endif; ?>
+        </li>
         <?php endforeach; ?>
       </ol>
     </div>
@@ -102,12 +106,20 @@ $num = str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT);
   </section>
   <?php endif; ?>
 
-  <section class="section bg-cream">
+  <section class="section bg-dark faq-sec">
     <div class="wrap faq-grid">
-      <div><p class="kicker">Preguntas frecuentes</p><h2 class="h2" data-reveal>Lo que nos<br>suelen preguntar</h2></div>
-      <div class="faq-list">
+      <div class="faq-side">
+        <p class="kicker">Preguntas frecuentes</p>
+        <h2 class="h2" data-reveal>Lo que nos<br>suelen <span class="accent">preguntar</span></h2>
+        <p class="section-lead" data-fade>¿Tienes otra duda? Pregúntanos sin compromiso y te respondemos el mismo día.</p>
+        <a class="pill-btn pill-light" href="https://wa.me/<?= WHATSAPP ?>?text=<?= rawurlencode('Hola, tengo una duda sobre ' . $svc['name']) ?>" target="_blank" rel="noopener" data-fade>Pregúntanos <span>→</span></a>
+      </div>
+      <div class="faq-cards" data-faq>
         <?php foreach ($c['faqs'] as $i => [$q, $a]): ?>
-        <details <?= $i === 0 ? 'open' : '' ?>><summary><?= e($q) ?><span aria-hidden="true"></span></summary><p><?= e($a) ?></p></details>
+        <details class="faq-card" <?= $i === 0 ? 'open' : '' ?>>
+          <summary><span class="fq-n"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span><span class="fq-q"><?= e($q) ?></span><span class="fq-ico" aria-hidden="true"></span></summary>
+          <div class="fq-a"><p><?= e($a) ?></p></div>
+        </details>
         <?php endforeach; ?>
       </div>
     </div>

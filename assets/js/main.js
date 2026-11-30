@@ -329,7 +329,7 @@
   });
 
   /* ---------- Bloques en cascada ---------- */
-  [['.cf-chips label', 0.03], ['.includes li', 0.07], ['.sol-grid li', 0.05], ['.checklist li', 0.07], ['.after-steps li', 0.1], ['.values li', 0.1], ['.svc-big li', 0.05], ['.others-list li', 0.03], ['.rel-services li', 0.06]].forEach(([sel, st]) => {
+  [['.cf-chips label', 0.03], ['.sol-grid li', 0.05], ['.checklist li', 0.07], ['.after-steps li', 0.1], ['.values li', 0.1], ['.svc-big li', 0.05], ['.others-list li', 0.03], ['.rel-services li', 0.06]].forEach(([sel, st]) => {
     const els = gsap.utils.toArray(sel); if (!els.length) return;
     ST.batch(els, { start: 'top 90%', onEnter: b => gsap.from(b, { y: 40, opacity: 0, stagger: st, duration: 0.9, ease: 'expo.out', overwrite: true }) });
   });
@@ -360,6 +360,31 @@
       .to(ctaSpans, { backgroundSize: '100% 100%', duration: 1.1, ease: 'expo.inOut', stagger: 0.05 })
       .to(ctaSpans, { backgroundSize: '0% 100%', duration: 1.1, ease: 'expo.inOut', stagger: 0.05, clearProps: 'backgroundSize' }, '+=0.6');
     gsap.from('.cta-orb', { scale: 0.4, rotate: -120, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.cta-body', start: 'top 85%' } });
+  }
+
+  /* ---------- Bento: luz que sigue al ratón ---------- */
+  document.querySelectorAll('.bento-item').forEach(el => el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--x', (e.clientX - r.left) + 'px'); el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  }));
+  const bento = document.querySelector('[data-bento]');
+  if (bento) gsap.from(bento.children, { y: 60, opacity: 0, scale: 0.96, duration: 1.1, ease: 'expo.out', stagger: { each: 0.08, from: 'start' }, scrollTrigger: { trigger: bento, start: 'top 82%' } });
+
+  /* ---------- Preguntas frecuentes: apertura suave, una abierta cada vez ---------- */
+  const faq = document.querySelector('[data-faq]');
+  if (faq) {
+    const cards = [...faq.querySelectorAll('details')];
+    const close = d => { const a = d.querySelector('.fq-a'); gsap.to(a, { height: 0, duration: 0.5, ease: 'expo.inOut', onComplete: () => { d.open = false; a.style.height = ''; } }); };
+    cards.forEach(d => d.querySelector('summary').addEventListener('click', e => {
+      e.preventDefault();
+      const a = d.querySelector('.fq-a');
+      if (d.open) { close(d); return; }
+      cards.filter(x => x !== d && x.open).forEach(close);
+      d.open = true;
+      gsap.fromTo(a, { height: 0 }, { height: 'auto', duration: 0.6, ease: 'expo.out' });
+      gsap.from(a.querySelector('p'), { y: 14, opacity: 0, duration: 0.6, ease: 'expo.out', delay: 0.1 });
+    }));
+    gsap.from(cards, { x: 60, opacity: 0, stagger: 0.1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: faq, start: 'top 85%' } });
   }
 
   /* ---------- Botones magnéticos ---------- */
