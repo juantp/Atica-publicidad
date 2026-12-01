@@ -19,7 +19,7 @@ $cut = max(1, min(2, (int)floor(count($words) / 3)));
 $titleHtml = '<span class="accent">' . e(implode(' ', array_slice($words, 0, $cut))) . '</span> ' . e(implode(' ', array_slice($words, $cut)));
 
 $page = [
-  'title' => ($b['meta_title'] ?: $b['title']) . ' | Atica Publicidad',
+  'title' => $b['meta_title'] ?: $b['title'] . ' | Atica Publicidad',
   'description' => $b['meta_description'] ?: $b['excerpt'],
   'path' => '/blog/' . $b['slug'] . '/',
   'og_type' => 'article',
@@ -48,7 +48,7 @@ require __DIR__ . '/inc/header.php';
         <?php if ($b['excerpt']): ?><p class="post-intro" data-fade><?= e($b['excerpt']) ?></p><?php endif; ?>
       </div>
     </header>
-    <?php if ($b['cover']): ?><figure class="post-cover wrap"><img src="<?= e(img_url($b['cover'])) ?>" alt="" width="1400" height="800"></figure><?php endif; ?>
+    <?php if ($b['cover']): ?><figure class="post-cover wrap"><img src="<?= e(img_url($b['cover'])) ?>" alt="<?= e($b['title']) ?>" width="1400" height="800" fetchpriority="high"></figure><?php endif; ?>
     <div class="post-body"><div class="prose"><?= render_body($b['body']) ?></div></div>
   </article>
 
@@ -75,7 +75,7 @@ require __DIR__ . '/inc/header.php';
           <a href="/blog/<?= e($o['slug']) ?>/">
             <span class="oc-n"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
             <span class="oc-card">
-              <span class="oc-img"><?php if ($o['cover']): ?><img src="<?= e(img_url($o['cover'])) ?>" alt="" loading="lazy" width="400" height="260"><?php endif; ?></span>
+              <span class="oc-img"><?php if ($o['cover']): ?><img src="<?= e(img_url($o['cover'])) ?>" alt="<?= e($o['title']) ?>" loading="lazy" width="400" height="260"><?php endif; ?></span>
               <small><?= read_time($o['body']) ?></small>
               <b><?= e($o['title']) ?></b>
               <span class="news-btn">Leer artículo <i>→</i></span>

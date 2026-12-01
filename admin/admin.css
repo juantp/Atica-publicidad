@@ -174,3 +174,5 @@ body.out .main { padding: 16px; width: 100%; }
 .url-row input { margin-top: 0; }
 .url-row .btn { flex: none; padding: 10px 16px; }
 [hidden] { display: none !important; }
+
+.s-spam { background: #f3e8ff; color: #6b21a8; }

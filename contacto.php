@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/inc/config.php';
+require __DIR__ . '/inc/antispam.php';
 $pre = (string)($_GET['servicio'] ?? '');
 $page = array_merge(page_meta('/contacto/'), [
   'no_cta' => true,
@@ -55,7 +56,7 @@ require __DIR__ . '/inc/header.php';
           <div class="cf-field"><input id="f-tel" name="telefono" type="tel" autocomplete="tel" placeholder=" "><label for="f-tel">Teléfono</label></div>
         </div>
         <div class="cf-field"><textarea id="f-msg" name="mensaje" rows="4" required placeholder=" "></textarea><label for="f-msg">Cuéntanos tu proyecto *</label></div>
-        <div class="hp" aria-hidden="true"><label>Web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <?= antispam_fields() ?>
 
         <div class="cf-foot">
           <label class="cf-check"><input type="checkbox" name="privacidad" required><span></span><em>Acepto la <a href="/politica-de-privacidad/">política de privacidad</a></em></label>

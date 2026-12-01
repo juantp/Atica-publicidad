@@ -4,7 +4,7 @@ require_once __DIR__ . '/config.php';
 $GLOBALS['__phone'] = PHONE_MOBILE . ' / ' . PHONE_FIXED;
 $docs = require __DIR__ . '/legal-texts.php';
 [$legalTitle, $legalBody] = $docs[$legalPath];
-$page = array_merge(page_meta($legalPath), ['body_class' => 'page-legal', 'schema' => [breadcrumb_schema([['Inicio', '/'], [$legalTitle, $legalPath]])]]);
+$page = array_merge(page_meta($legalPath), ['noindex' => true, 'body_class' => 'page-legal', 'schema' => [breadcrumb_schema([['Inicio', '/'], [$legalTitle, $legalPath]])]]);
 require __DIR__ . '/head.php';
 require __DIR__ . '/header.php';
 ?>

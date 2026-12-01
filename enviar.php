@@ -8,8 +8,9 @@ function respond(bool $ok, string $message): void {
     exit;
 }
 
+require __DIR__ . '/inc/antispam.php';
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') respond(false, 'Método no permitido.');
-if (!empty($_POST['website'])) respond(true, '¡Gracias! Te contestamos en menos de 24 horas.'); // antispam
+const OK_MSG = '¡Gracias! Te contestamos en menos de 24 horas.';
 
 $clean = fn($k) => trim(str_replace(["\r", "\n"], ' ', (string)($_POST[$k] ?? '')));
 $nombre   = $clean('nombre');
@@ -27,6 +28,19 @@ if ($extra) $mensaje = implode("\n", $extra) . "\n\n" . $mensaje;
 if ($nombre === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) respond(false, 'Revisa tu nombre y tu email.');
 if (empty($_POST['privacidad'])) respond(false, 'Debes aceptar la política de privacidad.');
 if (mb_strlen($mensaje) > 5000) respond(false, 'El mensaje es demasiado largo.');
+
+// Antispam
+$verdict = antispam_check($_POST, $mensaje, $nombre, $email);
+if ($verdict === 'bot') respond(true, OK_MSG);   // se descarta sin dar pistas al robot
+if ($verdict === 'rate') respond(false, 'Has enviado varios mensajes seguidos. Espera unos minutos o escríbenos por WhatsApp.');
+if ($verdict === 'spam') {
+    // Se guarda como Spam en el panel (por si fuera un mensaje real) y no se envía email
+    try {
+        db()->prepare("INSERT INTO leads (created_at, name, phone, email, service, message, page, status) VALUES (datetime('now','localtime'),?,?,?,?,?,?,'spam')")
+            ->execute([$nombre, $telefono, $email, $servicio, $mensaje, (string)($_SERVER['HTTP_REFERER'] ?? '')]);
+    } catch (Throwable $e) {}
+    respond(true, OK_MSG);
+}
 
 $body = "Nuevo contacto desde la web\n\n"
       . "Nombre: $nombre\nTeléfono: $telefono\nEmail: $email\nServicio: $servicio\n\nMensaje:\n$mensaje\n\n"

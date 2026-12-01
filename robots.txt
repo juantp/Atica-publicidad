@@ -1,3 +1,0 @@
-# Web en pruebas: no indexar hasta publicar en el dominio principal
-User-agent: *
-Disallow: /

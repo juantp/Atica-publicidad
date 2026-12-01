@@ -290,14 +290,14 @@ case 'dashboard':
     $c = fn($sql) => (int)$pdo->query($sql)->fetchColumn();
     $stats = [
         ['Contactos nuevos', $c("SELECT COUNT(*) FROM leads WHERE status='nuevo'"), 'leads&status=nuevo'],
-        ['Contactos este mes', $c("SELECT COUNT(*) FROM leads WHERE created_at >= date('now','start of month')"), 'leads'],
+        ['Contactos este mes', $c("SELECT COUNT(*) FROM leads WHERE status <> 'spam' AND created_at >= date('now','start of month')"), 'leads'],
         ['Trabajos publicados', $c('SELECT COUNT(*) FROM projects WHERE published=1'), 'projects'],
         ['Destacados en portada', $c('SELECT COUNT(*) FROM projects WHERE featured=1 AND published=1'), 'projects&f=featured'],
         ['Logos visibles', $c('SELECT COUNT(*) FROM clients WHERE visible=1'), 'clients'],
         ['Artículos del blog', $c('SELECT COUNT(*) FROM posts WHERE published=1'), 'posts'],
         ['Consentimientos de cookies', $c('SELECT COUNT(*) FROM cookie_consents'), 'consents_csv'],
     ];
-    $last = $pdo->query('SELECT * FROM leads ORDER BY created_at DESC LIMIT 6')->fetchAll();
+    $last = $pdo->query("SELECT * FROM leads WHERE status <> 'spam' ORDER BY created_at DESC LIMIT 6")->fetchAll();
     layout_start('Inicio', 'dashboard'); ?>
     <header class="head"><h1>Hola 👋</h1><p class="muted">Resumen de tu web</p></header>
     <div class="stats"><?php foreach ($stats as [$l, $n, $q]): ?><a class="stat card" href="/admin/?p=<?= $q ?>"><b><?= $n ?></b><span><?= $l ?></span></a><?php endforeach; ?></div>
@@ -321,7 +321,7 @@ case 'dashboard':
 case 'leads':
     $status = $_GET['status'] ?? ''; $q = trim($_GET['q'] ?? '');
     $where = []; $args = [];
-    if (isset(LEAD_STATUSES[$status])) { $where[] = 'status = ?'; $args[] = $status; }
+    if (isset(LEAD_STATUSES[$status])) { $where[] = 'status = ?'; $args[] = $status; } else { $where[] = "status <> 'spam'"; }
     if ($q !== '') { $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR message LIKE ?)'; array_push($args, "%$q%", "%$q%", "%$q%", "%$q%"); }
     $st = $pdo->prepare('SELECT * FROM leads' . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY created_at DESC'); $st->execute($args);
     $rows = $st->fetchAll();
@@ -330,7 +330,7 @@ case 'leads':
     <header class="head"><h1>Contactos</h1>
       <div class="head-actions"><a class="btn btn-light" href="/admin/?p=leads_csv">Exportar a Excel</a><a class="btn" href="/admin/?p=lead">+ Añadir</a></div></header>
     <div class="filters">
-      <a href="/admin/?p=leads" class="<?= $status === '' ? 'on' : '' ?>">Todos <small><?= array_sum($counts) ?></small></a>
+      <a href="/admin/?p=leads" class="<?= $status === '' ? 'on' : '' ?>">Todos <small><?= array_sum($counts) - ($counts['spam'] ?? 0) ?></small></a>
       <?php foreach (LEAD_STATUSES as $k => $l): ?><a href="/admin/?p=leads&status=<?= $k ?>" class="<?= $status === $k ? 'on' : '' ?>"><?= $l ?> <small><?= $counts[$k] ?? 0 ?></small></a><?php endforeach; ?>
       <form><input type="hidden" name="p" value="leads"><input name="q" placeholder="Buscar…" value="<?= e($q) ?>"></form>
     </div>

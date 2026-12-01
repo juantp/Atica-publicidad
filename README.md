@@ -44,3 +44,9 @@ Al publicar en el dominio definitivo: cambiar `SITE_URL`, poner `SITE_NOINDEX = 
 - La decisión se guarda 12 meses en la cookie `atica_consent`; se reabre desde «Configurar cookies» en el pie o en la política de cookies.
 - Cada decisión queda registrada (fecha, elección e IP anonimizada). Exportable desde el panel → Inicio → «Consentimientos de cookies».
 - Para activar Google Analytics o el píxel de Meta: rellena `GA4_ID` o `META_PIXEL_ID` en `inc/config.php`. Solo se cargan si el visitante lo acepta (Google Consent Mode v2 incluido).
+- Títulos y descripciones SEO iniciales de trabajos y artículos: `inc/seo-content.php` (se copian una vez a la base de datos, solo en campos vacíos).
+- `robots.txt` es dinámico (`robots.php`): bloquea Google mientras `SITE_NOINDEX = true` y lo abre con el sitemap al publicar.
+- Redes sociales de la empresa para Google: `SOCIAL_PROFILES` en `inc/config.php`.
+
+## Antispam del formulario
+Campos trampa, ficha firmada con tiempo mínimo de relleno, comprobación de interacción real, límite de envíos por IP y filtro de contenido. Los mensajes sospechosos se guardan en Contactos → «Spam» y no envían email.

@@ -10,7 +10,7 @@ $ogImage   = SITE_URL . ($page['image'] ?? '/assets/img/hero-poster.jpg');
 <title><?= e($page['title']) ?></title>
 <meta name="description" content="<?= e($page['description']) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
-<?php if (SITE_NOINDEX): ?><meta name="robots" content="noindex, nofollow"><?php else: ?><meta name="robots" content="index, follow, max-image-preview:large"><?php endif; ?>
+<?php if (SITE_NOINDEX): ?><meta name="robots" content="noindex, nofollow"><?php elseif (!empty($page['noindex'])): ?><meta name="robots" content="noindex, follow"><?php else: ?><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><?php endif; ?>
 
 <meta name="geo.region" content="ES-MU">
 <meta name="geo.placename" content="Torre Pacheco, Murcia">
@@ -23,12 +23,16 @@ $ogImage   = SITE_URL . ($page['image'] ?? '/assets/img/hero-poster.jpg');
 <meta property="og:description" content="<?= e($page['description']) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= e($ogImage) ?>">
+<meta property="og:image:alt" content="<?= e($page['title']) ?>">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= e($page['title']) ?>">
+<meta name="twitter:description" content="<?= e($page['description']) ?>">
+<meta name="twitter:image" content="<?= e($ogImage) ?>">
 
 <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/logo-icon.png">
 <link rel="preload" href="/assets/fonts/satoshi.woff2" as="font" type="font/woff2" crossorigin>
-<?php if (!empty($page['preload_poster'])): ?><link rel="preload" href="/assets/img/hero-poster.webp" as="image"><?php endif; ?>
+<?php if (!empty($page['preload_poster'])): ?><link rel="preload" href="/assets/img/hero-poster.webp" as="image" fetchpriority="high"><?php endif; ?>
 <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
 <script>document.documentElement.classList.add('js');
 window.ATICA_COOKIES = { v: <?= COOKIE_CONSENT_VERSION ?>, ga: <?= json_encode(GA4_ID) ?>, meta: <?= json_encode(META_PIXEL_ID) ?> };
@@ -44,13 +48,16 @@ $org = [
   'name' => 'Atica Publicidad y Diseño',
   'alternateName' => 'Atica Publicidad',
   'url' => SITE_URL . '/',
-  'logo' => SITE_URL . '/assets/img/atica_logo6.png',
+  'logo' => ['@type' => 'ImageObject', 'url' => SITE_URL . '/assets/img/atica_logo6.png', 'width' => 342, 'height' => 56],
   'image' => $ogImage,
   'description' => 'Agencia de publicidad, diseño web, software a medida e inteligencia artificial para empresas de toda España, con sede en Torre Pacheco (Murcia).',
   'telephone' => PHONE_MOBILE_T,
   'email' => EMAIL,
   'priceRange' => '€€',
   'foundingDate' => '2000',
+  'hasMap' => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode(ADDRESS_STREET . ', ' . ADDRESS_ZIP . ' ' . ADDRESS_CITY),
+  'contactPoint' => [['@type' => 'ContactPoint', 'telephone' => PHONE_MOBILE_T, 'email' => EMAIL, 'contactType' => 'customer service', 'availableLanguage' => ['es'], 'areaServed' => 'ES']],
+  'sameAs' => SOCIAL_PROFILES,
   'taxID' => 'B73177990',
   'address' => [
     '@type' => 'PostalAddress',

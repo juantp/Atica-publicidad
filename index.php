@@ -41,8 +41,8 @@ require __DIR__ . '/inc/header.php';
     </div>
 
     <div class="hero-content">
-      <p class="eyebrow" data-fade>Agencia de publicidad y diseño</p>
       <h1 class="hero-title">
+        <span class="eyebrow" data-fade>Agencia de publicidad y diseño</span>
         <span class="line"><span data-line>Publicidad,</span></span>
         <span class="line"><span data-line>diseño web</span></span>
         <span class="line"><span data-line>e <span class="accent">inteligencia artificial</span></span></span>
@@ -239,7 +239,7 @@ require __DIR__ . '/inc/header.php';
       <div class="post-grid">
         <?php foreach ($posts as $b): ?>
         <a class="post-card" href="/blog/<?= e($b['slug']) ?>/" data-card>
-          <span class="post-img"><?php if ($b['cover']): ?><img src="<?= e(img_url($b['cover'])) ?>" alt="" loading="lazy" width="600" height="400"><?php endif; ?></span>
+          <span class="post-img"><?php if ($b['cover']): ?><img src="<?= e(img_url($b['cover'])) ?>" alt="<?= e($b['title']) ?>" loading="lazy" width="600" height="400"><?php endif; ?></span>
           <time datetime="<?= e(substr($b['published_at'], 0, 10)) ?>"><?= e(fecha($b['published_at'])) ?></time>
           <h3 class="h4"><?= e($b['title']) ?></h3>
           <p><?= e($b['excerpt']) ?></p>

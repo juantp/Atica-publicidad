@@ -43,6 +43,20 @@ function db_schema(PDO $pdo): void {
 /** Cambios de estructura para bases de datos ya creadas (se ejecuta siempre, es rápido) */
 function db_migrate(PDO $pdo): void {
     $pdo->exec("CREATE TABLE IF NOT EXISTS services (id INTEGER PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, short TEXT DEFAULT '', img TEXT DEFAULT '', sort INTEGER DEFAULT 0, visible INTEGER DEFAULT 1)");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)");
+    // SEO inicial de trabajos y artículos (una sola vez; solo rellena campos vacíos)
+    if (!$pdo->query("SELECT COUNT(*) FROM settings WHERE k = 'seo_meta_v1'")->fetchColumn() && is_file(__DIR__ . '/seo-content.php')) {
+        $seo = require __DIR__ . '/seo-content.php';
+        $pdo->beginTransaction();
+        foreach (['projects' => $seo['projects'], 'posts' => $seo['posts']] as $table => $rows) {
+            foreach ($rows as $slug => [$t, $d]) {
+                $pdo->prepare("UPDATE $table SET meta_title = ? WHERE slug = ? AND TRIM(COALESCE(meta_title, '')) = ''")->execute([$t, $slug]);
+                $pdo->prepare("UPDATE $table SET meta_description = ? WHERE slug = ? AND TRIM(COALESCE(meta_description, '')) = ''")->execute([$d, $slug]);
+            }
+        }
+        $pdo->exec("INSERT INTO settings (k, v) VALUES ('seo_meta_v1', datetime('now'))");
+        $pdo->commit();
+    }
     $pdo->exec("CREATE TABLE IF NOT EXISTS cookie_consents (id INTEGER PRIMARY KEY, created_at TEXT, consent_id TEXT, version INTEGER, analytics INTEGER, marketing INTEGER, external INTEGER, ip TEXT, user_agent TEXT)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS seo_pages (path TEXT PRIMARY KEY, title TEXT DEFAULT '', description TEXT DEFAULT '', updated_at TEXT DEFAULT CURRENT_TIMESTAMP)");
     if (!(int)$pdo->query('SELECT COUNT(*) FROM services')->fetchColumn()) {

@@ -16,7 +16,7 @@ require __DIR__ . '/inc/header.php';
   <section class="blog-hero">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Migas de pan" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Blog</span></nav>
-      <h1 class="blog-title" data-giant><span>Blog<i>.</i></span></h1>
+      <h1 class="blog-title" data-giant><span>Blog<i>.</i></span><small class="blog-sub">Marketing, diseño web e inteligencia artificial</small></h1>
       <p class="lead" data-fade>Ideas prácticas sobre marketing, diseño web, software e inteligencia artificial para hacer crecer tu negocio.</p>
     </div>
   </section>
@@ -27,7 +27,7 @@ require __DIR__ . '/inc/header.php';
         <?php foreach ($posts as $i => $b): ?>
         <article class="news-card<?= $i >= 12 ? ' is-more' : '' ?>" data-card>
           <a href="/blog/<?= e($b['slug']) ?>/" class="news-link">
-            <span class="news-img"><?php if ($b['cover']): ?><img src="<?= e(img_url($b['cover'])) ?>" alt="" loading="lazy" width="600" height="420"><?php endif; ?></span>
+            <span class="news-img"><?php if ($b['cover']): ?><img src="<?= e(img_url($b['cover'])) ?>" alt="<?= e($b['title']) ?>" loading="lazy" width="600" height="420"><?php endif; ?></span>
             <span class="news-meta"><?= read_time($b['body']) ?> · <time datetime="<?= e(substr($b['published_at'], 0, 10)) ?>"><?= e(fecha($b['published_at'])) ?></time></span>
             <h2 class="news-title"><?= e($b['title']) ?></h2>
             <p><?= e($b['excerpt']) ?></p>

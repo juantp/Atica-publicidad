@@ -9,7 +9,13 @@ const SITE_NOINDEX = true;
 // Analítica y publicidad. Déjalos vacíos si no los usas: solo se cargan si el visitante los acepta.
 const GA4_ID        = '';   // Google Analytics 4, ej. 'G-XXXXXXXXXX'
 const META_PIXEL_ID = '';   // Píxel de Meta (Facebook/Instagram), ej. '1234567890'
-const COOKIE_CONSENT_VERSION = 1; // súbelo si cambian las categorías: vuelve a pedir el consentimiento
+const COOKIE_CONSENT_VERSION = 1;
+// Perfiles en redes sociales y Google Business (ayuda a Google a relacionarlos con la empresa)
+const SOCIAL_PROFILES = [
+    // 'https://www.instagram.com/aticapublicidad/',
+    // 'https://www.facebook.com/aticapublicidad/',
+    // 'https://www.linkedin.com/company/aticapublicidad/',
+]; // súbelo si cambian las categorías: vuelve a pedir el consentimiento
 
 const PHONE_MOBILE   = '+34 679 16 98 45';
 const PHONE_MOBILE_T = '+34679169845';

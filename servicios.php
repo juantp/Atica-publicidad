@@ -16,7 +16,7 @@ require __DIR__ . '/inc/header.php';
   <section class="page-hero words-hero">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Migas de pan" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Servicios</span></nav>
-      <h1 class="sr-only">Servicios de diseño web, software a medida, inteligencia artificial y marketing</h1>
+      <h1 class="svc-h1" data-fade>Servicios de diseño web, software a medida, inteligencia artificial y marketing</h1>
       <div class="giant-words" aria-hidden="true" data-giant>
         <span>Pensar.</span><span class="r">Crear.</span><span class="o">Medir.</span><span class="r accent">Mejorar.</span>
       </div>

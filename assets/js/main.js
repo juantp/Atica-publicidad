@@ -22,6 +22,10 @@
   /* ---------- Formulario ---------- */
   const form = document.querySelector('[data-form]');
   if (form) {
+    // Antispam: solo una persona que interactúa con el formulario rellena este campo
+    const jsCheck = form.querySelector('[data-js-check]');
+    const mark = () => { if (jsCheck && !jsCheck.value) jsCheck.value = 'h' + Date.now(); };
+    ['keydown', 'pointerdown', 'focusin', 'touchstart'].forEach(ev => form.addEventListener(ev, mark, { once: true, passive: true }));
     const msg = form.querySelector('[data-form-msg]');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/inc/config.php';
 http_response_code(404);
-$page = ['title' => 'Página no encontrada | Atica Publicidad', 'description' => 'La página que buscas no existe o ha cambiado de dirección.', 'path' => $_SERVER['REQUEST_URI'] ?? '/'];
+$page = ['noindex' => true, 'title' => 'Página no encontrada | Atica Publicidad', 'description' => 'La página que buscas no existe o ha cambiado de dirección.', 'path' => $_SERVER['REQUEST_URI'] ?? '/'];
 require __DIR__ . '/inc/head.php';
 require __DIR__ . '/inc/header.php';
 ?>

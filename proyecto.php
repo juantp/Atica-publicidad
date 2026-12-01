@@ -15,7 +15,7 @@ $next = $all[$idx + 1] ?? $all[0];
 $catNames = implode(', ', array_column($p['categories'], 'name'));
 
 $page = [
-  'title' => ($p['meta_title'] ?: $p['title'] . ' · ' . ($catNames ?: 'Proyecto')) . ' | Atica Publicidad',
+  'title' => $p['meta_title'] ?: $p['title'] . ' · ' . ($catNames ?: 'Proyecto') . ' | Atica',
   'description' => $p['meta_description'] ?: (plain_text($p['summary']) ?: 'Proyecto de ' . $catNames . ' realizado por Atica Publicidad.'),
   'path' => '/proyectos/' . $p['slug'] . '/',
   'image' => $p['cover'] ? img_url($p['cover']) : null,

@@ -9,7 +9,7 @@ header('X-Robots-Tag: noindex, nofollow');
 
 const LEAD_STATUSES = [
     'nuevo' => 'Nuevo', 'contactado' => 'Contactado', 'presupuesto' => 'Presupuesto enviado',
-    'cliente' => 'Cliente', 'descartado' => 'Descartado',
+    'cliente' => 'Cliente', 'descartado' => 'Descartado', 'spam' => 'Spam',
 ];
 
 function csrf(): string {
