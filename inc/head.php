@@ -59,6 +59,7 @@ $org = [
   'hasMap' => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode(ADDRESS_STREET . ', ' . ADDRESS_ZIP . ' ' . ADDRESS_CITY),
   'contactPoint' => [['@type' => 'ContactPoint', 'telephone' => PHONE_MOBILE_T, 'email' => EMAIL, 'contactType' => 'customer service', 'availableLanguage' => ['es'], 'areaServed' => 'ES']],
   'sameAs' => SOCIAL_PROFILES,
+  'founder' => ['@type' => 'Person', 'name' => FOUNDER_NAME, 'sameAs' => [FOUNDER_LINKEDIN]],
   'taxID' => 'B73177990',
   'address' => [
     '@type' => 'PostalAddress',

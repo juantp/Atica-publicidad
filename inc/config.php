@@ -15,7 +15,10 @@ const SOCIAL_PROFILES = [
     'https://www.facebook.com/aticapublicidad',
     'https://www.instagram.com/aticapublicidad/',
     'https://x.com/aticapublicidad',
-]; // súbelo si cambian las categorías: vuelve a pedir el consentimiento
+];
+// Perfil personal del responsable (se indica a Google como fundador, no como cuenta de la empresa)
+const FOUNDER_NAME     = 'Juan Albaladejo';
+const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/juan-albaladejo-b7b4411b'; // súbelo si cambian las categorías: vuelve a pedir el consentimiento
 
 const PHONE_MOBILE   = '+34 679 16 98 45';
 const PHONE_MOBILE_T = '+34679169845';
