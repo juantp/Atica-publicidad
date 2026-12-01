@@ -1047,3 +1047,6 @@ body.ck-open .wa-float { opacity: 0; pointer-events: none; }
 /* Círculo de la portada: blanco translúcido, más discreto sobre el vídeo */
 .ring-outer text { stroke: rgba(255,255,255,.42); stroke-width: .6; fill: none; }
 .ring-inner text { fill: rgba(255,255,255,.2); }
+/* Círculo un poco más visible */
+.ring-outer text { stroke: rgba(255,255,255,.62); }
+.ring-inner text { fill: rgba(255,255,255,.34); }
