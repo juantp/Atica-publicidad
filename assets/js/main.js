@@ -39,7 +39,7 @@
         if (data.ok) {
           // Conversión: formulario enviado (en Tag Manager, activador de evento personalizado "generate_lead")
           const fd = new FormData(form);
-          (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form_name: form.classList.contains('kit-form') ? 'kit_digital_lista_espera' : 'contacto', servicio: fd.get('servicio') || '' });
+          (window.atTrack || (() => {}))('generate_lead', { form_name: form.classList.contains('kit-form') ? 'kit_digital_lista_espera' : 'contacto', servicio: fd.get('servicio') || '' });
           form.reset();
         }
       } catch (err) {
@@ -50,12 +50,21 @@
     });
   }
 
+  /* ---------- Medición (Google Analytics 4 directo o Tag Manager) ---------- */
+  // Si el visitante no ha aceptado las cookies de análisis, Analytics no está cargado y no se envía nada.
+  const track = (name, params) => {
+    (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, params));
+    const cfg = window.ATICA_COOKIES || {};
+    if (cfg.ga && !cfg.gtm && typeof window.gtag === 'function') window.gtag('event', name, params);
+  };
+  window.atTrack = track;
+
   /* ---------- Medición de clics de contacto (WhatsApp, teléfono, email) ---------- */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a) return;
     const h = a.getAttribute('href');
     const ev = h.includes('wa.me/') ? 'whatsapp_click' : h.startsWith('tel:') ? 'phone_click' : h.startsWith('mailto:') ? 'email_click' : '';
-    if (ev) (window.dataLayer = window.dataLayer || []).push({ event: ev, link_url: h, page_path: location.pathname });
+    if (ev) track(ev, { link_url: h, page_path: location.pathname });
   });
 
   /* ---------- Mapa: se carga solo al pulsar (evita cookies de Google) ---------- */

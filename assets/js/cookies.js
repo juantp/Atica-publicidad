@@ -52,7 +52,7 @@
     if (c.analytics && CFG.ga && !CFG.gtm && !loaded.ga) {
       loaded.ga = true;
       var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga);
-      document.head.appendChild(s); gtag('js', new Date()); gtag('config', CFG.ga, { anonymize_ip: true });
+      document.head.appendChild(s); gtag('js', new Date()); gtag('config', CFG.ga);
     }
     if (!c.analytics) removeCookies(['_ga', '_gid', '_gat']);
     window.dataLayer.push({ event: 'cookie_consent_update', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });

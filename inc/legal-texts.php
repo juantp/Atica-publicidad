@@ -75,7 +75,7 @@ Al entrar por primera vez te mostramos un aviso para **aceptar**, **rechazar** o
 - **atica_admin** (propia, sesión): solo para el personal autorizado que accede al panel de gestión.
 
 ### Análisis (solo si las aceptas)
-- **_ga y _ga_XXXX** (Google Analytics, 2 años): estadísticas de uso de la web de forma agregada. Se cargan a través de **Google Tag Manager**, que solo se activa si aceptas las cookies de análisis o de publicidad.
+- **_ga y _ga_XXXX** (Google Analytics, 2 años): estadísticas de uso de la web de forma agregada. Solo se activan si aceptas las cookies de análisis.
 
 ### Publicidad (solo si las aceptas)
 - **_fbp** (Meta, 3 meses) y **_gcl_au** (Google Ads, 3 meses): medición de campañas y publicidad personalizada.
