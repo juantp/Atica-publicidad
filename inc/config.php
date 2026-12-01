@@ -12,9 +12,9 @@ const META_PIXEL_ID = '';   // Píxel de Meta (Facebook/Instagram), ej. '1234567
 const COOKIE_CONSENT_VERSION = 1;
 // Perfiles en redes sociales y Google Business (ayuda a Google a relacionarlos con la empresa)
 const SOCIAL_PROFILES = [
-    // 'https://www.instagram.com/aticapublicidad/',
-    // 'https://www.facebook.com/aticapublicidad/',
-    // 'https://www.linkedin.com/company/aticapublicidad/',
+    'https://www.facebook.com/aticapublicidad',
+    'https://www.instagram.com/aticapublicidad/',
+    'https://x.com/aticapublicidad',
 ]; // súbelo si cambian las categorías: vuelve a pedir el consentimiento
 
 const PHONE_MOBILE   = '+34 679 16 98 45';

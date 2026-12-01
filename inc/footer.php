@@ -31,7 +31,10 @@
     </ul>
   </div>
   <div class="footer-main">
-    <a class="footer-logo" href="/"><img src="/assets/img/atica_logo6.png" alt="Atica Publicidad" width="171" height="28" loading="lazy"></a>
+    <div>
+      <a class="footer-logo" href="/"><img src="/assets/img/atica_logo6.png" alt="Atica Publicidad" width="171" height="28" loading="lazy"></a>
+      <ul class="social"><li><a href="https://www.facebook.com/aticapublicidad" target="_blank" rel="noopener me" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a></li><li><a href="https://www.instagram.com/aticapublicidad/" target="_blank" rel="noopener me" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/></svg></a></li><li><a href="https://x.com/aticapublicidad" target="_blank" rel="noopener me" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.3l-7.2 8.2L22.3 21h-6.6l-5.2-6.8L4.5 21H1.2l7.7-8.8L.9 3h6.8l4.7 6.2zm-1.2 16h1.8L6.6 4.9H4.6z"/></svg></a></li></ul>
+    </div>
     <div>
       <h3>Estudio</h3>
       <address><?= ADDRESS_STREET ?><br><?= ADDRESS_ZIP ?> <?= ADDRESS_CITY ?> (<?= ADDRESS_REGION ?>)</address>

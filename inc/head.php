@@ -25,6 +25,7 @@ $ogImage   = SITE_URL . ($page['image'] ?? '/assets/img/hero-poster.jpg');
 <meta property="og:image" content="<?= e($ogImage) ?>">
 <meta property="og:image:alt" content="<?= e($page['title']) ?>">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@aticapublicidad">
 <meta name="twitter:title" content="<?= e($page['title']) ?>">
 <meta name="twitter:description" content="<?= e($page['description']) ?>">
 <meta name="twitter:image" content="<?= e($ogImage) ?>">
