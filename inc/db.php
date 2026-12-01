@@ -57,6 +57,17 @@ function db_migrate(PDO $pdo): void {
         $pdo->exec("INSERT INTO settings (k, v) VALUES ('seo_meta_v1', datetime('now'))");
         $pdo->commit();
     }
+    // Artículos programados (una sola vez; no duplica si ya existe la misma dirección)
+    if (!$pdo->query("SELECT COUNT(*) FROM settings WHERE k = 'blog_batch_2026_12'")->fetchColumn() && is_file(__DIR__ . '/blog-scheduled.php')) {
+        $pdo->beginTransaction();
+        foreach (require __DIR__ . '/blog-scheduled.php' as $b) {
+            $pdo->prepare('INSERT INTO posts (title, slug, excerpt, body, cover, published, published_at, meta_title, meta_description)
+                SELECT ?,?,?,?,?,1,?,?,? WHERE NOT EXISTS (SELECT 1 FROM posts WHERE slug = ?)')
+                ->execute([$b['title'], $b['slug'], $b['excerpt'], $b['body'], $b['cover'], $b['date'], $b['meta_title'], $b['meta_description'], $b['slug']]);
+        }
+        $pdo->exec("INSERT INTO settings (k, v) VALUES ('blog_batch_2026_12', datetime('now'))");
+        $pdo->commit();
+    }
     if (!$pdo->query("SELECT COUNT(*) FROM settings WHERE k = 'hide_audiovisual_v1'")->fetchColumn()) {
         $pdo->exec("UPDATE services SET visible = 0 WHERE slug = 'audiovisual'");
         $pdo->exec("INSERT INTO settings (k, v) VALUES ('hide_audiovisual_v1', datetime('now'))");
@@ -138,11 +149,11 @@ function get_clients(): array {
 }
 
 function get_posts(int $limit = 0): array {
-    return db()->query("SELECT * FROM posts WHERE published = 1 AND published_at <= datetime('now', '+1 day') ORDER BY published_at DESC" . ($limit ? ' LIMIT ' . $limit : ''))->fetchAll();
+    return db()->query("SELECT * FROM posts WHERE published = 1 AND published_at <= datetime('now', 'localtime') ORDER BY published_at DESC" . ($limit ? ' LIMIT ' . $limit : ''))->fetchAll();
 }
 
 function get_post(string $slug): ?array {
-    $st = db()->prepare('SELECT * FROM posts WHERE slug = ? AND published = 1');
+    $st = db()->prepare("SELECT * FROM posts WHERE slug = ? AND published = 1 AND published_at <= datetime('now', 'localtime')");
     $st->execute([$slug]);
     return $st->fetch() ?: null;
 }
