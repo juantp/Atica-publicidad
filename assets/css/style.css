@@ -1022,3 +1022,7 @@ body.ck-open .wa-float { opacity: 0; pointer-events: none; }
 .social a { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(247,245,241,.2); display: grid; place-items: center; color: var(--paper); transition: background .3s, border-color .3s, transform .4s var(--ease); }
 .social svg { width: 18px; height: 18px; fill: currentColor; }
 .social a:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+
+/* WhatsApp en rojo Atica */
+.wa-float { border-color: var(--accent); }
+.wa-icon { background: var(--accent); }
