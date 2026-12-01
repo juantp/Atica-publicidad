@@ -30,6 +30,7 @@ $ogImage   = SITE_URL . ($page['image'] ?? '/assets/img/hero-poster.jpg');
 <meta name="twitter:description" content="<?= e($page['description']) ?>">
 <meta name="twitter:image" content="<?= e($ogImage) ?>">
 
+<link rel="alternate" type="application/rss+xml" title="Blog de Atica Publicidad" href="<?= SITE_URL ?>/blog/feed.xml">
 <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/logo-icon.png">
 <link rel="preload" href="/assets/fonts/satoshi.woff2" as="font" type="font/woff2" crossorigin>
