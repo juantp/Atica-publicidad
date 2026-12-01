@@ -6,10 +6,23 @@ AddDefaultCharset UTF-8
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# www.aticapublicidad.com -> aticapublicidad.com (una sola versión del dominio)
+RewriteCond %{HTTP_HOST} ^www\.aticapublicidad\.com$ [NC]
+RewriteRule ^ https://aticapublicidad.com%{REQUEST_URI} [L,R=301]
+
 # Forzar HTTPS
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Restos de WordPress: ya no existen (410 = eliminado definitivamente; Google los olvida antes)
+RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/|$) - [G,L]
+RewriteRule ^(wp-login|xmlrpc|wp-cron|wp-signup|wp-trackback)\.php$ - [G,L]
+RewriteRule ^(comments/)?feed/?$ /blog/ [R=301,L]
+RewriteRule ^(category|tag)/ /blog/ [R=301,L]
+RewriteRule ^author/ / [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|s)=
+RewriteRule ^$ /? [R=301,L]
 
 # Direcciones de la web antigua (WordPress) -> nuevas, para no perder posicionamiento
 RewriteRule ^portfolio/([a-z0-9-]+)/?$ /proyectos/$1/ [R=301,L]

@@ -2,9 +2,11 @@
 date_default_timezone_set('Europe/Madrid');
 // Configuración general del sitio
 const SITE_NAME   = 'Atica Publicidad';
-const SITE_URL    = 'https://web.aticapublicidad.com';
+// Dominio oficial: todas las direcciones canónicas, el sitemap y Google apuntan aquí
+const SITE_URL    = 'https://aticapublicidad.com';
 // Mientras la web esté en pruebas, no indexar (evita contenido duplicado con aticapublicidad.com)
-const SITE_NOINDEX = true;
+// Solo se indexa en el dominio oficial. En web.aticapublicidad.com (pruebas) o en local queda oculta a Google.
+define('SITE_NOINDEX', !in_array(strtolower($_SERVER['HTTP_HOST'] ?? ''), ['aticapublicidad.com', 'www.aticapublicidad.com'], true));
 
 // Analítica y publicidad. Déjalos vacíos si no los usas: solo se cargan si el visitante los acepta.
 const GA4_ID        = '';   // Google Analytics 4, ej. 'G-XXXXXXXXXX'
