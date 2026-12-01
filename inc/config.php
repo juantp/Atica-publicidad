@@ -10,6 +10,8 @@ const SITE_NOINDEX = true;
 const GA4_ID        = '';   // Google Analytics 4, ej. 'G-XXXXXXXXXX'
 const META_PIXEL_ID = '';   // Píxel de Meta (Facebook/Instagram), ej. '1234567890'
 const COOKIE_CONSENT_VERSION = 1;
+// Kit Digital: pon true cuando Red.es abra una nueva convocatoria (cambia los textos de la web)
+const KIT_DIGITAL_OPEN = false;
 // Perfiles en redes sociales y Google Business (ayuda a Google a relacionarlos con la empresa)
 const SOCIAL_PROFILES = [
     'https://www.facebook.com/aticapublicidad',

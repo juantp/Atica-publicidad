@@ -50,3 +50,7 @@ Al publicar en el dominio definitivo: cambiar `SITE_URL`, poner `SITE_NOINDEX = 
 
 ## Antispam del formulario
 Campos trampa, ficha firmada con tiempo mínimo de relleno, comprobación de interacción real, límite de envíos por IP y filtro de contenido. Los mensajes sospechosos se guardan en Contactos → «Spam» y no envían email.
+
+## Kit Digital
+- `KIT_DIGITAL_OPEN` en `inc/config.php`: `false` = sin convocatoria (muestra la lista de espera); `true` = convocatoria abierta (cambia los textos y el botón).
+- Los inscritos llegan a Contactos con el servicio «Kit Digital – lista de espera». En el panel: aviso con acceso directo a la lista, «Copiar emails» (para pegarlos en CCO) y exportación a Excel solo de esa lista.

@@ -176,3 +176,7 @@ body.out .main { padding: 16px; width: 100%; }
 [hidden] { display: none !important; }
 
 .s-spam { background: #f3e8ff; color: #6b21a8; }
+.kit-list-banner { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; text-decoration: none; background: #fff4e0; border: 1px solid #f3d9a8; border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; transition: background .2s; }
+.kit-list-banner:hover { background: #ffecc7; }
+.kit-list-banner.on { background: var(--fg); color: #fff; border-color: var(--fg); }
+.kit-list-banner span { color: inherit; opacity: .75; } .kit-list-banner i { font-style: normal; font-weight: 600; }

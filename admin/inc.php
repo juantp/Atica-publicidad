@@ -212,6 +212,12 @@ document.addEventListener('click', e => {
   }).catch(() => toast('No se ha podido guardar', false)).finally(() => b.disabled = false);
 });
 
+// Copiar emails al portapapeles
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  navigator.clipboard.writeText(b.dataset.copy).then(() => toast('Emails copiados: pégalos en el campo «CCO» de tu correo')).catch(() => { prompt('Copia los emails:', b.dataset.copy); });
+});
+
 // Eliminar desde el listado (con confirmación)
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-remove]'); if (!b) return;

@@ -1026,3 +1026,20 @@ body.ck-open .wa-float { opacity: 0; pointer-events: none; }
 /* WhatsApp en rojo Atica */
 .wa-float { border-color: var(--accent); }
 .wa-icon { background: var(--accent); }
+
+/* Kit Digital: estado, lista de espera y franja de portada */
+.kit-status { display: inline-flex; align-items: center; gap: 10px; margin-top: 1.4rem; padding: 8px 16px; border-radius: 99px; background: rgba(247,245,241,.08); border: 1px solid rgba(247,245,241,.15); font-weight: 600; font-size: .95rem; }
+.kit-status span { width: 9px; height: 9px; border-radius: 50%; background: #f5a623; box-shadow: 0 0 0 4px rgba(245,166,35,.2); }
+.kit-status.open span { background: #3ddc84; box-shadow: 0 0 0 4px rgba(61,220,132,.2); }
+.kit-wait-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 100px); align-items: start; }
+.kit-wait-alt { color: var(--muted-d); font-size: .95rem; }
+.kit-wait-alt a { color: var(--paper); font-weight: 600; border-bottom: 1.5px solid var(--accent); }
+.kit-form .cf-chips legend { font-size: clamp(1.1rem, 1.6vw, 1.4rem); }
+.kit-strip { padding: clamp(28px, 3vw, 44px) var(--gutter); border-top: 1px solid rgba(20,20,20,.08); }
+.kit-strip-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.kit-strip-badge { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; color: var(--ink); }
+.kit-strip-badge span { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: .85rem; flex: none; }
+.kit-strip-badge i { font-style: normal; color: var(--accent); transition: transform .4s var(--ease); }
+.kit-strip-badge:hover i { transform: translateX(5px); }
+.kit-strip img { width: min(100%, 620px); height: auto; }
+@media (max-width: 900px) { .kit-wait-grid { grid-template-columns: 1fr; } }

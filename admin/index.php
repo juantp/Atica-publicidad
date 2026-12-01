@@ -273,10 +273,12 @@ if ($p === 'consents_csv') {
 /* Exportar contactos a CSV (Excel) */
 if ($p === 'leads_csv') {
     header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="contactos-atica-' . date('Y-m-d') . '.csv"');
+    $svc = trim($_GET['svc'] ?? '');
+    header('Content-Disposition: attachment; filename="' . ($svc ? 'lista-' . slugify($svc) : 'contactos-atica') . '-' . date('Y-m-d') . '.csv"');
     $out = fopen('php://output', 'w'); fwrite($out, "\xEF\xBB\xBF");
     fputcsv($out, ['Fecha', 'Nombre', 'Teléfono', 'Email', 'Servicio', 'Mensaje', 'Estado', 'Notas'], ';');
-    foreach ($pdo->query('SELECT * FROM leads ORDER BY created_at DESC') as $l) fputcsv($out, [$l['created_at'], $l['name'], $l['phone'], $l['email'], $l['service'], $l['message'], LEAD_STATUSES[$l['status']] ?? $l['status'], $l['notes']], ';');
+    $st = $pdo->prepare("SELECT * FROM leads WHERE status <> 'spam'" . ($svc ? ' AND service = ?' : '') . ' ORDER BY created_at DESC'); $st->execute($svc ? [$svc] : []);
+    foreach ($st as $l) fputcsv($out, [$l['created_at'], $l['name'], $l['phone'], $l['email'], $l['service'], $l['message'], LEAD_STATUSES[$l['status']] ?? $l['status'], $l['notes']], ';');
     exit;
 }
 
@@ -319,20 +321,32 @@ case 'dashboard':
 
 /* ---------------- CONTACTOS ---------------- */
 case 'leads':
-    $status = $_GET['status'] ?? ''; $q = trim($_GET['q'] ?? '');
+    $status = $_GET['status'] ?? ''; $q = trim($_GET['q'] ?? ''); $svc = trim($_GET['svc'] ?? '');
     $where = []; $args = [];
+    if ($svc !== '') { $where[] = 'service = ?'; $args[] = $svc; }
     if (isset(LEAD_STATUSES[$status])) { $where[] = 'status = ?'; $args[] = $status; } else { $where[] = "status <> 'spam'"; }
     if ($q !== '') { $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR message LIKE ?)'; array_push($args, "%$q%", "%$q%", "%$q%", "%$q%"); }
     $st = $pdo->prepare('SELECT * FROM leads' . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY created_at DESC'); $st->execute($args);
     $rows = $st->fetchAll();
     $counts = $pdo->query('SELECT status, COUNT(*) n FROM leads GROUP BY status')->fetchAll(PDO::FETCH_KEY_PAIR);
+    $kitList = 'Kit Digital – lista de espera';
+    $kitCount = (int)$pdo->query("SELECT COUNT(*) FROM leads WHERE status <> 'spam' AND service = " . $pdo->quote($kitList))->fetchColumn();
+    $emails = array_values(array_unique(array_filter(array_column($rows, 'email'))));
     layout_start('Contactos', 'leads'); ?>
-    <header class="head"><h1>Contactos</h1>
-      <div class="head-actions"><a class="btn btn-light" href="/admin/?p=leads_csv">Exportar a Excel</a><a class="btn" href="/admin/?p=lead">+ Añadir</a></div></header>
+    <header class="head"><h1><?= $svc ? e($svc) : 'Contactos' ?></h1>
+      <div class="head-actions">
+        <?php if ($emails): ?><button type="button" class="btn btn-light" data-copy="<?= e(implode(', ', $emails)) ?>">Copiar <?= count($emails) === 1 ? 'el email' : count($emails) . ' emails' ?></button><?php endif; ?>
+        <a class="btn btn-light" href="/admin/?p=leads_csv<?= $svc ? '&svc=' . rawurlencode($svc) : '' ?>">Exportar a Excel</a><a class="btn" href="/admin/?p=lead">+ Añadir</a>
+      </div></header>
+    <?php if ($kitCount || $svc === $kitList): ?>
+    <a class="kit-list-banner <?= $svc === $kitList ? 'on' : '' ?>" href="/admin/?p=leads<?= $svc === $kitList ? '' : '&svc=' . rawurlencode($kitList) ?>">
+      <b>Kit Digital – lista de espera</b><span><?= $kitCount ?> <?= $kitCount === 1 ? 'persona espera' : 'personas esperan' ?> el aviso de la nueva convocatoria</span><i><?= $svc === $kitList ? 'Ver todos los contactos ←' : 'Ver lista →' ?></i>
+    </a>
+    <?php endif; ?>
     <div class="filters">
-      <a href="/admin/?p=leads" class="<?= $status === '' ? 'on' : '' ?>">Todos <small><?= array_sum($counts) - ($counts['spam'] ?? 0) ?></small></a>
+      <a href="/admin/?p=leads<?= $svc ? '&svc=' . rawurlencode($svc) : '' ?>" class="<?= $status === '' ? 'on' : '' ?>">Todos <small><?= array_sum($counts) - ($counts['spam'] ?? 0) ?></small></a>
       <?php foreach (LEAD_STATUSES as $k => $l): ?><a href="/admin/?p=leads&status=<?= $k ?>" class="<?= $status === $k ? 'on' : '' ?>"><?= $l ?> <small><?= $counts[$k] ?? 0 ?></small></a><?php endforeach; ?>
-      <form><input type="hidden" name="p" value="leads"><input name="q" placeholder="Buscar…" value="<?= e($q) ?>"></form>
+      <form><input type="hidden" name="p" value="leads"><?php if ($svc): ?><input type="hidden" name="svc" value="<?= e($svc) ?>"><?php endif; ?><input name="q" placeholder="Buscar…" value="<?= e($q) ?>"></form>
     </div>
     <div class="card"><?php if (!$rows): ?><p class="muted">No hay contactos.</p><?php else: ?>
       <table class="table"><thead><tr><th>Estado</th><th>Nombre</th><th>Teléfono</th><th>Servicio</th><th>Fecha</th></tr></thead><tbody>
