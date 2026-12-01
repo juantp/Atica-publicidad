@@ -2,7 +2,7 @@
 date_default_timezone_set('Europe/Madrid');
 // Configuración general del sitio
 const SITE_NAME   = 'Atica Publicidad';
-// Dominio oficial: todas las direcciones canónicas, el sitemap y Google apuntan aquí
+// Dominio oficial (producción): todas las direcciones canónicas, el sitemap y Google apuntan aquí
 const SITE_URL    = 'https://aticapublicidad.com';
 // Mientras la web esté en pruebas, no indexar (evita contenido duplicado con aticapublicidad.com)
 // Solo se indexa en el dominio oficial. En web.aticapublicidad.com (pruebas) o en local queda oculta a Google.

@@ -1,4 +1,4 @@
-# Atica Publicidad
+# Atica Publicidad — configuración de Apache (dominio: aticapublicidad.com)
 Options -Indexes
 DirectoryIndex index.php
 ErrorDocument 404 /404.php
