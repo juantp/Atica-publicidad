@@ -250,11 +250,25 @@ require __DIR__ . '/inc/header.php';
   </section>
   <?php endif; ?>
 
-  <!-- KIT DIGITAL (franja) -->
-  <section class="kit-strip bg-white">
-    <div class="wrap kit-strip-in" data-fade>
-      <a class="kit-strip-badge" href="/kit-digital/"><span aria-hidden="true">✓</span>Agente Digitalizador oficial del programa <b>Kit Digital</b> <i aria-hidden="true">→</i></a>
-      <img src="/assets/img/logo-digitalizadores-1536x178-1.png" alt="Financiado por la Unión Europea, NextGenerationEU, Gobierno de España, Plan de Recuperación y Kit Digital" loading="lazy" width="1536" height="178">
+  <!-- KIT DIGITAL -->
+  <section class="kit section bg-white">
+    <div class="wrap">
+      <div class="kit-card" data-fade>
+        <div class="kit-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="kitRing" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#kitRing" textLength="289" lengthAdjust="spacing">AGENTE DIGITALIZADOR • KIT DIGITAL • </textPath></text></svg>
+          <span>✓</span>
+        </div>
+        <div class="kit-body">
+          <p class="kicker">Ayudas para tu empresa</p>
+          <h2 class="h2">Somos <span class="accent">Agente Digitalizador</span> oficial</h2>
+          <p class="kit-text">Estamos adheridos al programa <strong>Kit Digital</strong>, financiado por los fondos Next Generation EU. Te informamos de las ayudas a las que puede acogerse tu empresa o tu negocio como autónomo y nos encargamos de toda la tramitación.</p>
+          <div class="kit-actions">
+            <a class="pill-btn" href="/kit-digital/" data-magnetic>¿Puedo pedir la ayuda? <span>→</span></a>
+            <a class="link-arrow" href="/contacto/">Pregúntanos sin compromiso</a>
+          </div>
+        </div>
+      </div>
+      <img class="kit-logos" src="/assets/img/logo-digitalizadores-1536x178-1.png" alt="Financiado por la Unión Europea, NextGenerationEU, Gobierno de España, Plan de Recuperación y Kit Digital" loading="lazy" width="1536" height="178">
     </div>
   </section>
 

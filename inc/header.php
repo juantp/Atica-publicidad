@@ -11,6 +11,7 @@
       <li><a href="/agencia/"<?= str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/agencia/') ? ' aria-current="page"' : '' ?>>Agencia</a></li>
       <li><a href="/servicios/"<?= str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/servicios/') ? ' aria-current="page"' : '' ?>>Servicios</a></li>
       <li><a href="/proyectos/"<?= str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/proyectos/') ? ' aria-current="page"' : '' ?>>Proyectos</a></li>
+      <li><a href="/kit-digital/"<?= str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/kit-digital/') ? ' aria-current="page"' : '' ?>>Kit Digital</a></li>
       <li><a href="/blog/"<?= str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/blog/') ? ' aria-current="page"' : '' ?>>Blog</a></li>
       <li><a href="/contacto/"<?= str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/contacto/') ? ' aria-current="page"' : '' ?>>Contacto</a></li>
     </ul>
