@@ -68,6 +68,18 @@ function db_migrate(PDO $pdo): void {
         $pdo->exec("INSERT INTO settings (k, v) VALUES ('blog_batch_2026_12', datetime('now'))");
         $pdo->commit();
     }
+    // Nueva versión del artículo de Navidad: solo si sigue con el texto original (no pisa ediciones del panel)
+    if (!$pdo->query("SELECT COUNT(*) FROM settings WHERE k = 'blog_navidad_v2'")->fetchColumn() && is_file(__DIR__ . '/blog-scheduled.php')) {
+        foreach (require __DIR__ . '/blog-scheduled.php' as $b) {
+            if ($b['slug'] !== 'ideas-marketing-navidad-pequenos-negocios') continue;
+            $cur = $pdo->prepare('SELECT body FROM posts WHERE slug = ?'); $cur->execute([$b['slug']]); $cur = $cur->fetchColumn();
+            if ($cur !== false && md5(str_replace("\r\n", "\n", $cur)) === '7a0ef4a589c03266655d509d6e8bc80d') {
+                $pdo->prepare('UPDATE posts SET title = ?, excerpt = ?, body = ?, meta_title = ?, meta_description = ? WHERE slug = ?')
+                    ->execute([$b['title'], $b['excerpt'], $b['body'], $b['meta_title'], $b['meta_description'], $b['slug']]);
+            }
+        }
+        $pdo->exec("INSERT INTO settings (k, v) VALUES ('blog_navidad_v2', datetime('now'))");
+    }
     if (!$pdo->query("SELECT COUNT(*) FROM settings WHERE k = 'hide_audiovisual_v1'")->fetchColumn()) {
         $pdo->exec("UPDATE services SET visible = 0 WHERE slug = 'audiovisual'");
         $pdo->exec("INSERT INTO settings (k, v) VALUES ('hide_audiovisual_v1', datetime('now'))");

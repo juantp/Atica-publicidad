@@ -11,42 +11,42 @@ return [
 'slug' => 'ideas-marketing-navidad-pequenos-negocios',
 'date' => '2026-12-03 09:00:00',
 'cover' => 'uploads/blog/marketing-navidad.webp',
-'title' => '7 ideas de marketing de Navidad para pequeños negocios',
-'meta_title' => '7 ideas de marketing de Navidad para pequeños negocios',
-'meta_description' => 'Ideas sencillas y con poco presupuesto para vender más en Navidad: redes sociales, Google, WhatsApp, packaging y tarjetas regalo para comercios y pymes.',
-'excerpt' => 'Ideas sencillas y con poco presupuesto para aprovechar las semanas que más se compra del año, tengas tienda física, online o ambas.',
+'title' => 'Navidad en tu negocio: siete ideas sencillas que sí funcionan',
+'meta_title' => 'Ideas de marketing de Navidad para pequeños negocios',
+'meta_description' => 'Siete ideas sencillas y baratas para vender más en Navidad: ficha de Google, tarjetas regalo, packs, envoltorio, redes, WhatsApp y clientes de siempre.',
+'excerpt' => 'No hace falta un gran presupuesto para notar la Navidad en la caja. Te contamos lo que vemos funcionar cada año en comercios y pequeñas empresas.',
 'body' => <<<'MD'
-La Navidad es el momento del año en el que más se compra, y no hace falta un gran presupuesto para aprovecharla. Estas son siete ideas que funcionan muy bien en comercios, restaurantes y pequeñas empresas.
+Llevamos muchos diciembres trabajando con comercios y pequeñas empresas de la zona, y si algo hemos aprendido es que la Navidad no se gana con la campaña más cara, sino con la que se prepara a tiempo. Hemos hecho carteles para la Feria del Comercio, campañas como «Yo compro, yo decido» para el comercio de Torre Pacheco y muchas tarjetas, bolsas y escaparates. Estas son las ideas que más vemos funcionar.
 
-## 1. Actualiza tu ficha de Google
+## Revisa tu ficha de Google antes que nada
 
-Muchos clientes buscan «abierto hoy» o «cerca de mí». Revisa en tu ficha de Google Business los **horarios especiales de festivos**, sube fotos de tu decoración o tus productos navideños y publica una novedad con tus ofertas.
+En estas semanas mucha gente busca desde el móvil «abierto hoy» o «tienda de regalos cerca». Si tu ficha de Google tiene el horario de siempre y los festivos cierras, ese cliente se lo encuentra cerrado y no vuelve. Pon los horarios especiales del 24, el 25, el 31 y el 1, sube un par de fotos recientes y publica una novedad contando qué tienes preparado. Son diez minutos.
 
-## 2. Tarjetas regalo
+## Ofrece tarjetas regalo
 
-Son el regalo perfecto para quien no sabe qué regalar. Diseña una tarjeta regalo con tu imagen y ofrécela en tienda, en tu web y por WhatsApp. Cobras ahora y el cliente vuelve en enero.
+Siempre hay alguien que no sabe qué regalar. Una tarjeta regalo con tu logo, aunque sea sencilla, le resuelve el problema. Tú cobras ahora y esa persona vuelve en enero, que es cuando más falta hacen las visitas.
 
-## 3. Un pack o menú especial
+## Junta productos en un pack con nombre
 
-Agrupa productos o servicios en un pack navideño con nombre propio. Es más fácil de comunicar que diez ofertas sueltas y aumenta el ticket medio.
+Es más fácil vender «el pack de Navidad» que diez ofertas sueltas. Agrupa dos o tres cosas que vayan bien juntas, ponle un nombre que se recuerde y un precio redondo. Funciona en tiendas, en peluquerías, en restaurantes con un menú especial y en casi cualquier negocio.
 
-## 4. Packaging y bolsas con tu marca
+## Cuida el envoltorio
 
-Un buen envoltorio convierte una compra en un regalo. Bolsas, pegatinas o cintas con tu logotipo hacen que tu marca llegue a casa de otras personas.
+Una bolsa o una pegatina con tu marca hace que lo que vendes llegue a otra casa como regalo, con tu nombre puesto. No hace falta gastar mucho, basta con que se vea cuidado.
 
-## 5. Publica a diario en redes sociales durante dos semanas
+## Publica poco, pero todos los días
 
-Cuenta los días hasta Navidad con una publicación diaria: novedades, ideas de regalo, trastienda del negocio. La constancia gana a la perfección.
+Mejor una publicación diaria durante las dos semanas antes de Navidad que cinco el mismo día y luego nada. Enseña lo que tienes, cómo lo preparas, a tu equipo, el escaparate. A la gente le gusta ver lo que hay detrás del mostrador.
 
-## 6. Atiende por WhatsApp
+## Contesta rápido por WhatsApp
 
-En estas fechas la gente pregunta mucho: horarios, disponibilidad, encargos. Responder rápido por WhatsApp cierra ventas. Si no llegas, un [chatbot con IA](/servicios/chatbot-ia/) puede atender por ti fuera de horario.
+En diciembre se pregunta mucho: si te queda tal talla, a qué hora cierras, si se puede encargar algo. Quien contesta antes, vende. Si no llegas, puedes dejar respuestas rápidas guardadas o, si recibes muchos mensajes, plantearte un [chatbot que atienda fuera de horario](/servicios/chatbot-ia/).
 
-## 7. Recuerda a tus clientes que existes
+## Escribe a tus clientes de siempre
 
-Un email o un mensaje a tus clientes de siempre con tu horario y tus propuestas de Navidad suele ser lo que mejor funciona, y no cuesta nada.
+Es lo más barato y lo que mejor funciona: un mensaje o un correo a quienes ya te conocen, con tu horario de fiestas y lo que tienes preparado. No hace falta que sea perfecto, basta con que sea tuyo.
 
-¿Quieres que te ayudemos a preparar tu campaña de Navidad, el diseño de tus tarjetas regalo o tus publicaciones? [Cuéntanos qué necesitas](/contacto/).
+Si quieres una mano con las tarjetas regalo, la cartelería, las bolsas o las publicaciones de estas semanas, [escríbenos](/contacto/) o pásate por el estudio en Torre Pacheco. Todavía estamos a tiempo.
 MD,
 ],
 
