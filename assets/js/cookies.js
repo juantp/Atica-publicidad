@@ -41,13 +41,21 @@
       analytics_storage: c.analytics ? 'granted' : 'denied',
       ad_storage: c.marketing ? 'granted' : 'denied', ad_user_data: c.marketing ? 'granted' : 'denied', ad_personalization: c.marketing ? 'granted' : 'denied'
     });
-    // Google Analytics 4
-    if (c.analytics && CFG.ga && !loaded.ga) {
+    // Google Tag Manager: solo si acepta análisis o publicidad (GA4 se configura dentro de GTM)
+    if ((c.analytics || c.marketing) && CFG.gtm && !loaded.gtm) {
+      loaded.gtm = true;
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(CFG.gtm);
+      document.head.appendChild(g);
+    }
+    // Google Analytics 4 directo (solo si no se usa Tag Manager)
+    if (c.analytics && CFG.ga && !CFG.gtm && !loaded.ga) {
       loaded.ga = true;
       var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga);
       document.head.appendChild(s); gtag('js', new Date()); gtag('config', CFG.ga, { anonymize_ip: true });
     }
     if (!c.analytics) removeCookies(['_ga', '_gid', '_gat']);
+    window.dataLayer.push({ event: 'cookie_consent_update', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });
     // Píxel de Meta
     if (c.marketing && CFG.meta && !loaded.meta) {
       loaded.meta = true;

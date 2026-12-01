@@ -9,7 +9,8 @@ const SITE_URL    = 'https://aticapublicidad.com';
 define('SITE_NOINDEX', !in_array(strtolower($_SERVER['HTTP_HOST'] ?? ''), ['aticapublicidad.com', 'www.aticapublicidad.com'], true));
 
 // Analítica y publicidad. Déjalos vacíos si no los usas: solo se cargan si el visitante los acepta.
-const GA4_ID        = '';   // Google Analytics 4, ej. 'G-XXXXXXXXXX'
+const GTM_ID        = 'GTM-5WPFW47K'; // Google Tag Manager (Google Analytics 4 se configura dentro de GTM)
+const GA4_ID        = '';   // Solo si se usa Analytics SIN Tag Manager, ej. 'G-XXXXXXXXXX'
 const META_PIXEL_ID = '';   // Píxel de Meta (Facebook/Instagram), ej. '1234567890'
 const COOKIE_CONSENT_VERSION = 1;
 // Kit Digital: pon true cuando Red.es abra una nueva convocatoria (cambia los textos de la web)

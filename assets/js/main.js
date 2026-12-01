@@ -36,7 +36,12 @@
         const data = await res.json();
         msg.textContent = data.message;
         msg.classList.add(data.ok ? 'ok' : 'err');
-        if (data.ok) form.reset();
+        if (data.ok) {
+          // Conversión: formulario enviado (en Tag Manager, activador de evento personalizado "generate_lead")
+          const fd = new FormData(form);
+          (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form_name: form.classList.contains('kit-form') ? 'kit_digital_lista_espera' : 'contacto', servicio: fd.get('servicio') || '' });
+          form.reset();
+        }
       } catch (err) {
         msg.textContent = 'No se ha podido enviar. Llámanos o escríbenos por WhatsApp.';
         msg.classList.add('err');
@@ -44,6 +49,14 @@
       btn.disabled = false;
     });
   }
+
+  /* ---------- Medición de clics de contacto (WhatsApp, teléfono, email) ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href');
+    const ev = h.includes('wa.me/') ? 'whatsapp_click' : h.startsWith('tel:') ? 'phone_click' : h.startsWith('mailto:') ? 'email_click' : '';
+    if (ev) (window.dataLayer = window.dataLayer || []).push({ event: ev, link_url: h, page_path: location.pathname });
+  });
 
   /* ---------- Mapa: se carga solo al pulsar (evita cookies de Google) ---------- */
   const mapBox = document.querySelector('[data-map]');

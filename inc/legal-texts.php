@@ -75,7 +75,7 @@ Al entrar por primera vez te mostramos un aviso para **aceptar**, **rechazar** o
 - **atica_admin** (propia, sesión): solo para el personal autorizado que accede al panel de gestión.
 
 ### Análisis (solo si las aceptas)
-- **_ga y _ga_XXXX** (Google Analytics, 2 años): estadísticas de uso de la web de forma agregada.
+- **_ga y _ga_XXXX** (Google Analytics, 2 años): estadísticas de uso de la web de forma agregada. Se cargan a través de **Google Tag Manager**, que solo se activa si aceptas las cookies de análisis o de publicidad.
 
 ### Publicidad (solo si las aceptas)
 - **_fbp** (Meta, 3 meses) y **_gcl_au** (Google Ads, 3 meses): medición de campañas y publicidad personalizada.
@@ -83,7 +83,7 @@ Al entrar por primera vez te mostramos un aviso para **aceptar**, **rechazar** o
 ### Contenido de terceros (solo si lo aceptas)
 - **Google Maps**: el mapa de la página de contacto. Google puede instalar sus propias cookies conforme a su [política de privacidad](https://policies.google.com/privacy).
 
-Las cookies de análisis y publicidad solo se activan si en algún momento usamos esas herramientas; mientras tanto no se instalan aunque las aceptes.
+Las cookies de publicidad solo se activan si en algún momento usamos esas herramientas; mientras tanto no se instalan aunque las aceptes.
 
 ## Transferencias internacionales
 Algunos proveedores (Google y Meta) pueden tratar datos fuera del Espacio Económico Europeo. Lo hacen al amparo del Marco de Privacidad de Datos UE-EE. UU. y de las cláusulas contractuales tipo de la Comisión Europea.
