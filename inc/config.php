@@ -53,7 +53,6 @@ $SERVICES_DEFAULT = [
     ['slug' => 'marketing-digital',   'name' => 'Marketing digital y SEO','short' => 'Posicionamiento en Google, redes sociales y campañas para conseguir clientes.', 'img' => 'assets/img/topproject.webp'],
     ['slug' => 'diseno-grafico',      'name' => 'Diseño gráfico y branding','short' => 'Logotipos, identidad corporativa y diseño editorial que hacen única tu marca.', 'img' => 'assets/img/atica_disenio.webp'],
     ['slug' => 'imprenta-rotulacion', 'name' => 'Imprenta y rotulación', 'short' => 'Catálogos, flyers, tarjetas, rótulos, señalización y stands para ferias.', 'img' => 'assets/img/disenio_editorial_atica.webp'],
-    ['slug' => 'audiovisual',         'name' => 'Vídeo y fotografía',    'short' => 'Vídeo corporativo, spots para campañas y fotografía profesional de producto.', 'img' => 'assets/img/hero-poster.webp'],
     ['slug' => 'hosting-dominios',    'name' => 'Hosting y dominios',    'short' => 'Alojamiento rápido y seguro para tu web y tu correo. Nos encargamos de todo.', 'img' => 'assets/img/hosting_nube_atica.webp'],
 ];
 

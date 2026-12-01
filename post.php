@@ -7,7 +7,7 @@ $url = SITE_URL . '/blog/' . $b['slug'] . '/';
 
 // Servicios relacionados: los que se mencionan en el artículo (o los principales)
 $hay = mb_strtolower($b['title'] . ' ' . strip_tags(render_body($b['body'])));
-$keys = ['diseno-web' => ['web', 'tienda online'], 'software-a-medida' => ['software', 'aplicaci', 'gestión'], 'chatbot-ia' => ['chatbot', 'asistente'], 'automatizacion-ia' => ['automatiz'], 'apps-moviles' => ['app'], 'marketing-digital' => ['marketing', 'seo', 'google', 'redes sociales'], 'diseno-grafico' => ['logo', 'marca', 'branding', 'diseño gráfico'], 'imprenta-rotulacion' => ['imprenta', 'rótulo', 'impres'], 'audiovisual' => ['vídeo', 'fotograf'], 'hosting-dominios' => ['hosting', 'dominio']];
+$keys = ['diseno-web' => ['web', 'tienda online'], 'software-a-medida' => ['software', 'aplicaci', 'gestión'], 'chatbot-ia' => ['chatbot', 'asistente'], 'automatizacion-ia' => ['automatiz'], 'apps-moviles' => ['app'], 'marketing-digital' => ['marketing', 'seo', 'google', 'redes sociales'], 'diseno-grafico' => ['logo', 'marca', 'branding', 'diseño gráfico'], 'imprenta-rotulacion' => ['imprenta', 'rótulo', 'impres'], 'hosting-dominios' => ['hosting', 'dominio']];
 $rel = [];
 foreach ($SERVICES as $s) foreach ($keys[$s['slug']] ?? [] as $k) if (str_contains($hay, $k)) { $rel[] = $s; break; }
 if (count($rel) < 3) $rel = array_slice($SERVICES, 0, 4);

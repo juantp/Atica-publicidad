@@ -183,28 +183,6 @@ return [
   'cat' => 'diseno-grafico',
 ],
 
-'audiovisual' => [
-  'seo_title' => 'Vídeo Corporativo y Fotografía Profesional | Atica',
-  'seo_desc'  => 'Vídeo corporativo, spots publicitarios, vídeo para redes sociales y fotografía profesional de producto y empresa. Contenido audiovisual que cuenta tu historia.',
-  'h1'        => 'Vídeo y fotografía que cuentan tu historia',
-  'lead'      => 'Vídeo corporativo, spots, contenido para redes y fotografía profesional de producto, instalaciones y equipo.',
-  'intro'     => "Las imágenes son lo primero que ve tu cliente. Un buen vídeo o una buena sesión de fotos transmiten profesionalidad y confianza en segundos, en tu web, en tus redes y en tus campañas.\n\nNos encargamos de todo el proceso: idea, guion, grabación, fotografía, edición y adaptación a cada formato y red social.",
-  'includes'  => [
-    ['Vídeo corporativo', 'Presenta tu empresa, tus instalaciones y tu equipo.'],
-    ['Spots publicitarios', 'Piezas para campañas en televisión, web y redes.'],
-    ['Vídeo para redes', 'Reels y vídeos cortos adaptados a cada plataforma.'],
-    ['Fotografía de producto', 'Imágenes para tu tienda online y catálogos.'],
-    ['Fotografía corporativa', 'Equipo, instalaciones y eventos.'],
-    ['Edición y animación', 'Montaje, rotulación, música y animación gráfica.'],
-  ],
-  'faqs' => [
-    ['¿Cuánto cuesta un vídeo corporativo?', 'Depende de la duración, los días de grabación y la edición. Te proponemos opciones según tu objetivo y presupuesto.'],
-    ['¿Grabáis en nuestras instalaciones?', 'Sí, nos desplazamos a tu empresa o al lugar de la grabación con todo el equipo necesario.'],
-    ['¿Adaptáis los vídeos a las redes sociales?', 'Sí. Entregamos versiones en formato horizontal, vertical y cuadrado para cada plataforma.'],
-  ],
-  'cat' => 'diseno-grafico',
-],
-
 'hosting-dominios' => [
   'seo_title' => 'Hosting, Dominios y Correo Profesional para Empresas | Atica',
   'seo_desc'  => 'Alojamiento web rápido y seguro, registro de dominios y correo profesional para empresas. Copias de seguridad, certificados SSL y soporte cercano.',

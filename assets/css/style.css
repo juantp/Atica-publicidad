@@ -1043,3 +1043,7 @@ body.ck-open .wa-float { opacity: 0; pointer-events: none; }
 .kit-strip-badge:hover i { transform: translateX(5px); }
 .kit-strip img { width: min(100%, 620px); height: auto; }
 @media (max-width: 900px) { .kit-wait-grid { grid-template-columns: 1fr; } }
+
+/* Círculo de la portada: blanco translúcido, más discreto sobre el vídeo */
+.ring-outer text { stroke: rgba(255,255,255,.42); stroke-width: .6; fill: none; }
+.ring-inner text { fill: rgba(255,255,255,.2); }

@@ -57,6 +57,10 @@ function db_migrate(PDO $pdo): void {
         $pdo->exec("INSERT INTO settings (k, v) VALUES ('seo_meta_v1', datetime('now'))");
         $pdo->commit();
     }
+    if (!$pdo->query("SELECT COUNT(*) FROM settings WHERE k = 'hide_audiovisual_v1'")->fetchColumn()) {
+        $pdo->exec("UPDATE services SET visible = 0 WHERE slug = 'audiovisual'");
+        $pdo->exec("INSERT INTO settings (k, v) VALUES ('hide_audiovisual_v1', datetime('now'))");
+    }
     $pdo->exec("CREATE TABLE IF NOT EXISTS cookie_consents (id INTEGER PRIMARY KEY, created_at TEXT, consent_id TEXT, version INTEGER, analytics INTEGER, marketing INTEGER, external INTEGER, ip TEXT, user_agent TEXT)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS seo_pages (path TEXT PRIMARY KEY, title TEXT DEFAULT '', description TEXT DEFAULT '', updated_at TEXT DEFAULT CURRENT_TIMESTAMP)");
     if (!(int)$pdo->query('SELECT COUNT(*) FROM services')->fetchColumn()) {
