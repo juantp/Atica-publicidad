@@ -2,6 +2,7 @@
 // Canal RSS del blog (lo usan herramientas como Make, Zapier, Buffer o IFTTT para publicar en redes)
 require __DIR__ . '/inc/config.php';
 header('Content-Type: application/rss+xml; charset=utf-8');
+header('X-Robots-Tag: noindex, follow');
 $posts = get_posts(20);
 $x = fn($s) => htmlspecialchars((string)$s, ENT_XML1 | ENT_QUOTES, 'UTF-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
