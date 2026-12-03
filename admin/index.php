@@ -177,7 +177,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'project_save':
                 $id = (int)post('id'); $title = post('title');
                 if ($title === '') throw new RuntimeException('Escribe el título del trabajo.');
-                $slug = unique_slug('projects', slugify(post('slug') ?: $title), $id);
+                $rawSlug = post('slug');
+                if (preg_match('~^(https?:|www\.)|\.(com|es|net|org)(/|$)~i', $rawSlug)) $rawSlug = ''; // pegaron una web: usar el título
+                $slug = unique_slug('projects', slugify($rawSlug ?: $title), $id);
                 $body = post('body'); if ($body !== '' && $body[0] === '<') $body = sanitize_html($body);
                 $summary = post('summary'); if ($summary !== '' && $summary[0] === '<') $summary = sanitize_html($summary);
                 $url = normalize_url(post('url'));

@@ -56,10 +56,12 @@ $org = [
   'telephone' => PHONE_MOBILE_T,
   'email' => EMAIL,
   'priceRange' => '€€',
-  'foundingDate' => '2000',
+  'foundingDate' => '2002',
+  ...(GEO_LAT !== '' ? ['geo' => ['@type' => 'GeoCoordinates', 'latitude' => GEO_LAT, 'longitude' => GEO_LNG]] : []),
+  ...(OPENING_HOURS ? ['openingHoursSpecification' => array_map(fn($h) => ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => $h[0], 'opens' => $h[1], 'closes' => $h[2]], OPENING_HOURS)] : []),
   'hasMap' => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode(ADDRESS_STREET . ', ' . ADDRESS_ZIP . ' ' . ADDRESS_CITY),
   'contactPoint' => [['@type' => 'ContactPoint', 'telephone' => PHONE_MOBILE_T, 'email' => EMAIL, 'contactType' => 'customer service', 'availableLanguage' => ['es'], 'areaServed' => 'ES']],
-  'sameAs' => SOCIAL_PROFILES,
+  'sameAs' => array_values(array_filter(array_merge(SOCIAL_PROFILES, [GBP_URL]))),
   'founder' => ['@type' => 'Person', 'name' => FOUNDER_NAME, 'sameAs' => [FOUNDER_LINKEDIN]],
   'taxID' => 'B73177990',
   'address' => [
@@ -71,6 +73,7 @@ $org = [
     'addressCountry' => 'ES',
   ],
   'areaServed' => array_merge(
+    array_map(fn($n) => ['@type' => 'City', 'name' => $n], ['Torre Pacheco', 'Murcia', 'Cartagena', 'Alicante', 'Elche', 'Torrevieja', 'Orihuela', 'San Javier', 'Los Alcázares']),
     [['@type' => 'AdministrativeArea', 'name' => 'Región de Murcia'], ['@type' => 'AdministrativeArea', 'name' => 'Provincia de Alicante'], ['@type' => 'Country', 'name' => 'España']]
   ),
   'knowsAbout' => array_map(fn($s) => $s['name'], $GLOBALS['SERVICES']),

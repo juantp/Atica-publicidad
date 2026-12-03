@@ -128,6 +128,7 @@ $num = str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT);
   <section class="section bg-white others">
     <div class="wrap">
       <p class="kicker">Otros servicios</p>
+      <p class="zone-line"><?= e($svc['name']) ?> en <?php $zl = []; foreach (zones() as $zs => $zz) $zl[] = '<a href="/' . $zs . '/">' . e($zz['name']) . '</a>'; echo implode(' · ', $zl); ?></p>
       <ul class="others-list">
         <?php foreach ($others as $o): ?><li><a href="/servicios/<?= e($o['slug']) ?>/"><span class="roll" data-text="<?= e($o['name']) ?>"><span><?= e($o['name']) ?></span></span><i aria-hidden="true">↗</i></a></li><?php endforeach; ?>
       </ul>

@@ -7,8 +7,8 @@ function seo_defaults(): array {
     static $list = null;
     if ($list) return $list;
     $list = [
-        '/' => ['Inicio', 'Agencia de Publicidad, Diseño Web e IA | Atica Publicidad', 'Agencia de publicidad y diseño: webs, tiendas online, software a medida, chatbots con IA, marketing y SEO. Más de 20 años ayudando a empresas de toda España.'],
-        '/agencia/' => ['Agencia', 'Agencia de Publicidad y Diseño en Murcia desde 2000 | Atica', 'Agencia de publicidad, diseño y tecnología en Torre Pacheco (Murcia) desde 2000. Creamos marcas, webs y software para empresas de toda España.'],
+        '/' => ['Inicio', 'Agencia de Publicidad y Diseño Web en Murcia y Alicante', 'Agencia de publicidad en Torre Pacheco: diseño web, software a medida, IA, marketing e imprenta para empresas de Murcia, Alicante y toda España.'],
+        '/agencia/' => ['Agencia', 'Agencia de Publicidad en Torre Pacheco desde 2002 · Atica', 'Agencia de publicidad, diseño y tecnología en Torre Pacheco (Murcia) desde 2002. Creamos marcas, webs y software para empresas de toda España.'],
         '/servicios/' => ['Servicios', 'Servicios de Diseño Web, Software, IA y Marketing | Atica', 'Diseño web, software a medida, IA, apps, marketing, diseño gráfico, imprenta, vídeo y hosting. Todo lo que tu empresa necesita en una sola agencia.'],
         '/proyectos/' => ['Proyectos', 'Proyectos de Diseño Web, Branding y Software | Atica', 'Webs, tiendas online, aplicaciones a medida, identidad corporativa y campañas que hemos realizado para empresas y ayuntamientos. Descubre nuestros trabajos.'],
         '/blog/' => ['Blog', 'Blog de Marketing, Diseño Web e IA | Atica Publicidad', 'Consejos prácticos sobre diseño web, marketing digital, SEO, software a medida e inteligencia artificial para pymes y autónomos.'],
@@ -18,6 +18,7 @@ function seo_defaults(): array {
         '/politica-de-privacidad/' => ['Privacidad', 'Política de Privacidad | Atica Publicidad', 'Cómo tratamos tus datos personales en Atica Publicidad y Diseño y cómo ejercer tus derechos.'],
         '/politica-de-cookies/' => ['Cookies', 'Política de Cookies | Atica Publicidad', 'Información sobre las cookies que utiliza el sitio web de Atica Publicidad y Diseño.'],
     ];
+    foreach (zones() as $slug => $z) $list['/' . $slug . '/'] = ['Zona: ' . $z['name'], $z['seo_title'], $z['seo_desc']];
     foreach (require __DIR__ . '/services-content.php' as $slug => $c) {
         $name = '';
         foreach ($GLOBALS['SERVICES_DEFAULT'] as $s) if ($s['slug'] === $slug) $name = $s['name'];
@@ -48,4 +49,10 @@ function breadcrumb_schema(array $items): array {
         $list[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $name, 'item' => SITE_URL . $url];
     }
     return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $list];
+}
+
+/** Páginas de zona (SEO local) */
+function zones(): array {
+    static $z = null;
+    return $z ??= require __DIR__ . '/zones-content.php';
 }

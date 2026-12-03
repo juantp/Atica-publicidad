@@ -8,8 +8,8 @@
 return [
 
 'diseno-web' => [
-  'seo_title' => 'Diseño de Páginas Web Profesionales y Tiendas Online | Atica',
-  'seo_desc'  => 'Diseño web a medida: webs corporativas y tiendas online rápidas, adaptadas al móvil y preparadas para posicionar en Google. Presupuesto sin compromiso.',
+  'seo_title' => 'Diseño de Páginas Web en Murcia y Alicante · Atica',
+  'seo_desc'  => 'Webs y tiendas online a medida, rápidas y preparadas para Google. Para empresas de Murcia, Cartagena, Alicante y Torrevieja. Presupuesto en 24-48 h.',
   'h1'        => 'Diseño web que trabaja para tu negocio',
   'lead'      => 'Webs corporativas y tiendas online a medida, rápidas, fáciles de gestionar y pensadas para que te encuentren en Google y te contacten.',
   'intro'     => "Tu web es el primer sitio donde un cliente decide si confía en ti. Por eso no hacemos webs \"bonitas\" sin más: diseñamos cada página pensando en qué tiene que hacer quien la visita, ya sea llamarte, pedir presupuesto, reservar o comprar.\n\nTrabajamos el diseño, los textos, la velocidad y el posicionamiento desde el primer día, y te entregamos una web que puedes actualizar tú mismo, sin depender de nadie.",
@@ -118,8 +118,8 @@ return [
 ],
 
 'marketing-digital' => [
-  'seo_title' => 'Agencia de Marketing Digital, SEO y Redes Sociales | Atica',
-  'seo_desc'  => 'Marketing digital para empresas: SEO, Google Ads, redes sociales y campañas para conseguir clientes. Estrategia, ejecución y resultados medibles.',
+  'seo_title' => 'Marketing Digital y SEO en Murcia y Alicante · Atica',
+  'seo_desc'  => 'SEO local, Google Ads y redes sociales para conseguir clientes en Murcia, Cartagena y Alicante. Estrategia, ejecución e informes claros.',
   'h1'        => 'Marketing digital y SEO para conseguir clientes',
   'lead'      => 'Posicionamiento en Google, publicidad online y redes sociales con un objetivo claro: que te conozcan, te elijan y te contacten.',
   'intro'     => "Tener una web no es suficiente si nadie la encuentra. Diseñamos una estrategia de marketing digital adaptada a tu negocio y a tu presupuesto, y la ejecutamos: SEO para aparecer en Google, campañas de publicidad para resultados inmediatos y redes sociales para estar presente y generar confianza.\n\nMedimos todo y te lo explicamos en un lenguaje claro, para que sepas qué funciona y dónde invertir.",
@@ -162,8 +162,8 @@ return [
 ],
 
 'imprenta-rotulacion' => [
-  'seo_title' => 'Imprenta, Rotulación y Señalética para Empresas | Atica',
-  'seo_desc'  => 'Impresión de catálogos, flyers y tarjetas, rótulos, rotulación de vehículos, señalética y stands para ferias. Diseño y producción en un solo proveedor.',
+  'seo_title' => 'Imprenta y Rotulación en Torre Pacheco y Cartagena · Atica',
+  'seo_desc'  => 'Impresión, rótulos, rotulación de vehículos, señalética y stands para ferias en Torre Pacheco, Cartagena, Murcia y Alicante. Diseño e instalación.',
   'h1'        => 'Imprenta, rotulación y señalética para empresas',
   'lead'      => 'Catálogos, flyers, tarjetas, rótulos, vinilos, rotulación de vehículos y stands para ferias: lo diseñamos y lo producimos.',
   'intro'     => "Hacemos realidad tus proyectos impresos con la misma calidad que los digitales. Nos encargamos del diseño, la preparación de archivos, la impresión y la instalación, para que tengas un solo interlocutor y un resultado cuidado.\n\nTrabajamos desde pequeñas tiradas de tarjetas hasta grandes formatos, rótulos de fachada o el stand completo de tu empresa para una feria.",

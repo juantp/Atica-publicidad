@@ -20,7 +20,7 @@ $titleHtml = '<span class="accent">' . e(implode(' ', array_slice($words, 0, $cu
 
 $page = [
   'title' => $b['meta_title'] ?: $b['title'] . ' | Atica Publicidad',
-  'description' => $b['meta_description'] ?: $b['excerpt'],
+  'description' => meta_cut($b['meta_description'] ?: $b['excerpt']),
   'path' => '/blog/' . $b['slug'] . '/',
   'og_type' => 'article',
   'body_class' => 'page-post',

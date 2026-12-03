@@ -80,6 +80,21 @@ function db_migrate(PDO $pdo): void {
         }
         $pdo->exec("INSERT INTO settings (k, v) VALUES ('blog_navidad_v2', datetime('now'))");
     }
+    // Auditoría SEO dic. 2026: títulos cortos para trabajos añadidos en el panel (solo si no tienen título SEO)
+    // y dirección limpia para Aquario (la antigua redirige en proyecto.php)
+    if (!$pdo->query("SELECT COUNT(*) FROM settings WHERE k = 'seo_audit_2026_12'")->fetchColumn()) {
+        $titles = [
+            'software-de-gestion-de-alquileres-para-una-inmobiliaria' => 'Software de gestión de alquileres para inmobiliaria · Atica',
+            'aplicacion-de-gestion-para-hosteleria-albaranes-recetas-y-pedidos-con-ia' => 'App de gestión para hostelería con IA · Atica',
+            'aplicacion-de-gestion-y-reservas-online-para-un-centro-hipico' => 'App de reservas para centro hípico · Atica',
+            'mar-menor-mobility' => 'Mar Menor Mobility: web y gestión de alquileres · Atica',
+        ];
+        foreach ($titles as $sl => $t) $pdo->prepare("UPDATE projects SET meta_title = ? WHERE slug = ? AND TRIM(COALESCE(meta_title, '')) = ''")->execute([$t, $sl]);
+        if (!$pdo->query("SELECT COUNT(*) FROM projects WHERE slug = 'aquario-celebraciones'")->fetchColumn()) {
+            $pdo->exec("UPDATE projects SET slug = 'aquario-celebraciones' WHERE slug = 'https-aquariocelebraciones-com'");
+        }
+        $pdo->exec("INSERT INTO settings (k, v) VALUES ('seo_audit_2026_12', datetime('now'))");
+    }
     if (!$pdo->query("SELECT COUNT(*) FROM settings WHERE k = 'hide_audiovisual_v1'")->fetchColumn()) {
         $pdo->exec("UPDATE services SET visible = 0 WHERE slug = 'audiovisual'");
         $pdo->exec("INSERT INTO settings (k, v) VALUES ('hide_audiovisual_v1', datetime('now'))");
@@ -317,4 +332,13 @@ function inline_html(string $s): string {
 /** Resumen como texto plano (para Google y datos estructurados) */
 function plain_text(string $s): string {
     return trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('</p>', ' </p>', $s)), ENT_QUOTES, 'UTF-8')));
+}
+
+/** Recorta un texto para Google sin cortar palabras (por defecto 155 caracteres) */
+function meta_cut(string $s, int $max = 155): string {
+    $s = trim(preg_replace('/\s+/u', ' ', $s));
+    if (mb_strlen($s) <= $max) return $s;
+    $cut = mb_substr($s, 0, $max - 1);
+    $cut = preg_replace('/\s+\S*$/u', '', $cut);
+    return rtrim($cut, ' ,.;:-') . '…';
 }

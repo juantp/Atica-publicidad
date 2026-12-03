@@ -2,7 +2,7 @@
 require __DIR__ . '/inc/config.php';
 $slug = (string)($_GET['slug'] ?? '');
 // Direcciones antiguas de la web en WordPress
-$alias = ['plataforma-contigo-siempre' => 'contigo-siempre', 'rutero' => 'ruta-de-la-tapa', 'gastrobar' => 'gastrobar-6-sentidos'];
+$alias = ['https-aquariocelebraciones-com' => 'aquario-celebraciones', 'plataforma-contigo-siempre' => 'contigo-siempre', 'rutero' => 'ruta-de-la-tapa', 'gastrobar' => 'gastrobar-6-sentidos'];
 if (isset($alias[$slug])) { header('Location: /proyectos/' . $alias[$slug] . '/', true, 301); exit; }
 $p = get_project($slug);
 if (!$p) { http_response_code(404); require __DIR__ . '/404.php'; exit; }
@@ -15,8 +15,8 @@ $next = $all[$idx + 1] ?? $all[0];
 $catNames = implode(', ', array_column($p['categories'], 'name'));
 
 $page = [
-  'title' => $p['meta_title'] ?: $p['title'] . ' · ' . ($catNames ?: 'Proyecto') . ' | Atica',
-  'description' => $p['meta_description'] ?: (plain_text($p['summary']) ?: 'Proyecto de ' . $catNames . ' realizado por Atica Publicidad.'),
+  'title' => $p['meta_title'] ?: (mb_strlen($p['title']) > 45 ? $p['title'] . ' · Atica' : $p['title'] . ' · ' . (explode(', ', $catNames)[0] ?: 'Proyecto') . ' | Atica'),
+  'description' => meta_cut($p['meta_description'] ?: (plain_text($p['summary']) ?: 'Proyecto de ' . $catNames . ' realizado por Atica Publicidad.')),
   'path' => '/proyectos/' . $p['slug'] . '/',
   'image' => $p['cover'] ? img_url($p['cover']) : null,
   'schema' => [

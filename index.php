@@ -42,7 +42,7 @@ require __DIR__ . '/inc/header.php';
 
     <div class="hero-content">
       <h1 class="hero-title">
-        <span class="eyebrow" data-fade>Agencia de publicidad y diseño</span>
+        <span class="eyebrow" data-fade>Agencia de publicidad y diseño en Murcia y Alicante</span>
         <span class="line"><span data-line>Publicidad,</span></span>
         <span class="line"><span data-line>diseño web</span></span>
         <span class="line"><span data-line>e <span class="accent">inteligencia artificial</span></span></span>
@@ -81,7 +81,7 @@ require __DIR__ . '/inc/header.php';
         <article>
           <span class="pillar-n">03</span>
           <h2 class="h4">Cerca, estés donde estés</h2>
-          <p>Reuniones en persona en Murcia y Alicante, y online con clientes de toda España. Siempre con la misma persona al otro lado.</p>
+          <p>Reuniones en persona en <a href="/agencia-publicidad-torre-pacheco/">Torre Pacheco</a>, <a href="/diseno-web-murcia/">Murcia</a>, <a href="/diseno-web-cartagena/">Cartagena</a>, <a href="/diseno-web-alicante/">Alicante</a> y <a href="/diseno-web-torrevieja/">Torrevieja</a>, y online con clientes de toda España.</p>
         </article>
       </div>
     </div>

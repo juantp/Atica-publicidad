@@ -21,6 +21,12 @@ const SOCIAL_PROFILES = [
     'https://www.instagram.com/aticapublicidad/',
     'https://x.com/aticapublicidad',
 ];
+// Ficha de Google Business (enlace "Compartir" de la ficha), coordenadas y horario. Vacíos = no se muestran.
+const GBP_URL = '';
+const GEO_LAT = '';   // ej. '37.74350'
+const GEO_LNG = '';   // ej. '-0.95390'
+// Horario: [días, abre, cierra]. Ej.: [['Monday','Tuesday','Wednesday','Thursday','Friday'], '09:00', '14:00'], [[...], '16:30', '19:30']
+const OPENING_HOURS = [];
 // Perfil personal del responsable (se indica a Google como fundador, no como cuenta de la empresa)
 const FOUNDER_NAME     = 'Juan Albaladejo';
 const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/juan-albaladejo-b7b4411b'; // súbelo si cambian las categorías: vuelve a pedir el consentimiento

@@ -44,6 +44,10 @@
       <p><a href="tel:<?= PHONE_MOBILE_T ?>"><?= PHONE_MOBILE ?></a><br><a href="tel:<?= PHONE_FIXED_T ?>"><?= PHONE_FIXED ?></a><br><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a></p>
     </div>
     <div>
+      <h3>Zonas</h3>
+      <p><?php foreach (zones() as $zs => $zz): ?><a href="/<?= $zs ?>/"><?= e($zz['name']) ?></a><br><?php endforeach; ?></p>
+    </div>
+    <div>
       <h3>Agencia</h3>
       <p><a href="/agencia/">Quiénes somos</a><br><a href="/proyectos/">Proyectos</a><br><a href="/blog/">Blog</a><br><a href="/kit-digital/">Kit Digital</a></p>
     </div>

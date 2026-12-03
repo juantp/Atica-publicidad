@@ -76,6 +76,7 @@ require __DIR__ . '/inc/header.php';
         <address><?= ADDRESS_STREET ?><br><?= ADDRESS_ZIP ?> <?= ADDRESS_CITY ?> (<?= ADDRESS_REGION ?>)</address>
         <p><a href="tel:<?= PHONE_MOBILE_T ?>"><?= PHONE_MOBILE ?></a><br><a href="tel:<?= PHONE_FIXED_T ?>"><?= PHONE_FIXED ?></a><br><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a></p>
         <a class="pill-btn" href="https://www.google.com/maps/dir/?api=1&destination=<?= $mapQ ?>" target="_blank" rel="noopener">Cómo llegar <span>→</span></a>
+        <p class="zone-line">Atendemos en <?php $zl = []; foreach (zones() as $zs => $zz) $zl[] = '<a href="/' . $zs . '/">' . e($zz['name']) . '</a>'; echo implode(', ', $zl); ?> y toda España.</p>
       </div>
       <div class="map-box" data-map="https://www.google.com/maps?q=<?= $mapQ ?>&output=embed">
         <div class="map-placeholder">

@@ -33,7 +33,7 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap about-intro">
       <div class="about-text" data-fade>
         <p class="big-p">Nos gusta escuchar, hacer preguntas y entender qué necesita realmente cada proyecto antes de empezar. Después unimos estrategia, creatividad y tecnología para convertirlo en algo concreto.</p>
-        <p>Somos una agencia de publicidad, diseño y tecnología con sede en Torre Pacheco (Murcia). Desde el año 2000 ayudamos a empresas, comercios, profesionales e instituciones a comunicar mejor, vender más y trabajar de forma más eficiente.</p>
+        <p>Somos una agencia de publicidad, diseño y tecnología con sede en Torre Pacheco (Murcia). Desde 2002 ayudamos a empresas, comercios, profesionales e instituciones a comunicar mejor, vender más y trabajar de forma más eficiente.</p>
         <p>Diseñamos marcas, webs y campañas, producimos todo tipo de material impreso y desarrollamos software a medida e inteligencia artificial. Todo con un mismo equipo y una única persona de contacto.</p>
       </div>
       <div class="collage" aria-hidden="true">
@@ -46,7 +46,7 @@ require __DIR__ . '/inc/header.php';
 
   <section class="section bg-dark since">
     <div class="wrap since-grid">
-      <div class="since-year" aria-hidden="true"><small>Desde</small><b data-year>2000</b></div>
+      <div class="since-year" aria-hidden="true"><small>Desde</small><b data-year>2002</b></div>
       <div>
         <p class="kicker">Nuestra historia</p>
         <h2 class="h2" data-reveal>Más de 20 años<br>creciendo con<br><span class="accent">nuestros clientes.</span></h2>

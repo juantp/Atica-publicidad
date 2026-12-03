@@ -225,8 +225,8 @@
   /* ---------- Manifiesto: palabras que se iluminan al hacer scroll ---------- */
   const manifest = document.querySelector('[data-split]');
   if (manifest && window.SplitText) {
-    const split = new window.SplitText(manifest, { type: 'words' });
-    gsap.fromTo(split.words, { opacity: 0.15 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: manifest, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+    const split = new window.SplitText(manifest, { type: 'words', aria: 'none' });
+    gsap.fromTo(split.words, { opacity: 0.3 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: manifest, start: 'top 80%', end: 'bottom 45%', scrub: true } });
   }
 
   /* ---------- Aparición de bloques ---------- */
@@ -372,11 +372,11 @@
     setInterval(() => { items.forEach(i => i.classList.remove('on')); items[k % items.length].classList.add('on'); k++; }, 1300);
   }
 
-  /* ---------- Año "Desde 2000" que cuenta ---------- */
+  /* ---------- Año "Desde 2002" que cuenta ---------- */
   const year = document.querySelector('[data-year]');
   if (year) {
-    const o = { y: 1980 };
-    gsap.to(o, { y: 2000, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: year, start: 'top 85%' }, onUpdate: () => { year.textContent = Math.round(o.y); } });
+    const o = { y: 1982 };
+    gsap.to(o, { y: 2002, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: year, start: 'top 85%' }, onUpdate: () => { year.textContent = Math.round(o.y); } });
   }
 
   /* ---------- Barra de lectura del artículo ---------- */
