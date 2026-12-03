@@ -1083,3 +1083,4 @@ body.ck-open .wa-float { opacity: 0; pointer-events: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { border: 1px solid var(--line); padding: 7px 14px; font-size: .9rem; }
 .chips li b { font-weight: 700; color: var(--accent); }
+.footer-main .hours { margin-top: 10px; color: var(--muted-d); font-size: .9rem; }

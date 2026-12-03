@@ -26,7 +26,10 @@ const GBP_URL = '';
 const GEO_LAT = '';   // ej. '37.74350'
 const GEO_LNG = '';   // ej. '-0.95390'
 // Horario: [días, abre, cierra]. Ej.: [['Monday','Tuesday','Wednesday','Thursday','Friday'], '09:00', '14:00'], [[...], '16:30', '19:30']
-const OPENING_HOURS = [];
+const OPENING_HOURS = [
+    [['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], '09:00', '14:00'],
+    [['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], '16:00', '20:30'],
+];
 // Perfil personal del responsable (se indica a Google como fundador, no como cuenta de la empresa)
 const FOUNDER_NAME     = 'Juan Albaladejo';
 const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/juan-albaladejo-b7b4411b'; // súbelo si cambian las categorías: vuelve a pedir el consentimiento
