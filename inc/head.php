@@ -2,6 +2,8 @@
 /** @var array $page title, description, path, schema (array opcional) */
 $canonical = SITE_URL . ($page['path'] ?? '/');
 $ogImage   = SITE_URL . ($page['image'] ?? '/assets/img/hero-poster.jpg');
+// Facebook, WhatsApp y LinkedIn no siempre muestran WebP: servir la versión JPG de las imágenes subidas
+if (preg_match('~^' . preg_quote(SITE_URL, '~') . '/(uploads/.+\.webp)$~', $ogImage, $m)) $ogImage = SITE_URL . '/img-jpg.php?f=' . rawurlencode($m[1]);
 ?><!doctype html>
 <html lang="es">
 <head>
