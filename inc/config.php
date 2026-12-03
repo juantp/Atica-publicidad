@@ -28,7 +28,7 @@ const GEO_LNG = '';   // ej. '-0.95390'
 // Horario: [días, abre, cierra]. Ej.: [['Monday','Tuesday','Wednesday','Thursday','Friday'], '09:00', '14:00'], [[...], '16:30', '19:30']
 const OPENING_HOURS = [
     [['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], '09:00', '14:00'],
-    [['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], '16:00', '20:30'],
+    [['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], '16:00', '20:00'],
 ];
 // Perfil personal del responsable (se indica a Google como fundador, no como cuenta de la empresa)
 const FOUNDER_NAME     = 'Juan Albaladejo';

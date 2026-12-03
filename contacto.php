@@ -74,7 +74,7 @@ require __DIR__ . '/inc/header.php';
         <p class="kicker">Visítanos</p>
         <h2 class="h2">Nuestro estudio</h2>
         <address><?= ADDRESS_STREET ?><br><?= ADDRESS_ZIP ?> <?= ADDRESS_CITY ?> (<?= ADDRESS_REGION ?>)</address>
-        <p><b>Horario:</b> lunes a viernes, de 9:00 a 14:00 y de 16:00 a 20:30</p>
+        <p><b>Horario:</b> lunes a viernes, de 9:00 a 14:00 y de 16:00 a 20:00</p>
         <p><a href="tel:<?= PHONE_MOBILE_T ?>"><?= PHONE_MOBILE ?></a><br><a href="tel:<?= PHONE_FIXED_T ?>"><?= PHONE_FIXED ?></a><br><a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a></p>
         <a class="pill-btn" href="https://www.google.com/maps/dir/?api=1&destination=<?= $mapQ ?>" target="_blank" rel="noopener">Cómo llegar <span>→</span></a>
         <p class="zone-line">Atendemos en <?php $zl = []; foreach (zones() as $zs => $zz) $zl[] = '<a href="/' . $zs . '/">' . e($zz['name']) . '</a>'; echo implode(', ', $zl); ?> y toda España.</p>

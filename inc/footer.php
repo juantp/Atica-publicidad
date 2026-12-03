@@ -38,7 +38,7 @@
     <div>
       <h3>Estudio</h3>
       <address><?= ADDRESS_STREET ?><br><?= ADDRESS_ZIP ?> <?= ADDRESS_CITY ?> (<?= ADDRESS_REGION ?>)</address>
-      <p class="hours">Lunes a viernes<br>9:00–14:00 y 16:00–20:30</p>
+      <p class="hours">Lunes a viernes<br>9:00–14:00 y 16:00–20:00</p>
     </div>
     <div>
       <h3>Contacto</h3>
