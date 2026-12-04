@@ -49,6 +49,8 @@ RewriteRule ^([a-z0-9-]+)/?$ $1.php [L,QSA]
 # Bloquear acceso directo a includes y datos
 <IfModule mod_alias.c>
 RedirectMatch 403 ^/(inc|data)/
+RedirectMatch 404 ^/(CLAUDE|README)\.md$
+RedirectMatch 404 ^/\.claude/
 </IfModule>
 
 # Compresión
