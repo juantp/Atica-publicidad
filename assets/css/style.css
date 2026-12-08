@@ -447,7 +447,7 @@ body:has(.page-end-cream) .cta-band { background: var(--cream); }
 /* ---------- Animación: estado inicial (solo con JS) ---------- */
 .js [data-fade], .js [data-card] { opacity: 0; transform: translateY(40px); }
 .js .hero-title [data-line] { transform: translateY(110%); }
-[data-reveal] > div { padding-top: .1em; margin-top: -.1em; }
+[data-reveal] > div { padding: .1em 0 .16em; margin: -.1em 0 -.16em; } /* que no se corten las g, p, y */
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
@@ -1089,11 +1089,9 @@ body.ck-open .wa-float { opacity: 0; pointer-events: none; }
   .home .post-grid > :nth-child(3) { display: none; }
 }
 
-/* Estilo sobrio: sin puntos rojos ni numeraciones decorativas; el rojo, solo en botones y en la palabra clave de la portada */
+/* Estilo sobrio: sin puntos rojos ni numeraciones decorativas; rojo en botones y palabras clave de los titulares */
 .kicker { text-transform: none; letter-spacing: -.01em; font-size: clamp(1rem, 1.15vw, 1.12rem); font-weight: 600; margin-bottom: .8rem; }
 .kicker::before { display: none; }
-.h1 .accent, .h2 .accent, .h3 .accent, .manifesto-text strong { color: inherit; }
-.work-meta em, .bg-white .work-meta em, .bg-cream .work-meta em { color: var(--muted); font-weight: 500; }
 .service-num, .fq-n { display: none; }
 .service-row a { grid-template-columns: minmax(0, 1fr) minmax(0, 34ch) 48px; }
 .faq-card summary { grid-template-columns: 1fr 44px; }
