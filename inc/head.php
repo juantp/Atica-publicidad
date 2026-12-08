@@ -37,7 +37,7 @@ if (preg_match('~^' . preg_quote(SITE_URL, '~') . '/(uploads/.+\.webp)$~', $ogIm
 <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/logo-icon.png">
 <link rel="preload" href="/assets/fonts/satoshi.woff2" as="font" type="font/woff2" crossorigin>
-<?php if (!empty($page['preload_poster'])): ?><link rel="preload" href="/assets/img/hero-trabajos.webp" as="image" fetchpriority="high"><?php endif; ?>
+<?php if (!empty($page['preload_poster'])): ?><link rel="preload" href="/assets/img/hero-atica.webp" as="image" fetchpriority="high"><?php endif; ?>
 <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
 <script>document.documentElement.classList.add('js');
 window.ATICA_COOKIES = { v: <?= COOKIE_CONSENT_VERSION ?>, gtm: <?= json_encode(SITE_NOINDEX ? '' : GTM_ID) ?>, ga: <?= json_encode(SITE_NOINDEX ? '' : GA4_ID) ?>, meta: <?= json_encode(SITE_NOINDEX ? '' : META_PIXEL_ID) ?> };

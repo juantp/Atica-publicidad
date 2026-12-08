@@ -1105,9 +1105,8 @@ body.ck-open .wa-float { opacity: 0; pointer-events: none; }
   .service-desc { grid-column: 1 / -1; }
   .faq-card summary { grid-template-columns: 1fr 40px; }
 }
-/* Vídeo de portada con los trabajos: lado izquierdo oscuro para el texto */
-.home .hero-shade { background: linear-gradient(90deg, rgba(17,17,17,.75) 0%, rgba(17,17,17,.15) 62%, rgba(17,17,17,0) 100%), linear-gradient(180deg, rgba(17,17,17,.45) 0%, rgba(17,17,17,0) 40%, rgba(17,17,17,.8) 100%); }
-@media (max-width: 700px) { .home .hero-video { object-position: 88% center; } .home .hero-shade { background: linear-gradient(180deg, rgba(17,17,17,.55) 0%, rgba(17,17,17,.8) 40%, rgba(17,17,17,.94) 100%); } }
+/* Vídeo de portada a pantalla completa: velo para leer el texto encima */
+.home .hero-shade { background: linear-gradient(180deg, rgba(17,17,17,.6) 0%, rgba(17,17,17,.46) 40%, rgba(17,17,17,.9) 100%); }
 /* Rojos decorativos de las páginas de servicio, en neutro */
 .svc-num { -webkit-text-stroke-color: rgba(245,245,247,.16); }
 .bento-n, .bento .b1 .bento-n { -webkit-text-stroke-color: rgba(29,29,31,.25); }
