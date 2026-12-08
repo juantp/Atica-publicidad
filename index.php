@@ -2,7 +2,7 @@
 require __DIR__ . '/inc/config.php';
 
 $featured = get_projects(true, 4);
-$clients  = array_slice(get_clients(), 0, 12);
+$clients  = get_clients();
 $posts    = get_posts(3);
 
 $page = [
@@ -43,7 +43,7 @@ require __DIR__ . '/inc/header.php';
   </section>
 
   <!-- INTRO + DIFERENCIAS -->
-  <section class="intro section bg-cream">
+  <section class="intro section bg-dark glow">
     <div class="wrap">
       <p class="kicker">Nos importas tú</p>
       <p class="manifesto-text" data-split>Llevamos más de 20 años ayudando a empresas a vender más. Diseñamos marcas, webs y campañas, programamos el software que tu negocio necesita y <strong>ponemos la inteligencia artificial a trabajar para ti</strong>, sin que tengas que saber de tecnología.</p>
@@ -76,7 +76,7 @@ require __DIR__ . '/inc/header.php';
   </section>
 
   <!-- SOFTWARE E INTELIGENCIA ARTIFICIAL -->
-  <section class="ai section bg-cream">
+  <section class="ai section bg-red">
     <div class="wrap">
       <header class="section-head split">
         <div>
@@ -144,19 +144,30 @@ require __DIR__ . '/inc/header.php';
 
   <!-- CLIENTES -->
   <?php if ($clients): ?>
-  <section class="clients section bg-white">
+  <section class="clients section bg-logos">
     <div class="wrap">
       <header class="section-head center">
         <p class="kicker">Clientes</p>
         <h2 class="h2" data-reveal>Empresas que<br>confían en nosotros</h2>
       </header>
-      <ul class="logo-grid">
-        <?php foreach ($clients as $c): ?>
-        <li><?php if ($c['url']): ?><a href="<?= e($c['url']) ?>" target="_blank" rel="noopener nofollow"><?php endif; ?>
-          <img src="<?= e(img_url($c['logo'])) ?>" alt="<?= e($c['name']) ?>" loading="lazy">
-        <?php if ($c['url']): ?></a><?php endif; ?></li>
-        <?php endforeach; ?>
-      </ul>
+    </div>
+    <div class="logo-marquee">
+      <?php
+      // Una o dos filas de logos que pasan solas (la segunda en sentido contrario)
+      $rows = count($clients) >= 12 ? [array_slice($clients, 0, intdiv(count($clients) + 1, 2)), array_slice($clients, intdiv(count($clients) + 1, 2))] : [$clients];
+      foreach ($rows as $r => $row):
+        $half = $row; while (count($half) < 10) $half = array_merge($half, $row);
+      ?>
+      <div class="logo-line<?= $r ? ' rev' : '' ?>">
+        <ul class="logo-track" style="--n: <?= count($half) ?>">
+          <?php foreach (array_merge($half, $half) as $k => $c): ?>
+          <li<?= $k >= count($row) ? ' aria-hidden="true"' : '' ?>><?php if ($c['url']): ?><a href="<?= e($c['url']) ?>" target="_blank" rel="noopener nofollow"<?= $k >= count($row) ? ' tabindex="-1"' : '' ?>><?php endif; ?>
+            <img src="<?= e(img_url($c['logo'])) ?>" alt="<?= $k >= count($row) ? '' : e($c['name']) ?>" loading="lazy">
+          <?php if ($c['url']): ?></a><?php endif; ?></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <?php endforeach; ?>
     </div>
   </section>
   <?php endif; ?>
@@ -195,7 +206,7 @@ require __DIR__ . '/inc/header.php';
           <h2 class="h2">Somos <span class="accent">Agente Digitalizador</span> oficial</h2>
           <p class="kit-text">Adheridos al programa <strong>Kit Digital</strong>, financiado por los fondos Next Generation EU. Te decimos qué ayudas puedes pedir y nos encargamos de toda la tramitación.</p>
           <div class="kit-actions">
-            <a class="pill-btn" href="/kit-digital/" data-magnetic>¿Puedo pedir la ayuda? <span>→</span></a>
+            <a class="pill-btn pill-light" href="/kit-digital/" data-magnetic>¿Puedo pedir la ayuda? <span>→</span></a>
             <a class="link-arrow" href="/contacto/">Pregúntanos sin compromiso</a>
           </div>
         </div>

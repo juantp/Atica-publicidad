@@ -289,8 +289,6 @@
   }
 
   /* ---------- Logos: aparecen en cascada ---------- */
-  const logos = gsap.utils.toArray('.logo-grid li');
-  if (logos.length) gsap.from(logos, { opacity: 0, scale: 0.85, duration: 0.8, ease: 'back.out(1.6)', stagger: { each: 0.04, from: 'random' }, scrollTrigger: { trigger: '.logo-grid', start: 'top 85%' } });
 
   /* ---------- Tarjetas con inclinación 3D al pasar el ratón ---------- */
   if (finePointer) {
