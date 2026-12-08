@@ -8,12 +8,12 @@
 :root {
   --dark: #111111;
   --dark-2: #1b1b1b;
-  --cream: #f4f1ec;
+  --cream: #f5f5f7;   /* gris muy claro (antes crema) */
   --white: #ffffff;
-  --ink: #141414;
-  --paper: #f7f5f1;
-  --muted-d: #9d9a94;   /* texto secundario sobre oscuro */
-  --muted-l: #67645f;   /* texto secundario sobre claro */
+  --ink: #1d1d1f;
+  --paper: #f5f5f7;
+  --muted-d: #a1a1a6;   /* texto secundario sobre oscuro */
+  --muted-l: #6e6e73;   /* texto secundario sobre claro */
   --accent: #e0362c;    /* rojo Atica */
   --accent-2: #ff6a5c;
   --font: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -1088,3 +1088,34 @@ body.ck-open .wa-float { opacity: 0; pointer-events: none; }
   .ai-cols.four .ai-card { min-height: 0; }
   .home .post-grid > :nth-child(3) { display: none; }
 }
+
+/* Estilo sobrio: sin puntos rojos ni numeraciones decorativas; el rojo, solo en botones y en la palabra clave de la portada */
+.kicker { text-transform: none; letter-spacing: -.01em; font-size: clamp(1rem, 1.15vw, 1.12rem); font-weight: 600; margin-bottom: .8rem; }
+.kicker::before { display: none; }
+.h1 .accent, .h2 .accent, .h3 .accent, .manifesto-text strong { color: inherit; }
+.work-meta em, .bg-white .work-meta em, .bg-cream .work-meta em { color: var(--muted); font-weight: 500; }
+.service-num, .fq-n { display: none; }
+.service-row a { grid-template-columns: minmax(0, 1fr) minmax(0, 34ch) 48px; }
+.faq-card summary { grid-template-columns: 1fr 44px; }
+@media (max-width: 1100px) {
+  .service-row a { grid-template-columns: minmax(0, 1fr) 44px; }
+  .service-desc { grid-column: 1 / 2; }
+  .service-arrow { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .service-row a { grid-template-columns: 1fr 40px; }
+  .service-desc { grid-column: 1 / -1; }
+  .faq-card summary { grid-template-columns: 1fr 40px; }
+}
+/* Vídeo de portada con los trabajos: lado izquierdo oscuro para el texto */
+.home .hero-shade { background: linear-gradient(90deg, rgba(17,17,17,.75) 0%, rgba(17,17,17,.15) 62%, rgba(17,17,17,0) 100%), linear-gradient(180deg, rgba(17,17,17,.45) 0%, rgba(17,17,17,0) 40%, rgba(17,17,17,.8) 100%); }
+@media (max-width: 700px) { .home .hero-video { object-position: 88% center; } .home .hero-shade { background: linear-gradient(180deg, rgba(17,17,17,.55) 0%, rgba(17,17,17,.8) 40%, rgba(17,17,17,.94) 100%); } }
+/* Rojos decorativos de las páginas de servicio, en neutro */
+.svc-num { -webkit-text-stroke-color: rgba(245,245,247,.16); }
+.bento-n, .bento .b1 .bento-n { -webkit-text-stroke-color: rgba(29,29,31,.25); }
+.bento .b1 .bento-n { -webkit-text-stroke-color: rgba(245,245,247,.3); }
+.bento .b6 { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
+.bento .b6 p { color: var(--muted-l); }
+.bento .b6 .bento-n { -webkit-text-stroke-color: rgba(29,29,31,.25); }
+.bento .b6::before { background: radial-gradient(420px circle at var(--x) var(--y), rgba(29,29,31,.05), transparent 60%); }
+.steps-line b { color: var(--muted); }

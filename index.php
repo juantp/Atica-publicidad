@@ -21,8 +21,8 @@ require __DIR__ . '/inc/header.php';
   <!-- HERO -->
   <section class="hero" data-hero>
     <div class="hero-media">
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/img/hero-poster.webp" aria-hidden="true">
-        <source src="/assets/video/hero.mp4" type="video/mp4">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/img/hero-trabajos.webp" aria-hidden="true">
+        <source src="/assets/video/hero-trabajos.mp4" type="video/mp4">
       </video>
       <div class="hero-shade"></div>
     </div>
