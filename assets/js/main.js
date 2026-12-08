@@ -171,8 +171,7 @@
   if (document.querySelector('.hero')) {
     gsap.timeline({ defaults: { ease: 'expo.out' }, delay: introDelay })
       .to('.hero-title [data-line]', { y: 0, duration: 1.4, stagger: 0.12 }, 0.15)
-      .to('.hero [data-fade]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, 0.5)
-      .from('.hero-circle', { scale: 0.6, opacity: 0, duration: 2 }, 0.3);
+      .to('.hero [data-fade]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, 0.5);
     /* Vídeo: zoom suave al hacer scroll + el texto sube */
     gsap.to('.hero-video', { scale: 1, yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero-content', { yPercent: -25, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -240,11 +239,6 @@
     gsap.from(row, { x: -60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: row, start: 'top 92%' } });
   });
 
-  /* ---------- Trabajos: la letra grande sube un poco al hacer scroll ---------- */
-  gsap.utils.toArray('.work-letter').forEach(l => {
-    gsap.fromTo(l, { yPercent: 12 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: l.closest('.work-card'), start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-
   /* ---------- Imágenes que se descubren al entrar en pantalla ---------- */
   gsap.utils.toArray('.work-img, .post-img, .project-cover, .project-gallery figure, .article-cover img').forEach(el => {
     gsap.fromTo(el, { clipPath: 'inset(18% 8% 18% 8% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
@@ -308,23 +302,6 @@
         gsap.to(card, { rotateY: x * 8, rotateX: -y * 8, transformPerspective: 900, duration: 0.5, ease: 'power3' });
       });
       card.addEventListener('mouseleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'elastic.out(1, 0.5)' }));
-    });
-  }
-
-  /* ---------- Cursor personalizado ---------- */
-  if (finePointer) {
-    const cur = document.createElement('div');
-    cur.className = 'cursor'; cur.innerHTML = '<span>Ver</span>';
-    document.body.appendChild(cur);
-    const cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' });
-    const cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
-    window.addEventListener('mousemove', e => { cx(e.clientX); cy(e.clientY); cur.classList.add('is-on'); });
-    document.addEventListener('mouseleave', () => cur.classList.remove('is-on'));
-    document.addEventListener('mouseover', e => {
-      const view = e.target.closest('.work-card, .post-card');
-      const link = e.target.closest('a, button, summary, label, select');
-      cur.classList.toggle('is-view', !!view);
-      cur.classList.toggle('is-link', !view && !!link);
     });
   }
 

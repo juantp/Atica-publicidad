@@ -74,12 +74,11 @@
 <!-- Aviso de cookies -->
 <div class="ck-banner" role="region" aria-label="Aviso de cookies" data-ck-banner hidden>
   <div class="ck-banner-in">
-    <p class="ck-title"><span aria-hidden="true">🍪</span> Usamos cookies</p>
-    <p class="ck-text">Utilizamos cookies propias necesarias para que la web funcione y, solo si lo aceptas, cookies de análisis, de publicidad y de contenido de terceros (como Google Maps). Puedes aceptarlas, rechazarlas o elegir cuáles. Más información en la <a href="/politica-de-cookies/">política de cookies</a>.</p>
+    <p class="ck-text">Usamos cookies propias necesarias y, solo si lo aceptas, de análisis, publicidad y servicios externos como Google Maps. <a href="/politica-de-cookies/">Más información</a></p>
     <div class="ck-actions">
-      <button type="button" class="ck-btn ck-solid" data-ck="accept">Aceptar todas</button>
-      <button type="button" class="ck-btn ck-solid" data-ck="reject">Rechazar todas</button>
       <button type="button" class="ck-btn ck-ghost" data-ck="config">Configurar</button>
+      <button type="button" class="ck-btn ck-solid" data-ck="reject">Rechazar</button>
+      <button type="button" class="ck-btn ck-solid" data-ck="accept">Aceptar</button>
     </div>
   </div>
 </div>
