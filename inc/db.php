@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 // Base de datos SQLite (archivo en /data, protegido) + funciones de consulta
 const DB_FILE = __DIR__ . '/../data/atica.sqlite';
 

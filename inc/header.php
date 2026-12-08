@@ -1,3 +1,4 @@
+<?php if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente ?>
 <body class="<?= e($page['body_class'] ?? '') ?>">
 <div class="curtain is-loading" aria-hidden="true" data-curtain><img src="/assets/img/atica_logo6.png" alt="" width="171" height="28"></div>
 <script>setTimeout(function(){var c=document.querySelector('[data-curtain]');if(c)c.classList.remove('is-loading')},2500)</script>

@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 /**
  * Títulos y descripciones para Google de las páginas fijas.
  * Estos son los valores por defecto; desde el panel (SEO) se pueden cambiar sin tocar código.

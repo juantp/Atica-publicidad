@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 /** @var array $page title, description, path, schema (array opcional) */
 $canonical = SITE_URL . ($page['path'] ?? '/');
 $ogImage   = SITE_URL . ($page['image'] ?? '/assets/img/hero-poster.jpg');

@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 /**
  * Artículos programados (diciembre 2026 – marzo 2027).
  * Se añaden UNA sola vez a la base de datos (si no existe ya un artículo con la misma dirección)

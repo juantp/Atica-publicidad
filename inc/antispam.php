@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 /**
  * Antispam del formulario de contacto (sin captchas molestos para el cliente):
  *  1. Dos campos trampa invisibles (los bots los rellenan).

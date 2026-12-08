@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 // Plantilla común de las páginas legales. Antes de incluirla, definir $legalPath.
 require_once __DIR__ . '/config.php';
 $GLOBALS['__phone'] = PHONE_MOBILE . ' / ' . PHONE_FIXED;

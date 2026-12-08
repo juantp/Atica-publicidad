@@ -1,3 +1,4 @@
+<?php if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente ?>
 <?php if (empty($page['no_cta'])): ?>
 <section class="cta-band" aria-labelledby="cta-title">
   <div class="cta-head wrap">

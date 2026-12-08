@@ -1,5 +1,7 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 date_default_timezone_set('Europe/Madrid');
+header_remove('X-Powered-By');
 // Configuración general del sitio
 const SITE_NAME   = 'Atica Publicidad';
 // Dominio oficial (producción): todas las direcciones canónicas, el sitemap y Google apuntan aquí

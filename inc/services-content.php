@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 /**
  * Contenido de cada página de servicio (/servicios/{slug}/).
  * - seo_title / seo_desc: lo que se ve en Google (se pueden cambiar también desde el panel → SEO).

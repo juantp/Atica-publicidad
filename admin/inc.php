@@ -1,6 +1,8 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 // Utilidades del panel: sesión, seguridad, subida de imágenes y plantilla
 require_once __DIR__ . '/../inc/config.php';
+require_once __DIR__ . '/../inc/antispam.php';
 
 session_name('atica_admin');
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS'])]);

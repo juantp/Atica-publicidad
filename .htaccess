@@ -74,4 +74,13 @@ ExpiresByType font/woff2 "access plus 1 year"
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
+# Solo HTTPS durante un año (el navegador no vuelve a probar http://)
+Header always set Strict-Transport-Security "max-age=31536000"
+# La web no usa cámara, micrófono, ubicación ni pagos
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+# Qué orígenes pueden cargar scripts, estilos, imágenes y marcos (Google Analytics, Google Maps y Meta si se activan)
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://www.facebook.com; frame-src https://www.google.com https://www.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+# No decir qué versión de PHP ni qué panel usa el servidor
+Header always unset X-Powered-By
+Header unset X-Powered-By
 </IfModule>

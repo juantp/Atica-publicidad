@@ -46,16 +46,26 @@ if (!user()) {
     $error = '';
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         check_csrf();
-        $_SESSION['tries'] = ($_SESSION['tries'] ?? 0) + 1;
-        if ($_SESSION['tries'] > 5) sleep(min(10, $_SESSION['tries']));
-        $st = $pdo->prepare('SELECT * FROM users WHERE email = ?'); $st->execute([strtolower(post('email'))]);
-        $u = $st->fetch();
-        if ($u && password_verify(post('pass'), $u['pass_hash'])) {
-            session_regenerate_id(true);
-            $_SESSION['user'] = ['id' => (int)$u['id'], 'email' => $u['email']]; $_SESSION['tries'] = 0;
-            go('p=dashboard');
+        // Bloqueo por IP: 5 fallos en 15 minutos = 15 minutos sin poder probar (aunque el robot borre sus cookies)
+        $ip = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . antispam_secret());
+        $pdo->exec('CREATE TABLE IF NOT EXISTS login_fails (ip TEXT, created_at INTEGER)');
+        $pdo->prepare('DELETE FROM login_fails WHERE created_at < ?')->execute([time() - 900]);
+        $q = $pdo->prepare('SELECT COUNT(*) FROM login_fails WHERE ip = ?'); $q->execute([$ip]);
+        if ((int)$q->fetchColumn() >= 5) {
+            $error = 'Demasiados intentos fallidos. Espera 15 minutos y vuelve a probar.';
+        } else {
+            $st = $pdo->prepare('SELECT * FROM users WHERE email = ?'); $st->execute([strtolower(post('email'))]);
+            $u = $st->fetch();
+            if ($u && password_verify(post('pass'), $u['pass_hash'])) {
+                $pdo->prepare('DELETE FROM login_fails WHERE ip = ?')->execute([$ip]);
+                session_regenerate_id(true);
+                $_SESSION['user'] = ['id' => (int)$u['id'], 'email' => $u['email']];
+                go('p=dashboard');
+            }
+            $pdo->prepare('INSERT INTO login_fails (ip, created_at) VALUES (?, ?)')->execute([$ip, time()]);
+            sleep(1);
+            $error = 'Email o contraseña incorrectos.';
         }
-        $error = 'Email o contraseña incorrectos.';
     }
     layout_start('Acceder'); ?>
     <form class="login card" method="post">

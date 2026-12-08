@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 /**
  * Páginas de zona (SEO local). Cada una con contenido propio: no duplicar textos entre ciudades.
  * - projects: direcciones de trabajos de esa zona (se muestran los que existan y estén publicados).

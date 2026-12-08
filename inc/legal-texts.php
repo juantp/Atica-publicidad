@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 // Textos legales (formato: ## título, **negrita**, - lista). Revisa con tu asesor antes de publicar.
 $TITULAR = 'ATICA PUBLICIDAD Y DISEÑO';
 $CIF = 'B73177990';

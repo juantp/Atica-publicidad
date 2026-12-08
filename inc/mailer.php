@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 /**
  * Correos de los formularios con diseño (HTML + texto plano de respaldo).
  * - mail_lead_internal(): aviso a Atica con todos los datos.

@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; } // no se abre directamente
 /**
  * Títulos y descripciones SEO de los trabajos y artículos iniciales.
  * Se copian a la base de datos una sola vez y SOLO en los campos que estén vacíos
