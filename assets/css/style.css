@@ -1157,8 +1157,11 @@ body.ck-open .wa-float { opacity: 0; pointer-events: none; }
 
 /* Agencia: frase + tira de trabajos que se desliza al hacer scroll */
 .about-statement { font-size: clamp(2rem, 4.6vw, 4.4rem); line-height: 1.02; font-weight: 800; letter-spacing: -.045em; max-width: 18ch; }
-.about-statement .accent { color: var(--accent-2); }
-.about-facts { margin-top: 1.4rem; color: rgba(247,245,241,.75); font-size: clamp(1rem, 1.2vw, 1.12rem); }
+.about-works { background: linear-gradient(160deg, #e0362c 0%, #b3141c 100%); color: #fff; --muted: rgba(255,255,255,.8); }
+.about-works .kicker { color: rgba(255,255,255,.85); }
+.about-works .kicker::before { background: #fff; box-shadow: none; animation: none; }
+.about-statement .accent { color: #111; }
+.about-facts { margin-top: 1.4rem; color: rgba(255,255,255,.85); font-size: clamp(1rem, 1.2vw, 1.12rem); }
 .works-strip { overflow: hidden; margin: clamp(48px, 6vw, 90px) calc(-1 * var(--gutter)) 0; }
 .works-track { display: flex; gap: clamp(14px, 1.6vw, 24px); width: max-content; padding-left: var(--gutter); will-change: transform; }
 .ws-card { position: relative; flex: none; width: clamp(240px, 26vw, 420px); aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: #222; }

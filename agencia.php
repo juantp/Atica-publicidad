@@ -32,7 +32,7 @@ require __DIR__ . '/inc/header.php';
     </div>
   </section>
 
-  <section class="section bg-red about-works">
+  <section class="section about-works">
     <div class="wrap">
       <p class="kicker">Cómo trabajamos</p>
       <p class="about-statement" data-fade>Escuchamos primero. Después lo <span class="accent">diseñamos</span>, lo <span class="accent">programamos</span> o lo <span class="accent">imprimimos</span>.</p>
