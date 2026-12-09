@@ -36,7 +36,6 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap">
       <p class="kicker">Cómo trabajamos</p>
       <p class="about-statement" data-fade>Escuchamos primero. Después lo <span class="accent">diseñamos</span>, lo <span class="accent">programamos</span> o lo <span class="accent">imprimimos</span>.</p>
-      <p class="about-facts" data-fade>Torre Pacheco (Murcia) · Un solo equipo · Una persona de contacto</p>
     </div>
     <?php if ($works): ?>
     <div class="works-strip">
