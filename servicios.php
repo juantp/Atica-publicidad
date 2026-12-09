@@ -8,6 +8,13 @@ $page = array_merge(page_meta('/servicios/'), [
      'itemListElement' => array_map(fn($s, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $s['name'], 'url' => SITE_URL . '/servicios/' . $s['slug'] . '/'], $SERVICES, array_keys($SERVICES))],
   ],
 ]);
+// Servicios agrupados en tres familias
+$families = [
+  ['Diseño e imprenta', 'Tu marca bien hecha y en todos los soportes: del logotipo al catálogo, el rótulo o el stand de feria.', 'assets/img/disenio_editorial_atica.webp', ['diseno-grafico', 'imprenta-rotulacion']],
+  ['Web y marketing', 'Webs y tiendas online rápidas, que aparecen en Google y consiguen clientes. Y del alojamiento nos encargamos nosotros.', 'assets/img/hero-atica.webp', ['diseno-web', 'marketing-digital', 'hosting-dominios']],
+  ['Software a medida', 'Programas, apps y automatizaciones hechos para tu forma de trabajar. Si se puede programar, lo hacemos aquí.', 'assets/img/servicios-software.webp', ['software-a-medida', 'apps-moviles', 'chatbot-ia', 'automatizacion-ia']],
+];
+$bySlug = array_column($SERVICES, null, 'slug');
 $steps = ['Escuchamos', 'Analizamos', 'Planificamos', 'Diseñamos', 'Desarrollamos', 'Probamos', 'Lanzamos'];
 require __DIR__ . '/inc/head.php';
 require __DIR__ . '/inc/header.php';
@@ -16,12 +23,12 @@ require __DIR__ . '/inc/header.php';
   <section class="page-hero words-hero">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Migas de pan" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Servicios</span></nav>
-      <h1 class="svc-h1" data-fade>Servicios de diseño web, software a medida, inteligencia artificial y marketing</h1>
+      <h1 class="svc-h1" data-fade>Servicios de diseño gráfico, diseño web, marketing, software a medida e imprenta</h1>
       <div class="giant-words" aria-hidden="true" data-giant>
-        <span>Pensar.</span><span class="r">Crear.</span><span class="o">Medir.</span><span class="r accent">Mejorar.</span>
+        <span>Diseñamos.</span><span class="r o">Programamos.</span><span class="accent">Imprimimos.</span>
       </div>
       <div class="words-foot">
-        <p class="lead" data-fade>Cada empresa necesita una combinación distinta. Por eso unimos estrategia, diseño y tecnología para construir la respuesta adecuada: desde una marca o una web hasta el software o la inteligencia artificial que hacen crecer tu negocio.</p>
+        <p class="lead" data-fade>Cada empresa necesita una combinación distinta. Diseño, web, software e imprenta bajo un mismo techo y con una sola persona de contacto.</p>
         <a class="pill-btn pill-light" href="/contacto/" data-fade data-magnetic>Cuéntanos qué necesitas <span>→</span></a>
       </div>
     </div>
@@ -29,20 +36,20 @@ require __DIR__ . '/inc/header.php';
 
   <section class="section bg-white">
     <div class="wrap">
-      <ol class="svc-big">
-        <?php foreach ($SERVICES as $i => $s): ?>
-        <li>
-          <a href="/servicios/<?= e($s['slug']) ?>/">
-            <div class="svc-big-text">
-              <h2 class="h3"><?= e($s['name']) ?></h2>
-              <p><?= e($s['short']) ?></p>
-              <span class="link-arrow">Ver servicio →</span>
-            </div>
-            <span class="svc-big-num" aria-hidden="true"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-          </a>
-        </li>
-        <?php endforeach; ?>
-      </ol>
+      <?php foreach ($families as $i => [$fname, $fdesc, $fimg, $slugs]): ?>
+      <article class="fam">
+        <figure class="fam-img" data-fade><img src="/<?= $fimg ?>" alt="" loading="<?= $i ? 'lazy' : 'eager' ?>" width="800" height="600"></figure>
+        <div class="fam-body">
+          <h2 class="h2" data-reveal><?= e($fname) ?></h2>
+          <p class="fam-lead" data-fade><?= e($fdesc) ?></p>
+          <ul class="fam-svcs">
+            <?php foreach ($slugs as $sl): $sv = $bySlug[$sl]; ?>
+            <li><a href="/servicios/<?= e($sl) ?>/"><strong><?= e($sv['name']) ?></strong><span><?= e($sv['short']) ?></span><i aria-hidden="true">↗</i></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      </article>
+      <?php endforeach; ?>
     </div>
   </section>
 
