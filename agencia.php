@@ -22,9 +22,9 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Migas de pan" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Agencia</span></nav>
       <h1 class="about-title" data-giant>
-        <span class="sm">Somos</span>
-        <span>una agencia</span>
-        <span class="xl accent">cercana.</span>
+        <span class="sm">Si se puede diseñar o programar,</span>
+        <span>lo hacemos</span>
+        <span class="xl accent">aquí.</span>
       </h1>
     </div>
   </section>
