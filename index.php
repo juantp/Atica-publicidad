@@ -45,7 +45,7 @@ require __DIR__ . '/inc/header.php';
   <!-- INTRO + DIFERENCIAS -->
   <section class="intro section bg-dark glow">
     <div class="wrap">
-      <p class="kicker">Nos importas tú</p>
+      <p class="kicker">Quiénes somos</p>
       <p class="manifesto-text" data-split>Llevamos más de 20 años ayudando a empresas a vender más. Diseñamos marcas, webs y campañas, programamos el software que tu negocio necesita y <strong>ponemos la inteligencia artificial a trabajar para ti</strong>, sin que tengas que saber de tecnología.</p>
     </div>
   </section>

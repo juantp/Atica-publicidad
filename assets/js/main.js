@@ -303,6 +303,10 @@
     });
   }
 
+  /* ---------- Tira de trabajos (agencia) que se desliza con el scroll ---------- */
+  const strip = document.querySelector('[data-strip]');
+  if (strip) gsap.fromTo(strip, { x: 0 }, { x: () => Math.min(0, window.innerWidth - strip.scrollWidth), ease: 'none', scrollTrigger: { trigger: strip, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+
   /* ---------- Tarjetas de servicios que se apilan: la de atrás se encoge ---------- */
   const stack = gsap.utils.toArray('[data-stack]');
   stack.forEach((card, i) => {

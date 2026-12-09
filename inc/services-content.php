@@ -186,9 +186,9 @@ return [
 
 'hosting-dominios' => [
   'seo_title' => 'Hosting, Dominios y Correo Profesional para Empresas | Atica',
-  'seo_desc'  => 'Alojamiento web rápido y seguro, registro de dominios y correo profesional para empresas. Copias de seguridad, certificados SSL y soporte cercano.',
+  'seo_desc'  => 'Alojamiento web rápido y seguro, registro de dominios y correo profesional para empresas. Copias de seguridad, certificados SSL y soporte directo.',
   'h1'        => 'Hosting, dominios y correo profesional',
-  'lead'      => 'Alojamiento rápido y seguro para tu web, tu tienda online y tu correo, con copias de seguridad y soporte cercano.',
+  'lead'      => 'Alojamiento rápido y seguro para tu web, tu tienda online y tu correo, con copias de seguridad y soporte directo.',
   'intro'     => "Una web lenta o caída te hace perder clientes. Alojamos tu web y tu correo en servidores seguros y de alto rendimiento, con copias de seguridad, certificados SSL y vigilancia continua.\n\nTambién registramos y gestionamos tus dominios y configuramos tu correo profesional en todos tus dispositivos. Si algo falla, hablas con nosotros, no con un centro de atención anónimo.",
   'includes'  => [
     ['Hosting de alto rendimiento', 'Servidores rápidos y seguros para webs y tiendas.'],
@@ -196,7 +196,7 @@ return [
     ['Correo profesional', 'Cuentas con tu dominio en ordenador y móvil.'],
     ['Certificados SSL', 'Conexión segura (https) incluida.'],
     ['Copias de seguridad', 'Copias automáticas para recuperar tu web si algo pasa.'],
-    ['Soporte cercano', 'Te atendemos nosotros, en tu idioma y sin esperas.'],
+    ['Soporte directo', 'Te atendemos nosotros, sin centralitas ni esperas.'],
   ],
   'faqs' => [
     ['¿Podéis trasladar mi web y mi correo desde otro proveedor?', 'Sí. Hacemos la migración completa de la web, los correos y el dominio, cuidando que no haya cortes.'],

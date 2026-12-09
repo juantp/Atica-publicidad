@@ -1,6 +1,9 @@
 <?php
 require __DIR__ . '/inc/config.php';
 $clients = get_clients();
+// Trabajos para la tira de la agencia (distintos de los que salen en portada y servicios)
+$stripSlugs = ['medsea-invest', 'contigo-siempre', 'feria-de-berlin-fruits-logistica', 'inseguros', 'guia-de-turismo', 'construcciones-y-reformas-sergio-penalver', 'ejusal-instalaciones-electricas', 'clinica-dental-msb'];
+$works = array_values(array_filter(get_projects(), fn($p) => in_array($p['slug'], $stripSlugs, true) && $p['cover']));
 $page = array_merge(page_meta('/agencia/'), [
   'body_class' => 'page-about',
   'schema' => [
@@ -29,19 +32,21 @@ require __DIR__ . '/inc/header.php';
     </div>
   </section>
 
-  <section class="section bg-white">
-    <div class="wrap about-intro">
-      <div class="about-text" data-fade>
-        <p class="big-p">Nos gusta escuchar, hacer preguntas y entender qué necesita realmente cada proyecto antes de empezar. Después unimos estrategia, creatividad y tecnología para convertirlo en algo concreto.</p>
-        <p>Somos una agencia de publicidad, diseño y tecnología con sede en Torre Pacheco (Murcia). Desde 2002 ayudamos a empresas, comercios, profesionales e instituciones a comunicar mejor, vender más y trabajar de forma más eficiente.</p>
-        <p>Diseñamos marcas, webs y campañas, producimos todo tipo de material impreso y desarrollamos software a medida e inteligencia artificial. Todo con un mismo equipo y una única persona de contacto.</p>
-      </div>
-      <div class="collage" aria-hidden="true">
-        <figure class="c1" data-parallax="-12"><img src="/assets/img/quienes_atica.webp" alt="" loading="lazy" width="800" height="550"></figure>
-        <figure class="c2" data-parallax="14"><img src="/assets/img/atica_disenio.webp" alt="" loading="lazy" width="800" height="600"></figure>
-        <figure class="c3" data-parallax="-6"><img src="/assets/img/disenio_editorial_atica.webp" alt="" loading="lazy" width="800" height="530"></figure>
+  <section class="section bg-red about-works">
+    <div class="wrap">
+      <p class="kicker">Cómo trabajamos</p>
+      <p class="about-statement" data-fade>Escuchamos primero. Después lo <span class="accent">diseñamos</span>, lo <span class="accent">programamos</span> o lo <span class="accent">imprimimos</span>.</p>
+      <p class="about-facts" data-fade>Torre Pacheco (Murcia) · Un solo equipo · Una persona de contacto</p>
+    </div>
+    <?php if ($works): ?>
+    <div class="works-strip">
+      <div class="works-track" data-strip>
+        <?php foreach ($works as $w): ?>
+        <a class="ws-card" href="/proyectos/<?= e($w['slug']) ?>/"><img src="<?= e(img_url($w['cover'])) ?>" alt="<?= e($w['title']) ?>" loading="lazy" width="480" height="360"><span><?= e($w['title']) ?></span></a>
+        <?php endforeach; ?>
       </div>
     </div>
+    <?php endif; ?>
   </section>
 
   <section class="section bg-dark since">
@@ -59,7 +64,7 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap">
       <header class="section-head split">
         <div><p class="kicker">Cómo somos</p><h2 class="h2" data-reveal>Más que una agencia,<br>tu <span class="accent">equipo.</span></h2></div>
-        <p class="section-lead" data-fade>Trabajamos con empresas que valoran la cercanía y las cosas bien hechas. Estos son nuestros compromisos.</p>
+        <p class="section-lead" data-fade>Trabajamos con empresas que quieren hablar con quien hace el trabajo. Estos son nuestros compromisos.</p>
       </header>
       <ol class="values">
         <?php foreach ($values as $i => [$t, $d]): ?>
