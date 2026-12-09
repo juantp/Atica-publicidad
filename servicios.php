@@ -34,20 +34,21 @@ require __DIR__ . '/inc/header.php';
     </div>
   </section>
 
-  <section class="section bg-white">
-    <div class="wrap">
+  <section class="section bg-dark stack-sec">
+    <div class="wrap stack">
       <?php foreach ($families as $i => [$fname, $fdesc, $fimg, $slugs]): ?>
-      <article class="fam">
-        <figure class="fam-img" data-fade><img src="/<?= $fimg ?>" alt="" loading="<?= $i ? 'lazy' : 'eager' ?>" width="800" height="600"></figure>
-        <div class="fam-body">
-          <h2 class="h2" data-reveal><?= e($fname) ?></h2>
-          <p class="fam-lead" data-fade><?= e($fdesc) ?></p>
-          <ul class="fam-svcs">
+      <article class="stack-card c<?= $i + 1 ?>" data-stack>
+        <div class="stack-body">
+          <span class="stack-n"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?> / <?= str_pad((string)count($families), 2, '0', STR_PAD_LEFT) ?></span>
+          <h2 class="stack-title"><?= e($fname) ?></h2>
+          <p class="stack-lead"><?= e($fdesc) ?></p>
+          <ul class="stack-svcs">
             <?php foreach ($slugs as $sl): $sv = $bySlug[$sl]; ?>
-            <li><a href="/servicios/<?= e($sl) ?>/"><strong><?= e($sv['name']) ?></strong><span><?= e($sv['short']) ?></span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="/servicios/<?= e($sl) ?>/" title="<?= e($sv['short']) ?>"><?= e($sv['name']) ?> <i aria-hidden="true">↗</i></a></li>
             <?php endforeach; ?>
           </ul>
         </div>
+        <figure class="stack-img"><img src="/<?= $fimg ?>" alt="" loading="<?= $i ? 'lazy' : 'eager' ?>" width="800" height="600"></figure>
       </article>
       <?php endforeach; ?>
     </div>

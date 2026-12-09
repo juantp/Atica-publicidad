@@ -303,6 +303,14 @@
     });
   }
 
+  /* ---------- Tarjetas de servicios que se apilan: la de atrás se encoge ---------- */
+  const stack = gsap.utils.toArray('[data-stack]');
+  stack.forEach((card, i) => {
+    const next = stack[i + 1];
+    if (!next) return;
+    gsap.to(card, { scale: 0.92, filter: 'brightness(.6)', ease: 'none', scrollTrigger: { trigger: next, start: 'top 70%', end: 'top 15%', scrub: true } });
+  });
+
   /* ---------- Palabras gigantes (servicios, agencia, blog) ---------- */
   document.querySelectorAll('[data-giant]').forEach(el => {
     gsap.from(el.children, { yPercent: 70, opacity: 0, rotate: 3, transformOrigin: '0% 100%', duration: 1.3, stagger: 0.12, ease: 'expo.out', delay: introDelay + 0.1 });
