@@ -96,10 +96,12 @@ function db_migrate(PDO $pdo): void {
         }
         $pdo->exec("INSERT INTO settings (k, v) VALUES ('seo_audit_2026_12', datetime('now'))");
     }
-    if (!$pdo->query("SELECT COUNT(*) FROM settings WHERE k = 'hide_audiovisual_v1'")->fetchColumn()) {
+    if (!$pdo->query("SELECT COUNT(*) FROM settings WHERE k = 'hide_audiovisual_v2'")->fetchColumn()) {
         $pdo->exec("UPDATE services SET visible = 0 WHERE slug = 'audiovisual'");
-        $pdo->exec("INSERT INTO settings (k, v) VALUES ('hide_audiovisual_v1', datetime('now'))");
+        $pdo->exec("INSERT INTO settings (k, v) VALUES ('hide_audiovisual_v2', datetime('now'))");
     }
+    // La fotografía no la hacemos directamente: fuera de la descripción de la guía de turismo
+    $pdo->exec("UPDATE projects SET meta_description = REPLACE(meta_description, 'maquetación, fotografía y producción', 'maquetación y producción') WHERE slug = 'guia-de-turismo'");
     $pdo->exec("CREATE TABLE IF NOT EXISTS cookie_consents (id INTEGER PRIMARY KEY, created_at TEXT, consent_id TEXT, version INTEGER, analytics INTEGER, marketing INTEGER, external INTEGER, ip TEXT, user_agent TEXT)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS seo_pages (path TEXT PRIMARY KEY, title TEXT DEFAULT '', description TEXT DEFAULT '', updated_at TEXT DEFAULT CURRENT_TIMESTAMP)");
     if (!(int)$pdo->query('SELECT COUNT(*) FROM services')->fetchColumn()) {
