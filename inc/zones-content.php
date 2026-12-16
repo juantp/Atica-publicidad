@@ -37,9 +37,9 @@ return [
 'diseno-web-murcia' => [
   'name' => 'Murcia',
   'region' => 'Región de Murcia',
-  'seo_title' => 'Diseño Web en Murcia: Webs, Tiendas Online y SEO · Atica',
+  'seo_title' => 'Diseño Web en Murcia: Páginas Web a Medida · Atica',
   'seo_desc'  => 'Diseño web en Murcia a medida: webs corporativas, tiendas online, software y SEO local para empresas de Murcia, Molina de Segura y la Vega del Segura.',
-  'h1' => 'Diseño web y publicidad en Murcia',
+  'h1' => 'Diseño web en Murcia',
   'lead' => 'Webs, tiendas online, aplicaciones a medida y marketing para empresas de Murcia capital, Molina de Segura, Alcantarilla, Las Torres de Cotillas y toda la Vega del Segura.',
   'intro' => "En Murcia la competencia por aparecer en Google es fuerte: hay muchas agencias y muchas empresas buscando lo mismo. Por eso no te proponemos una web bonita sin más, sino una web pensada para que te encuentren cuando alguien busca lo que haces en Murcia, y para que esa visita acabe en una llamada o un presupuesto.\n\nTrabajamos con despachos profesionales, gestorías, clínicas, restaurantes, inmobiliarias y empresas industriales de la capital y los municipios de alrededor. Estamos a unos 35 minutos, en Torre Pacheco: nos reunimos contigo en persona cuando hace falta y el resto lo resolvemos por videollamada, teléfono o WhatsApp.",
   'focus' => [

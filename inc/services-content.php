@@ -9,7 +9,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_co
 return [
 
 'diseno-web' => [
-  'seo_title' => 'Diseño de Páginas Web en Murcia y Alicante · Atica',
+  'seo_title' => 'Diseño de Páginas Web a Medida para Empresas · Atica',
   'seo_desc'  => 'Webs y tiendas online a medida, rápidas y preparadas para Google. Para empresas de Murcia, Cartagena, Alicante y Torrevieja. Presupuesto en 24-48 h.',
   'h1'        => 'Diseño web que trabaja para tu negocio',
   'lead'      => 'Webs corporativas y tiendas online a medida, rápidas, fáciles de gestionar y pensadas para que te encuentren en Google y te contacten.',

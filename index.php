@@ -58,7 +58,7 @@ require __DIR__ . '/inc/header.php';
           <p class="kicker">Qué hacemos</p>
           <h2 class="h2" data-reveal>Diseñamos.<br>Desarrollamos.<br><span class="accent">Automatizamos.</span></h2>
         </div>
-        <p class="section-lead" data-fade>Todo lo que tu empresa necesita para comunicar, vender y trabajar mejor, bajo un mismo techo.</p>
+        <p class="section-lead" data-fade>Todo lo que tu empresa necesita para comunicar, vender y trabajar mejor, bajo un mismo techo: del <a href="/diseno-web-murcia/">diseño web en Murcia</a> al software a medida.</p>
       </header>
       <ol class="service-list">
         <?php foreach ($SERVICES as $i => $s): ?>
