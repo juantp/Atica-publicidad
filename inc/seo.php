@@ -8,9 +8,9 @@ function seo_defaults(): array {
     static $list = null;
     if ($list) return $list;
     $list = [
-        '/' => ['Inicio', 'Agencia de Publicidad y Diseño Web en Murcia y Alicante', 'Agencia de publicidad en Torre Pacheco: diseño web, software a medida, IA, marketing e imprenta para empresas de Murcia, Alicante y toda España.'],
+        '/' => ['Inicio', 'Diseño Web, Software a Medida e IA en Murcia | Atica', 'Diseño web, software a medida e inteligencia artificial para empresas de Murcia y Alicante. Desde Torre Pacheco, más de 20 años creando webs y aplicaciones.'],
         '/agencia/' => ['Agencia', 'Agencia de Publicidad en Torre Pacheco desde 2002 · Atica', 'Agencia de publicidad, diseño y tecnología en Torre Pacheco (Murcia) desde 2002. Creamos marcas, webs y software para empresas de toda España.'],
-        '/servicios/' => ['Servicios', 'Servicios de Diseño Web, Software, IA y Marketing | Atica', 'Diseño web, software a medida, IA, apps, marketing, diseño gráfico, imprenta y hosting. Todo lo que tu empresa necesita en una sola agencia.'],
+        '/servicios/' => ['Servicios', 'Servicios de Diseño Web, Software e IA en Murcia | Atica', 'Diseño web, software a medida, IA, apps, marketing, diseño gráfico, imprenta y hosting. Todo lo que tu empresa necesita en una sola agencia.'],
         '/proyectos/' => ['Proyectos', 'Proyectos de Diseño Web, Branding y Software | Atica', 'Webs, tiendas online, aplicaciones a medida, identidad corporativa y campañas que hemos realizado para empresas y ayuntamientos. Descubre nuestros trabajos.'],
         '/blog/' => ['Blog', 'Blog de Marketing, Diseño Web e IA | Atica Publicidad', 'Consejos prácticos sobre diseño web, marketing digital, SEO, software a medida e inteligencia artificial para pymes y autónomos.'],
         '/kit-digital/' => ['Kit Digital', 'Kit Digital: Agente Digitalizador Oficial | Atica Publicidad', 'Kit Digital 2026: estado de las ayudas. Somos Agente Digitalizador oficial; apúntate y te avisamos cuando se abra la nueva convocatoria de Red.es.'],

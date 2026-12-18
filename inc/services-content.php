@@ -9,7 +9,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_co
 return [
 
 'diseno-web' => [
-  'seo_title' => 'Diseño de Páginas Web a Medida para Empresas · Atica',
+  'seo_title' => 'Diseño de Páginas Web a Medida en Murcia | Atica',
   'seo_desc'  => 'Webs y tiendas online a medida, rápidas y preparadas para Google. Para empresas de Murcia, Cartagena, Alicante y Torrevieja. Presupuesto en 24-48 h.',
   'h1'        => 'Diseño web que trabaja para tu negocio',
   'lead'      => 'Webs corporativas y tiendas online a medida, rápidas, fáciles de gestionar y pensadas para que te encuentren en Google y te contacten.',
@@ -31,7 +31,7 @@ return [
 ],
 
 'software-a-medida' => [
-  'seo_title' => 'Desarrollo de Software a Medida y Aplicaciones Web | Atica',
+  'seo_title' => 'Software a Medida en Murcia para Empresas | Atica',
   'seo_desc'  => 'Software a medida para empresas: reservas, CRM, pedidos, alquileres, inmobiliarias o intranets. Aplicaciones web seguras y fáciles de usar.',
   'h1'        => 'Software a medida para gestionar tu empresa',
   'lead'      => 'Aplicaciones web hechas exactamente para tu forma de trabajar: reservas, clientes, pedidos, alquileres, inmuebles, personal… lo que tu negocio necesite.',
@@ -53,7 +53,7 @@ return [
 ],
 
 'chatbot-ia' => [
-  'seo_title' => 'Chatbot con Inteligencia Artificial para Empresas | Atica',
+  'seo_title' => 'Chatbot con IA para Empresas en Murcia | Atica',
   'seo_desc'  => 'Chatbot con IA para tu web y WhatsApp: atiende a tus clientes 24/7, responde dudas, toma reservas y te pasa los contactos. Sin conocimientos técnicos.',
   'h1'        => 'Chatbot con IA que atiende a tus clientes 24/7',
   'lead'      => 'Un asistente que conoce tu empresa, responde en tu web y en WhatsApp a cualquier hora y te envía los contactos interesados.',
@@ -75,7 +75,7 @@ return [
 ],
 
 'automatizacion-ia' => [
-  'seo_title' => 'Automatización de Procesos con IA para Pymes | Atica',
+  'seo_title' => 'Automatización con IA para Pymes en Murcia | Atica',
   'seo_desc'  => 'Automatizamos tareas repetitivas con IA: presupuestos, correos, facturas, datos y redes sociales. Ahorra horas cada semana sin saber programar.',
   'h1'        => 'Automatización con IA: que las tareas se hagan solas',
   'lead'      => 'Presupuestos, correos, facturas o datos que pasan de un programa a otro sin que tengas que tocarlos. Menos horas perdidas, menos errores.',
@@ -97,7 +97,7 @@ return [
 ],
 
 'apps-moviles' => [
-  'seo_title' => 'Desarrollo de Apps Móviles para iPhone y Android | Atica',
+  'seo_title' => 'Apps Móviles para iPhone y Android en Murcia | Atica',
   'seo_desc'  => 'Creamos apps móviles para empresas en iPhone y Android: diseño, desarrollo y publicación en App Store y Google Play. Te acompañamos de la idea al lanzamiento.',
   'h1'        => 'Apps móviles para tu empresa, sin complicaciones',
   'lead'      => 'Tu propia app para iPhone y Android. Nos ocupamos del diseño, el desarrollo y la publicación en las tiendas; tú solo la usas.',
@@ -141,7 +141,7 @@ return [
 ],
 
 'diseno-grafico' => [
-  'seo_title' => 'Diseño Gráfico, Logotipos e Identidad Corporativa | Atica',
+  'seo_title' => 'Diseño Gráfico, Logotipos y Branding en Murcia | Atica',
   'seo_desc'  => 'Diseño gráfico y branding para empresas: logotipos, identidad corporativa, catálogos, packaging y diseño editorial. Una imagen de marca única y coherente.',
   'h1'        => 'Diseño gráfico y branding que hacen única tu marca',
   'lead'      => 'Logotipos, identidad corporativa, catálogos y piezas de comunicación con una imagen coherente en todos los soportes.',

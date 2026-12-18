@@ -30,7 +30,7 @@ require __DIR__ . '/inc/header.php';
 
     <div class="hero-content">
       <h1 class="hero-title">
-        <span class="eyebrow" data-fade>Agencia de publicidad y diseño en Murcia y Alicante</span>
+        <span class="eyebrow" data-fade>Diseño web, software a medida e IA en Murcia</span>
         <span class="line"><span data-line>Publicidad,</span></span>
         <span class="line"><span data-line>diseño web</span></span>
         <span class="line"><span data-line>e <span class="accent">inteligencia artificial</span></span></span>
