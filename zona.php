@@ -5,6 +5,8 @@ $slug = (string)($_GET['z'] ?? '');
 if (!isset($zones[$slug])) { http_response_code(404); require __DIR__ . '/404.php'; exit; }
 $z = $zones[$slug];
 $path = '/' . $slug . '/';
+$topic = $z['topic'] ?? '';                       // páginas de servicio + ciudad («Software a medida en Murcia»)
+$crumb = $topic ? $topic . ' en ' . $z['name'] : $z['name'];
 
 // Trabajos de la zona: los indicados y los que mencionen la zona en su texto
 $all = get_projects();
@@ -21,11 +23,11 @@ $list = array_slice(array_values($list), 0, 8);
 $page = array_merge(page_meta($path), [
   'body_class' => 'page-zone',
   'schema' => [
-    ['@context' => 'https://schema.org', '@type' => 'Service', 'name' => 'Diseño web, publicidad y marketing en ' . $z['name'],
-     'serviceType' => 'Agencia de publicidad y diseño web', 'url' => SITE_URL . $path, 'provider' => ['@id' => SITE_URL . '/#empresa'],
+    ['@context' => 'https://schema.org', '@type' => 'Service', 'name' => ($topic ?: 'Diseño web, publicidad y marketing') . ' en ' . $z['name'],
+     'serviceType' => $topic ?: 'Agencia de publicidad y diseño web', 'url' => SITE_URL . $path, 'provider' => ['@id' => SITE_URL . '/#empresa'],
      'areaServed' => array_merge([['@type' => 'City', 'name' => $z['name']]], array_map(fn($n) => ['@type' => 'City', 'name' => $n], $z['nearby']), [['@type' => 'AdministrativeArea', 'name' => $z['region']]])],
     ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $z['faqs'])],
-    breadcrumb_schema([['Inicio', '/'], ['Servicios', '/servicios/'], [$z['name'], $path]]),
+    breadcrumb_schema([['Inicio', '/'], ['Servicios', '/servicios/'], [$crumb, $path]]),
   ],
 ]);
 $mapQ = rawurlencode(ADDRESS_STREET . ', ' . ADDRESS_ZIP . ' ' . ADDRESS_CITY . ', ' . ADDRESS_REGION);
@@ -35,7 +37,7 @@ require __DIR__ . '/inc/header.php';
 <main id="main">
   <section class="page-hero zone-hero">
     <div class="wrap">
-      <nav class="breadcrumbs" aria-label="Migas de pan" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/servicios/">Servicios</a><span aria-hidden="true">/</span><span><?= e($z['name']) ?></span></nav>
+      <nav class="breadcrumbs" aria-label="Migas de pan" data-fade><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/servicios/">Servicios</a><span aria-hidden="true">/</span><span><?= e($crumb) ?></span></nav>
       <p class="kicker" data-fade><?= e($z['region']) ?></p>
       <h1 class="h1" data-fade><?= e($z['h1']) ?></h1>
       <p class="lead" data-fade><?= e($z['lead']) ?></p>
@@ -75,7 +77,7 @@ require __DIR__ . '/inc/header.php';
   <section class="section bg-dark">
     <div class="wrap">
       <header class="section-head split">
-        <div><p class="kicker">Proyectos</p><h2 class="h2" data-reveal>Trabajos en<br><?= e($z['name']) ?> y alrededores</h2></div>
+        <div><p class="kicker">Proyectos</p><h2 class="h2" data-reveal><?php if ($topic): ?>Proyectos de<br><?= e(mb_strtolower($topic)) ?><?php else: ?>Trabajos en<br><?= e($z['name']) ?> y alrededores<?php endif; ?></h2></div>
         <div data-fade><a class="pill-btn pill-light" href="/proyectos/" data-magnetic>Ver todos los proyectos <span>→</span></a></div>
       </header>
       <div class="work-grid">
@@ -112,9 +114,9 @@ require __DIR__ . '/inc/header.php';
 
   <section class="section bg-cream others">
     <div class="wrap">
-      <p class="kicker">También trabajamos en</p>
+      <p class="kicker"><?= $topic ? 'Más en ' . e($z['name']) : 'También trabajamos en' ?></p>
       <ul class="others-list">
-        <?php foreach ($z['neighbors'] as $nb): if (!isset($zones[$nb])) continue; ?><li><a href="/<?= e($nb) ?>/"><span class="roll" data-text="<?= e($zones[$nb]['name']) ?>"><span><?= e($zones[$nb]['name']) ?></span></span><i aria-hidden="true">↗</i></a></li><?php endforeach; ?>
+        <?php foreach ($z['neighbors'] as $nb): if (!isset($zones[$nb])) continue; $nz = $zones[$nb]; $nl = !$topic ? $nz['name'] : (isset($nz['topic']) ? $nz['topic'] . ' en ' . $nz['name'] : $nz['h1']); ?><li><a href="/<?= e($nb) ?>/"><span class="roll" data-text="<?= e($nl) ?>"><span><?= e($nl) ?></span></span><i aria-hidden="true">↗</i></a></li><?php endforeach; ?>
       </ul>
     </div>
   </section>

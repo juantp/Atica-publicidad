@@ -19,7 +19,7 @@ function seo_defaults(): array {
         '/politica-de-privacidad/' => ['Privacidad', 'Política de Privacidad | Atica Publicidad', 'Cómo tratamos tus datos personales en Atica Publicidad y Diseño y cómo ejercer tus derechos.'],
         '/politica-de-cookies/' => ['Cookies', 'Política de Cookies | Atica Publicidad', 'Información sobre las cookies que utiliza el sitio web de Atica Publicidad y Diseño.'],
     ];
-    foreach (zones() as $slug => $z) $list['/' . $slug . '/'] = ['Zona: ' . $z['name'], $z['seo_title'], $z['seo_desc']];
+    foreach (zones() as $slug => $z) $list['/' . $slug . '/'] = ['Zona: ' . (isset($z['topic']) ? $z['topic'] . ' en ' : '') . $z['name'], $z['seo_title'], $z['seo_desc']];
     foreach (require __DIR__ . '/services-content.php' as $slug => $c) {
         $name = '';
         foreach ($GLOBALS['SERVICES_DEFAULT'] as $s) if ($s['slug'] === $slug) $name = $s['name'];
@@ -56,4 +56,9 @@ function breadcrumb_schema(array $items): array {
 function zones(): array {
     static $z = null;
     return $z ??= require __DIR__ . '/zones-content.php';
+}
+
+/** Solo las páginas de ciudad (sin las de servicio + ciudad, como «Software a medida en Murcia») */
+function city_zones(): array {
+    return array_filter(zones(), fn($z) => !isset($z['topic']));
 }

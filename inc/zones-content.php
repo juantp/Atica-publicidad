@@ -138,4 +138,60 @@ return [
   'neighbors' => ['diseno-web-alicante', 'diseno-web-cartagena', 'agencia-publicidad-torre-pacheco'],
 ],
 
+'software-a-medida-murcia' => [
+  'name' => 'Murcia',
+  'topic' => 'Software a medida',
+  'services' => ['software-a-medida', 'apps-moviles'],
+  'region' => 'Región de Murcia',
+  'seo_title' => 'Empresa de Desarrollo de Software en Murcia · Atica',
+  'seo_desc'  => 'Software a medida para empresas de Murcia: reservas, clientes, pedidos, fichaje o portales privados. Aplicaciones web que se usan desde el navegador.',
+  'h1' => 'Desarrollo de software a medida en Murcia',
+  'lead' => 'Aplicaciones web para empresas de Murcia, Cartagena y toda la Región: reservas, clientes, pedidos, personal o lo que tu negocio lleve hoy en hojas de cálculo.',
+  'intro' => "En muchas empresas el trabajo diario pasa por un Excel compartido, un programa antiguo que nadie se atreve a cambiar y muchos mensajes de WhatsApp. Funciona hasta que sube el volumen: se pierden pedidos, se duplican datos y solo una persona sabe dónde está cada cosa.\n\nNosotros programamos la herramienta que encaja con tu forma de trabajar. Primero vemos contigo cómo trabajáis, después hacemos una primera versión con lo imprescindible y la ampliamos a medida que la usáis. Son aplicaciones web: funcionan en el ordenador, la tablet o el móvil sin instalar nada.\n\nEstamos en Torre Pacheco, a unos 35 minutos de Murcia. La primera reunión la hacemos en tu empresa, para ver el trabajo de cerca.",
+  'focus' => [
+    ['Reservas y citas', 'Clases, alquileres, salas o consultas, con calendario, pagos y avisos al cliente. Es lo que hicimos para las clases del club hípico Villa Salada.'],
+    ['Clientes, presupuestos y pedidos', 'Fichas, historial, presupuestos, pedidos y stock en el mismo sitio, sin copiar datos de un programa a otro.'],
+    ['Personal y fichaje', 'Registro de jornada desde el móvil o una tablet en la entrada, turnos y vacaciones.'],
+    ['Portales privados', 'Zonas con usuario y contraseña para clientes, proveedores o empleados: documentos, pedidos o incidencias.'],
+  ],
+  'nearby' => ['Cartagena', 'Molina de Segura', 'Lorca', 'Alcantarilla', 'Torre Pacheco', 'San Javier', 'Fuente Álamo', 'Alhama de Murcia'],
+  'access' => 'Estamos en Torre Pacheco, a unos 35 minutos de Murcia. Las reuniones clave las hacemos en tu empresa y el seguimiento, por videollamada o teléfono.',
+  'projects' => ['villasalada', 'contigo-siempre', 'te-lo-sirvo'],
+  'match' => [], // solo los trabajos de arriba: las tiendas online no son software a medida
+  'faqs' => [
+    ['¿Cuánto cuesta un software a medida?', 'Depende de lo que tenga que hacer. Después de ver cómo trabajáis te damos un presupuesto cerrado para una primera versión con lo imprescindible, y lo ampliamos solo si hace falta.'],
+    ['¿Cuánto se tarda en tenerlo?', 'Depende del tamaño. Lo entregamos por fases, para que empieces a usar la primera parte cuanto antes en lugar de esperar a tenerlo todo.'],
+    ['¿Se puede conectar con mi web o con mi programa de facturación?', 'Normalmente sí: con tu web, tu tienda online, el correo, WhatsApp o tu programa de facturación, si este permite conectarse. Lo revisamos antes de empezar.'],
+  ],
+  'neighbors' => ['inteligencia-artificial-murcia', 'diseno-web-murcia'],
+],
+
+'inteligencia-artificial-murcia' => [
+  'name' => 'Murcia',
+  'topic' => 'Inteligencia artificial',
+  'services' => ['chatbot-ia', 'automatizacion-ia'],
+  'region' => 'Región de Murcia',
+  'seo_title' => 'Inteligencia Artificial para Empresas en Murcia · Atica',
+  'seo_desc'  => 'Chatbots para web y WhatsApp, lectura automática de facturas y albaranes y automatización de tareas con IA para pymes de Murcia y toda la Región.',
+  'h1' => 'Inteligencia artificial para empresas en Murcia',
+  'lead' => 'Chatbots que atienden en tu web y en WhatsApp, documentos que se leen solos y tareas repetitivas que dejan de quitarte horas. Para pymes de Murcia y toda la Región.',
+  'intro' => "En una pyme la IA sirve cuando quita trabajo concreto: contestar las mismas preguntas veinte veces al día, pasar a mano los datos de un albarán o preparar presupuestos que se parecen mucho entre sí. Por ahí empezamos.\n\nVemos contigo qué tareas te quitan más tiempo y te decimos cuáles merece la pena automatizar y cuáles no. Luego lo ponemos en marcha con los programas que ya usas, lo probamos con tus casos reales y te enseñamos a revisarlo. La IA prepara el trabajo; las decisiones importantes las sigue tomando una persona de tu equipo.\n\nComo también hacemos webs y software a medida, podemos conectar la IA con tu página, tu tienda online o tu programa de gestión sin que tengas que coordinar a varios proveedores.",
+  'focus' => [
+    ['Chatbot para web y WhatsApp', 'Responde dudas, horarios y precios a cualquier hora, toma datos o reservas y te avisa cuando hace falta una persona.'],
+    ['Facturas y albaranes', 'Haces una foto o reenvías el PDF y los datos pasan solos a tu hoja de cálculo o a tu programa de gestión.'],
+    ['Presupuestos y correos', 'Borradores de presupuesto con tus precios y respuestas a los correos de siempre, listos para revisar y enviar.'],
+    ['Asistente interno', 'Responde a tu equipo con la información de la empresa: tarifas, fichas técnicas o procedimientos.'],
+  ],
+  'nearby' => ['Cartagena', 'Molina de Segura', 'Lorca', 'Alcantarilla', 'Torre Pacheco', 'San Javier', 'Fuente Álamo', 'Alhama de Murcia'],
+  'access' => 'Estamos en Torre Pacheco, a unos 35 minutos de Murcia. Las reuniones clave las hacemos en tu empresa y el seguimiento, por videollamada o teléfono.',
+  'projects' => [],
+  'match' => ['inteligencia artificial', 'chatbot'],
+  'faqs' => [
+    ['¿Necesito saber de tecnología?', 'No. Lo instalamos, lo configuramos con la información de tu empresa y te enseñamos a revisarlo. Tú usas el resultado.'],
+    ['¿Qué pasa con los datos de mis clientes?', 'Elegimos servicios que cumplan el Reglamento de Protección de Datos, damos acceso solo a la información necesaria y te explicamos dónde se guarda cada dato.'],
+    ['¿Cuánto cuesta?', 'Normalmente hay una puesta en marcha y un coste mensual de uso que depende del volumen. Antes de empezar te damos el precio cerrado de la puesta en marcha y una estimación del mes.'],
+  ],
+  'neighbors' => ['software-a-medida-murcia', 'diseno-web-murcia'],
+],
+
 ];

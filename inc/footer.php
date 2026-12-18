@@ -47,7 +47,7 @@
     </div>
     <div>
       <h3>Zonas</h3>
-      <p><?php foreach (zones() as $zs => $zz): ?><a href="/<?= $zs ?>/"><?= e($zz['name']) ?></a><br><?php endforeach; ?></p>
+      <p><?php foreach (city_zones() as $zs => $zz): ?><a href="/<?= $zs ?>/"><?= e($zz['name']) ?></a><br><?php endforeach; ?></p>
     </div>
     <div>
       <h3>Agencia</h3>

@@ -898,7 +898,7 @@ main:has(> :last-child.bg-white) + .cta-band { padding-top: clamp(40px, 4vw, 64p
 .faq-sec .faq-grid { align-items: start; }
 .faq-side { position: sticky; top: 120px; }
 .faq-side .section-lead { margin-top: 1.4rem; }
-.faq-cards { display: grid; gap: 12px; }
+.faq-cards { display: grid; gap: 12px; overflow-x: clip; } /* las tarjetas entran desde la derecha: que no ensanchen la página en el móvil */
 .faq-card { background: var(--dark-2); border: 1px solid rgba(247,245,241,.08); border-radius: 22px; overflow: hidden; transition: background .5s var(--ease), border-color .5s; }
 .faq-card[open] { background: var(--paper); color: var(--ink); border-color: transparent; }
 .faq-card summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px 1fr 44px; gap: 16px; align-items: center; padding: clamp(18px, 2vw, 26px) clamp(18px, 2vw, 28px); }
