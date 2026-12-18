@@ -116,7 +116,7 @@ require __DIR__ . '/inc/header.php';
     <div class="wrap">
       <p class="kicker"><?= $topic ? 'Más en ' . e($z['name']) : 'También trabajamos en' ?></p>
       <ul class="others-list">
-        <?php foreach ($z['neighbors'] as $nb): if (!isset($zones[$nb])) continue; $nz = $zones[$nb]; $nl = !$topic ? $nz['name'] : (isset($nz['topic']) ? $nz['topic'] . ' en ' . $nz['name'] : $nz['h1']); ?><li><a href="/<?= e($nb) ?>/"><span class="roll" data-text="<?= e($nl) ?>"><span><?= e($nl) ?></span></span><i aria-hidden="true">↗</i></a></li><?php endforeach; ?>
+        <?php foreach ($z['neighbors'] as $nb): if (!isset($zones[$nb])) continue; $nz = $zones[$nb]; $nl = isset($nz['topic']) ? $nz['topic'] . ' en ' . $nz['name'] : ($topic ? $nz['h1'] : $nz['name']); ?><li><a href="/<?= e($nb) ?>/"><span class="roll" data-text="<?= e($nl) ?>"><span><?= e($nl) ?></span></span><i aria-hidden="true">↗</i></a></li><?php endforeach; ?>
       </ul>
     </div>
   </section>

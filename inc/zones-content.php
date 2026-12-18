@@ -57,7 +57,7 @@ return [
     ['¿Os desplazáis a Murcia para las reuniones?', 'Sí. Estamos a unos 35 minutos y nos acercamos a tu empresa para la primera reunión o cuando haga falta. El seguimiento suele hacerse por videollamada o teléfono.'],
     ['¿Me ayudáis a salir en Google cuando buscan en Murcia?', 'Sí. Cada web sale con la base de SEO local hecha, y si quieres seguimos trabajando tu ficha de Google, tus reseñas y tus contenidos para mejorar posiciones mes a mes.'],
   ],
-  'neighbors' => ['diseno-web-cartagena', 'agencia-publicidad-torre-pacheco', 'diseno-web-alicante'],
+  'neighbors' => ['software-a-medida-murcia', 'inteligencia-artificial-murcia', 'diseno-web-cartagena', 'agencia-publicidad-torre-pacheco', 'diseno-web-alicante'],
 ],
 
 'diseno-web-cartagena' => [
